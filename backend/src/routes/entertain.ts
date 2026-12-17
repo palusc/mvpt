@@ -5,7 +5,7 @@ import { prisma } from "../db.js";
 import { requireAdmin, requireAuth, asyncHandler } from "../middleware/auth.js";
 import { fetchPlaylist, importPlaylist } from "../services/iptv.js";
 import { isPrivateResolvedHost } from "../services/webhooks.js";
-import { searchMediathek } from "../services/mediathek.js";
+import { browseMediathek, SHOW_QUICKLINKS, searchMediathek } from "../services/mediathek.js";
 
 export const entertainRouter = Router();
 entertainRouter.use(requireAuth);
@@ -15,11 +15,20 @@ entertainRouter.use(requireAuth);
 // ---------------------------------------------------------------------------
 
 const searchSchema = z.object({
-  q: z.string().trim().min(2).max(120),
+  q: z.string().trim().max(120).default(""),
   limit: z.coerce.number().int().min(1).max(60).optional(),
   source: z.enum(["public", "all"]).optional(),
   channel: z.string().trim().max(40).optional(),
-});
+  topic: z.string().trim().max(80).optional(),
+}).refine((v) => v.q.length >= 2 || Boolean(v.topic), { message: "Suchbegriff muss mindestens 2 Zeichen haben." });
+
+entertainRouter.get("/mediathek/browse", asyncHandler( async (_req, res) => {
+  try {
+    res.json({ categories: await browseMediathek(), quicklinks: SHOW_QUICKLINKS });
+  } catch (err) {
+    res.status(502).json({ error: err instanceof Error ? err.message : "Mediathek nicht erreichbar" });
+  }
+}));
 
 entertainRouter.get("/mediathek/search", asyncHandler( async (req, res) => {
   const parsed = searchSchema.safeParse(req.query);
