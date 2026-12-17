@@ -1,0 +1,9 @@
+-- Fix-forward for 20261215010000_accounts_single_login, which NULLed
+-- Settings.viewerPasswordHash. On DBs that already ran it the hash is gone
+-- and cannot be restored without the plaintext — nothing to do there; those
+-- legacy profiles get a password via the admin user reset (PATCH /users/:id
+-- or /auth/me), which is the documented adoption path.
+-- This migration deliberately does NOT clear the column again:
+-- Settings.viewerPasswordHash stays retained (unused by the current login
+-- flow) so no future migration can destroy a credential still in transit.
+-- Marker migration: no DDL/DML.

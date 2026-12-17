@@ -1,0 +1,275 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  passwordHash String
+  isAdmin      Boolean   @default(false)
+  // A viewer profile (Netflix-style): no login of its own, picked after the shared domain
+  // password. Lives in this table so progress/watchlist/rooms keep pointing at one id.
+  isProfile    Boolean   @default(false)
+  pinHash      String?
+  avatar       String?
+  createdAt    DateTime  @default(now())
+  progress     Progress[]
+  watchlist    Watchlist[]
+  ratings      Rating[]
+  devices      TrustedDevice[]
+  requests     MediaRequest[]
+}
+
+model Library {
+  id        String      @id @default(cuid())
+  name      String
+  path      String      @unique
+  type      String // "MOVIES" | "SHOWS"
+  createdAt DateTime    @default(now())
+  items     MediaItem[]
+}
+
+model MediaItem {
+  id            String      @id @default(cuid())
+  library       Library     @relation(fields: [libraryId], references: [id])
+  libraryId     String
+  title         String
+  filePath      String      @unique
+  durationSec   Float?
+  container     String?
+  videoCodec    String?
+  audioCodec    String?
+  width         Int?
+  height        Int?
+  sizeBytes     BigInt?
+  genre         String?
+  overview      String?
+  /// Short credit line built from TMDB (director + top cast).
+  credits       String?
+  trailerUrl    String?
+  /// Clean display title from TMDB/filename parse (no release junk like
+  /// "2026.German.OPUS...FuN.mkv"). Falls back to `title` when null.
+  cleanTitle    String?
+  originalTitle String?
+  /// JSON array of {id,name,character,profileUrl} from TMDB credits.
+  castJson      String?
+  /// JSON array of backdrop image URLs (TMDB images) for the detail gallery.
+  galleryJson   String?
+  /// TMDB title logo (transparent PNG, e.g. "TENET") shown on cards/hero.
+  logoUrl       String?
+  /// When online enrichment last ran (lazy gate: enrich once, then stop).
+  enrichedAt    DateTime?
+  imdbId        String?
+  tmdbId        Int?
+  posterUrl     String?
+  backdropUrl   String?
+  year          Int?
+  rating        Float?
+  showName      String?
+  seasonNumber  Int?
+  episodeNumber Int?
+  // Embedded "show"/"series"/"album" container tag, when a rip actually
+  // carries one — the strongest signal for franchise grouping since it was
+  // explicitly asserted by whoever tagged the file, not inferred from the
+  // filename. Null for the vast majority of movie rips.
+  seriesTag     String?
+  addedAt       DateTime    @default(now())
+  progress      Progress[]
+  watchlist     Watchlist[]
+  ratings       Rating[]
+  watchRooms    WatchRoom[]
+  collection    Collection? @relation(fields: [collectionId], references: [id])
+  collectionId  String?
+}
+
+// Auto-detected film series ("Filmreihen"), e.g. all "Fast & Furious N"
+// entries grouped once at least two share a normalized base title.
+model Collection {
+  id        String      @id @default(cuid())
+  name      String      @unique
+  createdAt DateTime    @default(now())
+  items     MediaItem[]
+}
+
+model Progress {
+  id          String    @id @default(cuid())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  mediaItemId String
+  positionSec Float     @default(0)
+  // true = aus „Weiterschauen“ ausgeblendet, Fortschritt bleibt erhalten
+  hiddenFromContinue Boolean @default(false)
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, mediaItemId])
+}
+
+// Singleton row (id = "singleton") holding instance-wide settings that the
+// admin app writes and the public movpot app reads to customize itself.
+model Settings {
+  id                 String   @id @default("singleton")
+  siteName           String   @default("movpot")
+  accentColor        String   @default("#7c9bff")
+  themePreset        String   @default("cinema")
+  bgColor            String   @default("#000000")
+  surfaceColor       String   @default("#16161d")
+  borderRadius       Int      @default(10)
+  customCss          String   @default("")
+  language           String   @default("de")
+  mcpToken           String?
+  hwAccel            String   @default("auto")
+  defaultQuality     String   @default("original")
+  enabledModules     String   @default("{}")
+  autoMetadata       Boolean  @default(true)
+  tmdbApiKey         String?
+  webhookUrl         String?
+  allowRegistration  Boolean  @default(true)
+  // Shared password every viewer of this domain enters (no username). Null = not set yet.
+  viewerPasswordHash String?
+  updatedAt          DateTime @updatedAt
+}
+
+model Watchlist {
+  id          String    @id @default(cuid())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  mediaItemId String
+  addedAt     DateTime  @default(now())
+
+  @@unique([userId, mediaItemId])
+}
+
+// Thumbs up/down per title+profile — feeds recommendations (liked genres
+// boosted, disliked genres demoted). value: 1 = like, -1 = dislike.
+model Rating {
+  id          String    @id @default(cuid())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  mediaItemId String
+  value       Int       @default(1)
+  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime  @default(now())
+
+  @@unique([userId, mediaItemId])
+}
+
+// A pseudo-live "TV channel": a virtual, always-on broadcast computed from
+// whatever actually matches its filter (kind/genres/seasonId) — never a
+// fixed list of titles. See services/channelSchedule.ts for how "now
+// playing" is derived purely from wall-clock time, so every viewer who
+// tunes in sees the same position, like real broadcast TV.
+model Channel {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  color       String   @default("#7c9bff")
+  kind        String // "MIXED" | "MOVIES" | "SERIES" | "GENRE" | "SEASONAL"
+  genres      String? // comma-separated genre and/or keyword terms; used by MOVIES/SERIES (optional refinement) and GENRE (required)
+  seasonId    String? // matches a services/seasonal.ts season id; exclusive on-air gate for SEASONAL, a soft rotation boost for MIXED
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// A non-live, always-browsable curated shelf — unlike a Channel it has no
+// schedule, just a filtered/keyword-matched list of whatever's actually in
+// the library, e.g. a "Romance" or "Monstober" playlist you can dip into
+// any time instead of tuning into a rotating channel.
+model Playlist {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  color       String   @default("#7c9bff")
+  terms       String // comma-separated genre and/or keyword terms matched against genre/title/overview
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// "View together": a lightweight, polling-synced playback session that a
+// host opens for a title and others join by code.
+model WatchRoom {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  mediaItem   MediaItem @relation(fields: [mediaItemId], references: [id], onDelete: Cascade)
+  mediaItemId String
+  hostUserId  String
+  positionSec Float     @default(0)
+  isPlaying   Boolean   @default(false)
+  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime  @default(now())
+}
+
+// Embedded YouTube videos & playlists played through the movpot privacy & adblock player.
+model YouTubeEntry {
+  id           String   @id @default(cuid())
+  kind         String // "VIDEO" | "PLAYLIST"
+  youtubeId    String   @unique
+  title        String
+  channelName  String?
+  thumbnailUrl String?
+  category     String?
+  createdAt    DateTime @default(now())
+}
+
+// One M3U/IPTV import source, e.g. the iptv-org country playlist or a provider
+// the user pasted in. Re-importing replaces the channels it previously created.
+model IptvSource {
+  id         String   @id @default(cuid())
+  name       String
+  url        String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  lastImport DateTime?
+  channels   IptvChannel[]
+}
+
+// A single stream from an IPTV playlist. `url` may be HLS (.m3u8, played
+// natively by Safari, hls.js in Chrome/Android) or a progressive file.
+model IptvChannel {
+  id        String     @id @default(cuid())
+  source    IptvSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  sourceId  String
+  name      String
+  url       String
+  logoUrl   String?
+  groupName String?
+  tvgId     String?
+  order     Int        @default(0)
+}
+
+// End-user requests / tickets (e.g. movie/series wishes, YouTube links, channel ideas, issue reports)
+model MediaRequest {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  kind      String   @default("MOVIE") // "MOVIE" | "SERIES" | "YOUTUBE" | "CHANNEL" | "OTHER"
+  title     String
+  details   String?
+  status    String   @default("OPEN") // "OPEN" | "APPROVED" | "FULFILLED" | "DECLINED"
+  adminNote String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// A browser/device the owner registered once from the home network.
+// Holding a valid device token lets the viewer pick a profile (+ PIN if set)
+// without a password login. Admin routes still require a password token.
+model TrustedDevice {
+  id        String    @id @default(cuid())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  tokenHash String    @unique
+  userAgent String?
+  ip        String?
+  createdAt DateTime  @default(now())
+  lastSeenAt DateTime @default(now())
+}

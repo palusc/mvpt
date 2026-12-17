@@ -1,0 +1,10 @@
+-- One login form for everybody: legacy Netflix-style profiles stay as account
+-- rows (progress/watchlist remain attached); they can log in once an admin
+-- assigns a password. The shared household password is gone.
+-- FIX (2026-12-16): the original version of this migration ended with
+--   UPDATE "Settings" SET "viewerPasswordHash" = NULL ...
+-- which irreversibly destroyed the only credential legacy profile users had.
+-- DBs that already ran it have lost the hash for good; DBs that have not run
+-- it yet (fresh installs) now keep the value in the retained column — still
+-- unused by the login flow, but no longer destroyed. See the follow-up
+-- marker migration 20261216000000_preserve_legacy_viewer_password.
