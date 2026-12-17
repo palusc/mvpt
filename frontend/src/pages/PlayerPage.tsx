@@ -34,7 +34,7 @@ import {
   Settings as AppSettings,
 } from "../api/client";
 import { coverGradient, episodeCode, itemPosterSrc } from "../components/MediaCard";
-import Skip10Icon from "../components/Skip10Icon";
+import PlayerCenterControls from "../components/PlayerCenterControls";
 import { formatDuration, formatPlaybackTime } from "../format";
 import { useI18n } from "../i18n";
 import { useFullscreen } from "../hooks/useFullscreen";
@@ -879,6 +879,10 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
             );
           })()}
 
+          {!ended && !videoError && !buffering && (
+            <PlayerCenterControls playing={playing} onToggle={togglePlay} onSkip={skipBy} />
+          )}
+
           {/* Signature movpot Floating Cinema Console HUD */}
           {!ended && (
             <div className="cinema-hud-bottom" onClick={(e) => e.stopPropagation()}>
@@ -968,12 +972,6 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
                       title={playing ? "Pause" : t("play")}
                     >
                       {playing ? <Pause size={25} fill="currentColor" /> : <Play size={25} fill="currentColor" />}
-                    </button>
-                    <button type="button" className="cinema-icon-btn" onClick={() => skipBy(-10)} title="-10s">
-                      <Skip10Icon dir="back" size={24} />
-                    </button>
-                    <button type="button" className="cinema-icon-btn" onClick={() => skipBy(10)} title="+10s">
-                      <Skip10Icon dir="forward" size={24} />
                     </button>
 
                     <div className="cinema-volume">

@@ -40,7 +40,7 @@ import {
   Settings as AppSettings,
 } from "../api/client";
 import { getProfileAvatarStyle, ProfileAvatarContent } from "../components/ProfileAvatar";
-import Skip10Icon from "../components/Skip10Icon";
+import PlayerCenterControls from "../components/PlayerCenterControls";
 import TopNav from "../components/TopNav";
 import { formatPlaybackTime } from "../format";
 import { useFullscreen } from "../hooks/useFullscreen";
@@ -607,6 +607,12 @@ export default function RoomPage({ settings }: { settings: AppSettings }) {
           )}
 
           {/* Bottom Cinema Controls HUD */}
+          <PlayerCenterControls
+            playing={playing}
+            onToggle={togglePlay}
+            onSkip={(d) => seekTo(currentSec + d)}
+          />
+
           <div className="cinema-hud-bottom" onClick={(e) => e.stopPropagation()}>
             <div className="cinema-console">
               <div className="cinema-scrub-row">
@@ -687,22 +693,6 @@ export default function RoomPage({ settings }: { settings: AppSettings }) {
                     title={playing ? "Pause" : t("play")}
                   >
                     {playing ? <Pause size={25} fill="currentColor" /> : <Play size={25} fill="currentColor" />}
-                  </button>
-                  <button
-                    type="button"
-                    className="cinema-icon-btn"
-                    onClick={() => seekTo(currentSec - 10)}
-                    title="-10s"
-                  >
-                    <Skip10Icon dir="back" size={24} />
-                  </button>
-                  <button
-                    type="button"
-                    className="cinema-icon-btn"
-                    onClick={() => seekTo(currentSec + 10)}
-                    title="+10s"
-                  >
-                    <Skip10Icon dir="forward" size={24} />
                   </button>
 
                   <div className="cinema-volume">

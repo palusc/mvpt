@@ -98,10 +98,6 @@ export default function WatchPartyLobbyPage({ settings }: { settings: Settings }
         <section className="party-hero">
           <div className="party-hero-copy">
             <h1>Watch Party</h1>
-            <p>
-              Gemeinsam streamen in Echtzeit – mit synchroner Wiedergabe, Live-Chat, Reaktionen und flexiblem
-              Titelwechsel im Raum.
-            </p>
           </div>
 
           <form className="party-join-form" onSubmit={handleJoinCode}>
@@ -109,7 +105,7 @@ export default function WatchPartyLobbyPage({ settings }: { settings: Settings }
               <input
                 type="text"
                 className="party-join-input"
-                placeholder="Raumcode eingeben (z. B. A1B2C3)"
+                placeholder="Raumcode"
                 value={codeInput}
                 maxLength={12}
                 onChange={(e) => {
@@ -130,17 +126,14 @@ export default function WatchPartyLobbyPage({ settings }: { settings: Settings }
         {/* Active Watch Parties */}
         <section className="party-section">
           <div className="party-section-head">
-            <div>
-              <h2>Aktive Watch Parties</h2>
-              <p>Tritt einem laufenden Raum mit einem Klick bei.</p>
-            </div>
+            <h2>Laufende Räume</h2>
           </div>
 
           {!roomsLoaded ? (
             <div className="party-empty">Räume werden geladen…</div>
           ) : rooms.length === 0 ? (
             <div className="party-empty">
-              Aktuell ist keine Watch Party geöffnet. Wähle unten einen Titel aus, um einen neuen Raum zu starten.
+              Gerade läuft kein Raum. Starte unten eine neue Party.
             </div>
           ) : (
             <div className="party-active-grid">
@@ -189,10 +182,7 @@ export default function WatchPartyLobbyPage({ settings }: { settings: Settings }
         {/* Start a New Watch Party */}
         <section className="party-section">
           <div className="party-section-head">
-            <div>
-              <h2>Neue Watch Party starten</h2>
-              <p>Wähle einen Film oder eine Folge – du erhältst sofort einen Raumcode zum Teilen.</p>
-            </div>
+            <h2>Neue Party starten</h2>
 
             <div className="party-picker-controls">
               <div className="party-filter-tabs" role="tablist" aria-label="Medientyp filtern">
@@ -229,7 +219,7 @@ export default function WatchPartyLobbyPage({ settings }: { settings: Settings }
                 <Search size={15} />
                 <input
                   type="search"
-                  placeholder="Titel suchen…"
+                  placeholder="Titel suchen"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   aria-label="Titel suchen"

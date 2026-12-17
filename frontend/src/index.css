@@ -12533,3 +12533,186 @@ button.mediathek-all-episodes {
   padding: 8px 14px;
   font-size: 13.5px;
 }
+
+/* ===================================================================
+   WATCH PARTY LOBBY (same radii, borders and glass as the rest)
+   =================================================================== */
+.party-hero {
+  align-items: center;
+  padding-bottom: 28px;
+}
+
+.party-join-input-wrap {
+  align-items: stretch;
+}
+
+.party-join-input {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.party-join-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.party-join-btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+}
+
+.party-section-head h2 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.party-empty {
+  padding: 22px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.party-room-card,
+button.party-title-card {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #000;
+  overflow: hidden;
+}
+
+.party-room-thumb,
+.party-title-thumb {
+  border-radius: 0;
+}
+
+button.party-title-card {
+  padding: 0;
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+button.party-title-card:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: #000;
+  transform: none;
+}
+
+.party-title-info {
+  padding: 10px 12px 12px;
+}
+
+.party-room-join-btn {
+  border-radius: 999px;
+}
+
+.party-search-wrap {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.party-filter-tabs {
+  border-radius: 999px;
+}
+
+button.party-filter-tab {
+  border-radius: 999px;
+}
+
+/* ===================================================================
+   PLAYER: big centred transport controls + calmer speed selector
+   =================================================================== */
+.cinema-center-controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 5vw, 64px);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  transition: opacity 240ms ease;
+}
+
+.cinema-player.hud-hidden .cinema-center-controls,
+.stream-overlay-player.hud-hidden .cinema-center-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+button.cinema-center-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+button.cinema-center-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: none;
+}
+
+button.cinema-center-btn.cinema-center-play {
+  width: 84px;
+  height: 84px;
+}
+
+.cinema-speed-popover {
+  min-width: 190px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cinema-speed-popover .cinema-popover-title {
+  padding: 6px 10px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cinema-speed-grid {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+button.cinema-speed-chip {
+  justify-content: flex-start;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+}
+
+button.cinema-speed-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+button.cinema-speed-chip.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: none;
+}
