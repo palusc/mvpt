@@ -1,0 +1,29 @@
+{
+  "name": "movpot",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "admin"
+  ],
+  "scripts": {
+    "postinstall": "npm run prisma:generate --workspace=movpot-backend",
+    "build:frontend": "npm run build --workspace=movpot-frontend",
+    "build:admin": "npm run build --workspace=movpot-admin",
+    "build:backend": "npm run build --workspace=movpot-backend",
+    "build": "npm run build:frontend && npm run build:admin && npm run build:backend",
+    "dev": "(test -f frontend/dist/index.html || npm run build:frontend) && (test -f admin/dist/index.html || npm run build:admin) && npm run dev --workspace=movpot-backend",
+    "start": "npm run prisma:deploy --workspace=movpot-backend && npm run start --workspace=movpot-backend",
+    "serve": "node --env-file=.env.local backend/dist/index.js",
+    "admin-recover": "node --env-file-if-exists=.env.local scripts/admin-recover.mjs",
+    "lint": "npm run lint --workspace=movpot-backend && npm run lint --workspace=movpot-frontend && npm run lint --workspace=movpot-admin"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "lucide-react": "^1.91.0"
+  },
+  "devDependencies": {
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

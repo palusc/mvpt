@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+media/
+!media/.gitkeep
+data/
+*.tsbuildinfo
+/movpot.config.json
+/Caddyfile
+/cloudflared.yml
+.env.local

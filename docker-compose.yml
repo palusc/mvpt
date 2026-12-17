@@ -1,0 +1,48 @@
+services:
+  movpot:
+    build: .
+    container_name: movpot
+    restart: unless-stopped
+    ports:
+      # Im Heimnetz erreichbar unter http://<server-ip>:3000 (Viewer)
+      # und http://<server-ip>:3000/admin (Management)
+      - "${MOVPOT_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      DATABASE_URL: file:/data/movpot.db
+      MEDIA_ROOT: /media
+      TZ: ${TZ:-Europe/Berlin}
+      # Empfohlen: einmalig einen langen zufälligen Wert in .env setzen,
+      # damit Logins nach Container-Neustarts erhalten bleiben (z.B. openssl rand -hex 32)
+      JWT_SECRET: ${JWT_SECRET:-}
+      # Optional: Bibliotheken automatisch alle N Minuten neu scannen (0 = aus)
+      AUTO_SCAN_MINUTES: ${AUTO_SCAN_MINUTES:-0}
+      # Optional: CPU-Threads für die verlustarme Bibliothek-Komprimierung (0 = automatisch)
+      OPTIMIZER_THREADS: ${OPTIMIZER_THREADS:-0}
+      # Optional: Max. Dateigröße pro Upload in GB (Standard 2, für ganze Filme oft 10-40)
+      MAX_UPLOAD_GB: ${MAX_UPLOAD_GB:-2}
+      # Optional: Reverse Proxy im Heimnetz (Standard: loopback, linklocal, uniquelocal)
+      TRUST_PROXY: ${TRUST_PROXY:-loopback, linklocal, uniquelocal}
+      # Optional: Erst-Einrichtung per Umgebungsvariablen (sonst bequem im Browser unter /admin)
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SITE_NAME: ${SITE_NAME:-}
+    volumes:
+      # Datenbank (Profile, Watchlist, Fortschritt, Sender, Einstellungen)
+      - ./data:/data
+      # Medien-Ordner vom Host/NAS (schreibbar für Komprimierung & Uploads; für reines Lesen `:ro` anhängen)
+      - ${MEDIA_DIR:-./media}:/media
+      # Alternativ mehrere Ordner gezielt einhängen:
+      # - /mnt/nas/filme:/media/movies
+      # - /mnt/nas/serien:/media/shows
+    # Optional: Hardware-Transcoding (Intel QuickSync / VAAPI auf Linux-Hosts)
+    # devices:
+    #   - /dev/dri:/dev/dri
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
