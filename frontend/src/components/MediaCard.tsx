@@ -240,7 +240,7 @@ const MediaCard = memo(function MediaCard({
     if (showProgress) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    openPreview(item);
+    openPreview(item, showProgress);
   }
 
   const hoverInfoStack = (
@@ -347,7 +347,7 @@ const MediaCard = memo(function MediaCard({
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                openPreview(item);
+                openPreview(item, showProgress);
               }}
             >
               {hoverInfoStack}
@@ -486,7 +486,7 @@ const MediaCard = memo(function MediaCard({
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            openPreview(item);
+            openPreview(item, showProgress);
           }}
         >
           <div className="nf-hover-footer">

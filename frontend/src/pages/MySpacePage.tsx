@@ -478,6 +478,12 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
 
         {tab === "settings" && (
           <section className="ms-panel ms-settings-wrap">
+            <div className="ms-panel-head ms-settings-head">
+              <div>
+                <h2>Einstellungen</h2>
+                <p>Wiedergabe, Ansicht und Profil – gilt für dieses Profil bzw. dieses Gerät.</p>
+              </div>
+            </div>
             <div className="ms-settings-group">
               <h3>Wiedergabe & Sprache</h3>
               <div className="ms-setting-row">

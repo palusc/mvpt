@@ -25,7 +25,7 @@ import { canPreview, youtubeId } from "./TrailerPreview";
 
 interface PreviewContextValue {
   activeItem: MediaItem | null;
-  openPreview: (item: MediaItem) => void;
+  openPreview: (item: MediaItem, fromContinue?: boolean) => void;
   closePreview: () => void;
 }
 
@@ -42,8 +42,10 @@ export function usePreviewModal() {
 export function PreviewModalProvider({ children }: { children: ReactNode }) {
   const [activeItem, setActiveItem] = useState<MediaItem | null>(null);
   const [history, setHistory] = useState<MediaItem[]>([]);
+  const [fromContinue, setFromContinue] = useState(false);
 
-  const openPreview = useCallback((item: MediaItem) => {
+  const openPreview = useCallback((item: MediaItem, fromCont = false) => {
+    setFromContinue(fromCont);
     setHistory([]);
     setActiveItem(item);
   }, []);
@@ -77,6 +79,7 @@ export function PreviewModalProvider({ children }: { children: ReactNode }) {
       {activeItem && (
         <NetflixPreviewModal
           initialItem={activeItem}
+          fromContinue={fromContinue}
           previousItem={history.length > 0 ? history[history.length - 1] : null}
           onSelectOther={selectOther}
           onGoBack={goBack}
@@ -89,12 +92,14 @@ export function PreviewModalProvider({ children }: { children: ReactNode }) {
 
 function NetflixPreviewModal({
   initialItem,
+  fromContinue,
   previousItem,
   onSelectOther,
   onGoBack,
   onClose,
 }: {
   initialItem: MediaItem;
+  fromContinue: boolean;
   previousItem: MediaItem | null;
   onSelectOther: (item: MediaItem) => void;
   onGoBack: () => void;
@@ -402,7 +407,7 @@ function NetflixPreviewModal({
               {mods.watchlist && (
                 <button type="button" className={`ghost nf-icon-btn${inWatchlist ? " is-active" : ""}`} onClick={() => watchlist.toggle(item)} aria-label={inWatchlist ? t("onWatchlist") : t("addToWatchlist")} title={inWatchlist ? t("onWatchlist") : t("addToWatchlist")}><Bookmark size={17} fill={inWatchlist ? "currentColor" : "none"} /></button>
               )}
-              {hasAnyProgress && !hiddenFromContinue && (
+              {fromContinue && hasAnyProgress && !hiddenFromContinue && (
                 <button
                   type="button"
                   className="ghost nf-icon-btn"

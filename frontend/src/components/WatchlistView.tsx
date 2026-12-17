@@ -7,9 +7,12 @@ export default function WatchlistView() {
   const { t } = useI18n();
   const watchlist = useWatchlist();
   return (
-    <>
-      <div className="page-hero page-hero-minimal">
-        <h1>{t("myWatchlist")}</h1>
+    <section className="ms-panel">
+      <div className="ms-panel-head">
+        <div>
+          <h2>{t("myWatchlist")}</h2>
+          <p>Alles, was du dir für später gemerkt hast.</p>
+        </div>
       </div>
       {watchlist.items.length === 0 ? (
         <div className="empty-state">{t("emptyWatchlist")}</div>
@@ -20,6 +23,6 @@ export default function WatchlistView() {
           ))}
         </div>
       )}
-    </>
+    </section>
   );
 }
