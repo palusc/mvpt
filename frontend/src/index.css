@@ -10559,3 +10559,6 @@ button.nf-cast-link{display:flex;flex-direction:column;align-items:center;flex:0
 .cinema-scrub-row{gap:14px}
 .cinema-controls-left{display:flex;align-items:center;gap:6px}
 .cinema-controls-left .cinema-popover{left:0 !important;right:auto !important;transform:none}
+/* Weiterschauen: normale Button-Höhe, Fortschritt als feine Linie am unteren Rand */
+.nf-play-btn:has(.nf-play-progress){padding-top:0;padding-bottom:0;min-height:0}
+.nf-play-btn .nf-play-progress{left:22px;right:22px;bottom:5px;height:2px}
