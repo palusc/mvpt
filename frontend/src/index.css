@@ -12904,3 +12904,9 @@ html[data-view="desktop"] body { min-width: 1024px; }
 html[data-tv-mode="true"] { cursor: none; }
 html[data-tv-mode="true"] .nf-tile:focus-visible, html[data-tv-mode="true"] a:focus-visible { transform: scale(1.06); }
 html[data-tv-mode="true"] button { min-height: 48px; }
+
+/* Mobil: Hero-Punkte unter die Buttons statt darüber */
+@media (max-width: 700px) {
+  .banner .hero-dots, .hero-dots { position: absolute; left: 20px; right: auto; bottom: 14px; }
+  .banner .hero-content { padding-bottom: 44px; }
+}

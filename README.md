@@ -74,6 +74,8 @@ docker run -d \
 | `AUTO_SCAN_MINUTES` | `0` | Optionales automatisches Nachscannen aller Bibliotheken (z.B. `60`) |
 | `TRUST_PROXY` | `loopback, linklocal, uniquelocal` | Reverse-Proxy-Vertrauen (z.B. Nginx Proxy Manager, Traefik, Caddy) |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | *(leer)* | Optionaler Headless-Admin beim allerersten Start |
+| `DISABLE_DEMO_SEED` | `true` (Docker) | Keine Demo-Filme/-Serien anlegen |
+| `DISABLE_IPTV_SEED` | `false` | Keine automatische deutsche IPTV-Senderliste beim ersten Start importieren |
 | `SITE_NAME` | *(leer)* | Optionaler Instanzname beim allerersten Start |
 | `MAX_UPLOAD_GB` | `2` | Maximale Dateigröße pro Upload in GB (für ganze Filme oft `10`–`40`) |
 
@@ -199,6 +201,10 @@ npm run dev
 ```
 
 Im Dev-Modus laufen movpot und Management als separate Vite-Dev-Server auf `:5173` bzw. `:5174` (mit Hot Reload), Backend auf `:4000`. Die `/admin`-Pfad-Verschmelzung unter einer Domain greift erst im Produktions-Build (`npm run build`), den die CLI übernimmt.
+
+## Ansicht pro Gerät
+
+Unter *Mein Bereich → Einstellungen → Ansicht auf diesem Gerät* wählst du pro Gerät: Automatisch, Laptop, Handy oder Fernseher. Der Fernseher-Modus bringt große Oberfläche und Steuerung per Fernbedienung (Pfeiltasten, OK, Zurück, Medientasten).
 
 ## Features
 
