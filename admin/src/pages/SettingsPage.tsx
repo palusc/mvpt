@@ -179,6 +179,7 @@ export default function SettingsPage() {
   const [showCss, setShowCss] = useState(false);
 
   const [exportBusy, setExportBusy] = useState(false);
+  const [exportKeys, setExportKeys] = useState(false);
   const [importBusy, setImportBusy] = useState(false);
   const [importMode, setImportMode] = useState<"merge" | "replace">("merge");
   const [configMsg, setConfigMsg] = useState<string | null>(null);
@@ -448,7 +449,7 @@ export default function SettingsPage() {
     setConfigMsg(null);
     setExportBusy(true);
     try {
-      const { blob, filename } = await api.exportConfig();
+      const { blob, filename } = await api.exportConfig(exportKeys);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1218,9 +1219,13 @@ export default function SettingsPage() {
               <p className="hint" style={{ margin: 0 }}>
                 Komplettes Konfigurations-Backup als <strong>.mvpt</strong>-Datei: enthält Name, Sprache, komplettes
                 Design &amp; eigenes CSS, Transcoding/Auto-Load-Einstellungen, Bibliotheken, Sender, Playlists,
-                Filmreihen und eingebundene YouTube-Links. Passwörter, PINs, TMDB-Key und MCP-Tokens werden nie
-                exportiert.
+                Filmreihen und eingebundene YouTube-Links. Passwörter, PINs und MCP-Tokens werden nie exportiert. API-Keys (TMDB, Webhook) nur, wenn du unten das Häkchen setzt.
+                Die Mediathek braucht keinen Key.
               </p>
+              <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14 }}>
+                <input type="checkbox" checked={exportKeys} onChange={(e) => setExportKeys(e.target.checked)} />
+                <span>API-Keys mit exportieren (z. B. TMDB für Cover &amp; Infos) – Datei dann nur an Vertraute weitergeben</span>
+              </label>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
                 <button type="button" className="primary" onClick={handleExport} disabled={exportBusy}>
                   <Download size={15} />

@@ -266,9 +266,9 @@ export const api = {
     data: Partial<Settings> & { tmdbApiKey?: string; webhookUrl?: string },
   ) => request<Settings>("/settings", { method: "PUT", body: JSON.stringify(data) }),
 
-  exportConfig: async (): Promise<{ blob: Blob; filename: string }> => {
+  exportConfig: async (includeKeys = false): Promise<{ blob: Blob; filename: string }> => {
     const token = getToken();
-    const res = await fetch("/api/config/export", {
+    const res = await fetch(`/api/config/export${includeKeys ? "?keys=1" : ""}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     if (!res.ok) {

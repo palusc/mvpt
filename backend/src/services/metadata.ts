@@ -1,3 +1,4 @@
+import { limitFfmpeg } from "./limiter.js";
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
@@ -1068,7 +1069,7 @@ export async function enrichMediaItem(itemId: string): Promise<boolean> {
  * Extracts and caches a local JPEG frame thumbnail from the video file via ffmpeg,
  * so even offline home videos / self-hosted rips always have real artwork.
  */
-export async function ensureLocalPosterFrame(
+async function ensureLocalPosterFrameInner(
   itemId: string,
   filePath: string,
   durationSec: number | null,
@@ -1108,4 +1109,8 @@ export async function ensureLocalPosterFrame(
       resolve(code === 0 && existsSync(outPath) ? outPath : null);
     });
   });
+}
+
+export function ensureLocalPosterFrame(itemId: string, filePath: string, durationSec: number | null): Promise<string | null> {
+  return limitFfmpeg(() => ensureLocalPosterFrameInner(itemId, filePath, durationSec));
 }

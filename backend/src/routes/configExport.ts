@@ -65,6 +65,8 @@ const mvptConfigSchema = z.object({
       defaultQuality: z.enum(["original", "1080p", "720p", "480p", "360p"]).optional(),
       autoMetadata: z.boolean().optional(),
       allowRegistration: z.boolean().optional(),
+      tmdbApiKey: z.string().max(120).nullable().optional(),
+      webhookUrl: z.string().max(500).nullable().optional(),
     })
     .optional(),
   libraries: z.array(mvptLibrarySchema).max(100).optional(),
@@ -110,9 +112,10 @@ function slugify(name: string, fallback: string): string {
 /**
  * Exports all non-sensitive instance configuration (branding settings, libraries,
  * live TV channels, and playlists) as a portable `.mvpt` file. Password hashes,
- * PINs, and secrets are intentionally excluded.
+ * PINs and the MCP token are never exported. API keys (TMDB, webhook) are only included on request (?keys=1).
  */
-configRouter.get("/export", asyncHandler( async (_req, res) => {
+configRouter.get("/export", asyncHandler( async (req, res) => {
+  const includeKeys = req.query.keys === "1";
   const [settings, libraries, channels, playlists, youtubeEntries, collections] = await Promise.all([
     getOrCreateSettings(),
     prisma.library.findMany({ orderBy: { createdAt: "asc" } }),
@@ -139,6 +142,7 @@ configRouter.get("/export", asyncHandler( async (_req, res) => {
       defaultQuality: settings.defaultQuality,
       autoMetadata: settings.autoMetadata,
       allowRegistration: settings.allowRegistration,
+      ...(includeKeys ? { tmdbApiKey: settings.tmdbApiKey ?? null, webhookUrl: settings.webhookUrl ?? null } : {}),
     },
     libraries: libraries.map((l) => ({
       name: l.name,
@@ -229,6 +233,8 @@ configRouter.post("/import", asyncHandler( async (req, res) => {
         defaultQuality?: string;
         autoMetadata?: boolean;
         allowRegistration?: boolean;
+        tmdbApiKey?: string | null;
+        webhookUrl?: string | null;
       } = {};
       if (config.settings.siteName) updates.siteName = config.settings.siteName;
       if (config.settings.accentColor) updates.accentColor = config.settings.accentColor;
@@ -244,6 +250,8 @@ configRouter.post("/import", asyncHandler( async (req, res) => {
       if (typeof config.settings.allowRegistration === "boolean") {
         updates.allowRegistration = config.settings.allowRegistration;
       }
+      if (config.settings.tmdbApiKey) updates.tmdbApiKey = config.settings.tmdbApiKey.trim();
+      if (config.settings.webhookUrl) updates.webhookUrl = config.settings.webhookUrl.trim();
       if (Object.keys(updates).length > 0) {
         await tx.settings.upsert({
           where: { id: "singleton" },

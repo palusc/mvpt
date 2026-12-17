@@ -491,6 +491,9 @@ export default function LibrariesPage() {
                 </label>
                 {browsing && (
                   <div className="folder-browser">
+                    <div className="hint" style={{ marginBottom: 6 }}>
+                      Es sind nur Ordner sichtbar, die in den Container eingebunden sind (Docker/NAS: Zeile <code>/volume1/…:/media/nas</code> in <code>docker-compose.yml</code>).
+                    </div>
                     {browseError && <div className="error">{browseError}</div>}
                     {browseData && (
                       <>

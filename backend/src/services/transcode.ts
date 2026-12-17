@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process";
+import { execFile, spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import type { Response } from "express";
 
@@ -69,21 +69,75 @@ export interface TranscodeOptions {
  * GPU hardware acceleration (NVENC/VAAPI/QSV/VideoToolbox), quality scaling,
  * and multi-audio track selection.
  */
-export function streamTranscoded(
+let activeStreams = 0;
+const MAX_STREAMS = Math.max(1, Number(process.env.MAX_TRANSCODES) || 2);
+
+/** Prüft, ob das Bild unverändert übernommen werden kann (H.264, 8 Bit) und liefert die Keyframe-Zeit vor `startSec`. */
+function probeCopy(filePath: string, startSec: number): Promise<{ canCopy: boolean; keyframe: number }> {
+  return new Promise((resolve) => {
+    execFile(
+      "ffprobe",
+      [
+        "-v", "error", "-select_streams", "v:0",
+        "-show_entries", "stream=codec_name,pix_fmt",
+        "-of", "default=nw=1",
+        filePath,
+      ],
+      { timeout: 8000 },
+      (err, out) => {
+        const codec = /codec_name=(\S+)/.exec(String(out))?.[1];
+        const pix = /pix_fmt=(\S+)/.exec(String(out))?.[1] ?? "";
+        const canCopy = !err && codec === "h264" && /^(yuvj?420p)$/.test(pix);
+        if (!canCopy || startSec <= 0) return resolve({ canCopy, keyframe: 0 });
+        execFile(
+          "ffprobe",
+          ["-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time", "-read_intervals", `${startSec}%+#1`, "-of", "csv=p=0", filePath],
+          { timeout: 8000 },
+          (e2, o2) => {
+            const k = parseFloat(String(o2).split("\n")[0]);
+            resolve({ canCopy: !e2 && Number.isFinite(k), keyframe: Number.isFinite(k) ? k : 0 });
+          },
+        );
+      },
+    );
+  });
+}
+
+export async function streamTranscoded(
   filePath: string,
   startSec: number,
   res: Response,
   opts: TranscodeOptions = {},
 ) {
+  if (activeStreams >= MAX_STREAMS) {
+    res.status(503).json({ error: "Zu viele gleichzeitige Umwandlungen – bitte kurz warten." });
+    return;
+  }
+  activeStreams++;
+  let released = false;
+  const release = () => {
+    if (!released) {
+      released = true;
+      activeStreams--;
+    }
+  };
+  res.on("close", release);
+  const probe = !opts.quality || opts.quality === "original" ? await probeCopy(filePath, startSec) : { canCopy: false, keyframe: 0 };
+  if (res.destroyed || res.writableEnded) return;
+
   const hw = opts.hwAccel === "auto" || !opts.hwAccel ? detectHwAccel().recommended : opts.hwAccel;
   const quality = opts.quality && opts.quality !== "original" ? QUALITY_MAP[opts.quality] : null;
   const audioIdx = typeof opts.audioIndex === "number" && opts.audioIndex >= 0 ? opts.audioIndex : 0;
 
   const preInputArgs: string[] = [];
   const videoCodecArgs: string[] = [];
+  const copyVideo = probe.canCopy;
 
-  // Das Bild wird bewusst immer neu kodiert (ohne B-Frames): Ein reiner Video-Copy in fMP4 verschiebt Bild und Ton gegeneinander.
-  if (hw === "vaapi" && existsSync("/dev/dri/renderD128")) {
+  // H.264 wird unverändert übernommen (kaum CPU, kein Qualitätsverlust); Start immer am Keyframe, damit Bild und Ton gleichzeitig beginnen.
+  // Alles andere (HEVC, 10 Bit, Qualitätsstufe) wird ohne B-Frames neu kodiert.
+  if (copyVideo) {
+    videoCodecArgs.push("-c:v", "copy");
+  } else if (hw === "vaapi" && existsSync("/dev/dri/renderD128")) {
     preInputArgs.push("-vaapi_device", "/dev/dri/renderD128");
     const vf = quality ? `format=nv12,hwupload,scale_vaapi=-2:${quality.height}` : "format=nv12,hwupload";
     videoCodecArgs.push("-vf", vf, "-c:v", "h264_vaapi");
@@ -102,13 +156,13 @@ export function streamTranscoded(
     videoCodecArgs.push("-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-profile:v", "high", "-bf", "0");
   }
 
-  if (!quality) {
+  if (!quality && !copyVideo) {
     // Keine Qualitätsstufe gewählt = möglichst originalgetreu (sonst wirkt das Bild verwaschen).
     if (hw === "vaapi" && existsSync("/dev/dri/renderD128")) videoCodecArgs.push("-qp", "19");
     else if (hw === "nvenc") videoCodecArgs.push("-rc", "vbr", "-cq", "19", "-b:v", "0");
     else if (hw === "qsv") videoCodecArgs.push("-global_quality", "19");
     else if (hw === "videotoolbox") videoCodecArgs.push("-b:v", "16M");
-    else videoCodecArgs.push("-crf", "17");
+    else videoCodecArgs.push("-crf", "21");
   }
 
   if (quality) {
@@ -118,7 +172,7 @@ export function streamTranscoded(
   const args = [
     ...preInputArgs,
     "-ss",
-    String(Math.max(0, startSec)),
+    String(copyVideo ? probe.keyframe : Math.max(0, startSec)),
     "-i",
     filePath,
     "-map",
@@ -127,10 +181,7 @@ export function streamTranscoded(
     `0:a:${audioIdx}?`,
     ...videoCodecArgs,
     // Kurze Keyframe-Abstände: der Browser bekommt schon nach ~2 s Bild statt erst nach ~10 s.
-    "-g",
-    "48",
-    "-keyint_min",
-    "48",
+    ...(copyVideo ? [] : ["-g", "48", "-keyint_min", "48"]),
     "-flush_packets",
     "1",
     "-af",
@@ -140,14 +191,14 @@ export function streamTranscoded(
     "-ac",
     "2",
     "-movflags",
-    "frag_keyframe+empty_moov+default_base_moof",
+    "frag_keyframe+empty_moov+default_base_moof+negative_cts_offsets",
     "-f",
     "mp4",
     "pipe:1",
   ];
 
   res.setHeader("Content-Type", "video/mp4");
-  const proc = spawn("ffmpeg", args);
+  const proc = spawn("nice", ["-n", "10", "ffmpeg", "-hide_banner", "-loglevel", "error", ...args]);
 
   proc.stdout.pipe(res);
   proc.stderr.on("data", () => {
@@ -155,6 +206,7 @@ export function streamTranscoded(
   });
 
   const cleanup = () => {
+    release();
     if (!proc.killed) proc.kill("SIGKILL");
   };
   res.on("close", cleanup);

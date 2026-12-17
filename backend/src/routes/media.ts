@@ -1,3 +1,4 @@
+import { limitFfmpeg } from "../services/limiter.js";
 import { execFile } from "node:child_process";
 import { createReadStream } from "node:fs";
 import { stat, writeFile } from "node:fs/promises";
@@ -366,7 +367,7 @@ const frameCache = new Map<string, Buffer>();
 const MAX_FRAME_CACHE = 180;
 
 function extractPreviewFrame(filePath: string, sec: number): Promise<Buffer | null> {
-  return new Promise((resolve) => {
+  return limitFfmpeg(() => new Promise((resolve) => {
     const child = execFile(
       "ffmpeg",
       [
@@ -395,7 +396,7 @@ function extractPreviewFrame(filePath: string, sec: number): Promise<Buffer | nu
       },
     );
     child.on("error", () => resolve(null));
-  });
+  }));
 }
 
 // Timeline scrubber frame preview (quantized to 1s buckets for instant caching)

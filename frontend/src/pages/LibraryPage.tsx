@@ -697,9 +697,9 @@ const Hero = memo(function Hero({
     return () => window.clearTimeout(timer);
   }, [paused, animating, n, activeId, cycle]);
 
-  // Only mount live video preview for real media files (>2 MB) or direct MP4 trailers;
-  // lightweight demo clips keep their crisp HD film backdrop without blacking out.
-  const canStreamHeroPreview = Number(current.sizeBytes ?? 0) > 2_000_000 || canPreview(current.trailerUrl);
+  // Live-Vorschau nur für direkte MP4-Trailer. Die eigene Filmdatei läuft bewusst NICHT als Vorschau:
+  // Das würde auf dem NAS dauerhaft Hunderte MB lesen/senden und die CPU belasten.
+  const canStreamHeroPreview = /\.(mp4|webm|m4v)(\?|$)/i.test(current.trailerUrl ?? "");
 
   useEffect(() => {
     window.clearTimeout(previewTimer.current);
@@ -790,8 +790,7 @@ const Hero = memo(function Hero({
                 )}
                 {isShownPane && showPreview && heroInView && !modalItem && (
                   <TrailerPreview
-                    mediaId={item.id}
-                    durationSec={item.durationSec}
+                    url={item.trailerUrl}
                     muted
                     onReady={() => setPreviewReady(true)}
                     onError={() => { setPreviewReady(false); setPreviewFailed(true); }}

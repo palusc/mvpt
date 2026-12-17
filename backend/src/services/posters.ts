@@ -1,3 +1,4 @@
+import { limitFfmpeg } from "./limiter.js";
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -18,7 +19,7 @@ export const IMAGE_EXTENSIONS = new Set([
 const THUMB_DIR = path.join(DATA_DIR, "photo-thumbs");
 
 /** Downscaled JPEG cache for photo libraries so grids stay fast with huge originals. */
-export async function ensureImageThumbnail(itemId: string, filePath: string): Promise<string | null> {
+async function ensureImageThumbnailInner(itemId: string, filePath: string): Promise<string | null> {
   mkdirSync(THUMB_DIR, { recursive: true });
   const safeId = itemId.replace(/[^a-zA-Z0-9_-]/g, "");
   const outPath = path.join(THUMB_DIR, `${safeId}.jpg`);
@@ -74,4 +75,8 @@ export function probeImageSize(filePath: string): Promise<{ width?: number; heig
       resolve(Number.isFinite(w) && Number.isFinite(h) ? { width: w, height: h } : {});
     });
   });
+}
+
+export function ensureImageThumbnail(itemId: string, filePath: string): Promise<string | null> {
+  return limitFfmpeg(() => ensureImageThumbnailInner(itemId, filePath));
 }

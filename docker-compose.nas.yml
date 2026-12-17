@@ -15,8 +15,16 @@ services:
       MEDIA_ROOT: /media
       TZ: Europe/Berlin
       DISABLE_DEMO_SEED: "true"
+      # Höchstens so viele Filme gleichzeitig umwandeln (schont die NAS-CPU)
+      MAX_TRANSCODES: 2
+    # Speicher-Obergrenze, damit das NAS nicht vollläuft
+    mem_limit: 1536m
     volumes:
       # Datenbank/Einstellungen (Ordner "data" neben dieser Datei)
       - ./data:/data
-      # Medienordner: links den Pfad auf dem NAS anpassen, z. B. /volume1/video
+      # Uploads aus dem Browser landen hier (Ordner "media" neben dieser Datei)
       - ./media:/media
+      # VORHANDENE Filme/Serien des NAS einbinden: Zeile aktivieren (# entfernen) und den linken Pfad anpassen.
+      # Danach im Admin unter Bibliotheken → Ordner wählen → "nas" öffnen.
+      # (:ro = nur lesen. Ohne :ro kann movpot dort auch Dateien speichern.)
+      # - /volume1/video:/media/nas:ro

@@ -33,7 +33,7 @@ curl -fsSL https://raw.githubusercontent.com/palusc/mvpt/main/docker-compose.nas
 docker compose up -d
 ```
 
-Dann `http://<nas-ip>:1101/admin` öffnen. Den Medienordner stellt man vorher in `docker-compose.yml` bei `volumes` ein (z. B. `/volume1/video:/media`). Update: `docker compose pull && docker compose up -d`.
+Dann `http://<nas-ip>:1101/admin` öffnen. Bereits vorhandene Filme des NAS bindet man vorher in `docker-compose.yml` bei `volumes` ein (Zeile `/volume1/video:/media/nas:ro` aktivieren, Pfad anpassen) und wählt sie danach im Admin unter **Bibliotheken → Ordner wählen** aus. Uploads aus dem Browser landen im Ordner `media` neben der Compose-Datei. Update: `docker compose pull && docker compose up -d`.
 
 > **Wichtig (einmalig für den Repo-Besitzer):** GitHub → Profil → Packages → `mvpt` → Package settings → Change visibility → **Public**, sonst kann das NAS das Image nicht laden.
 > Nicht „Projekt aus Git-URL erstellen“ in der NAS-Oberfläche nutzen – das braucht `git` im NAS und scheitert dort.
