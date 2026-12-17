@@ -29,6 +29,11 @@ services:
       ADMIN_USERNAME: ${ADMIN_USERNAME:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       SITE_NAME: ${SITE_NAME:-}
+      # Auf dem NAS laufen deine echten Medien: keine Demo-Filme anlegen.
+      # Zum Ausprobieren mit Demo-Daten auf "false" setzen.
+      DISABLE_DEMO_SEED: ${DISABLE_DEMO_SEED:-true}
+      # Beim ersten Start die öffentliche deutsche IPTV-Liste verbinden ("true" = nicht verbinden).
+      DISABLE_IPTV_SEED: ${DISABLE_IPTV_SEED:-false}
     volumes:
       # Datenbank (Profile, Watchlist, Fortschritt, Sender, Einstellungen)
       - ./data:/data

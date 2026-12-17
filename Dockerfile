@@ -9,13 +9,13 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 # Copy workspace manifests and Prisma schema first for layer caching
-COPY package.json ./
+COPY package.json package-lock.json ./
 COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
 COPY admin/package.json ./admin/
 COPY backend/prisma ./backend/prisma
 
-RUN npm install
+RUN npm ci
 
 # Copy source code and build all three workspaces (viewer, management, backend)
 COPY backend ./backend
@@ -61,7 +61,8 @@ ENV NODE_ENV=production \
     DATABASE_URL=file:/data/movpot.db \
     MEDIA_ROOT=/media \
     OPTIMIZER_THREADS=0 \
-    MAX_UPLOAD_GB=2
+    MAX_UPLOAD_GB=2 \
+    DISABLE_DEMO_SEED=true
 
 EXPOSE 3000
 

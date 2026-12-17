@@ -13,3 +13,6 @@ data/
 /Caddyfile
 /cloudflared.yml
 .env.local
+backend/prisma/dev.db-shm
+backend/prisma/dev.db-wal
+.demo-data/

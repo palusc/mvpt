@@ -129,7 +129,7 @@ export async function importPlaylist(sourceId: string, text: string): Promise<nu
  * - it is only added again while no source exists at all).
  */
 export async function seedDefaultIptv(): Promise<void> {
-  if (process.env.DISABLE_IPTV_SEED === "true" || process.env.DISABLE_DEMO_SEED === "true") return;
+  if (process.env.DISABLE_IPTV_SEED === "true") return;
   if ((await prisma.iptvSource.count()) > 0) return;
   const url = "https://iptv-org.github.io/iptv/countries/de.m3u";
   const source = await prisma.iptvSource.create({ data: { name: "IPTV-org · Deutschland", url } });
