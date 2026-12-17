@@ -171,6 +171,8 @@ export async function streamTranscoded(
 
   const args = [
     ...preInputArgs,
+    // Beim Umpacken nur ~2x schneller als Echtzeit lesen: Der Browser puffert sonst den ganzen Film und zieht Gigabytes vom NAS.
+    ...(copyVideo ? ["-readrate", "2"] : []),
     "-ss",
     String(copyVideo ? probe.keyframe : Math.max(0, startSec)),
     "-i",

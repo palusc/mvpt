@@ -482,7 +482,7 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
   const range = req.headers.range;
 
   const pipeFile = (opts?: { start: number; end: number }) => {
-    const stream = createReadStream(item.filePath, opts);
+    const stream = createReadStream(item.filePath, { ...opts, highWaterMark: 256 * 1024 });
     stream.on("error", () => {
       if (!res.headersSent) res.status(500).end();
       else res.destroy();
@@ -515,6 +515,9 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
     } else {
       start = parseInt(match[1], 10);
       end = match[2] ? Math.min(parseInt(match[2], 10), size - 1) : size - 1;
+      // Offene Anfragen ("bytes=0-") nie bis zum Dateiende bedienen: Der Browser holt sonst
+      // so viel wie möglich im Voraus (bei NAS = Gigabyte). Stückweise ausliefern, wie es auch Plex/Jellyfin tun.
+      if (!match[2]) end = Math.min(end, start + DIRECT_CHUNK_BYTES - 1);
     }
   }
   if (!Number.isFinite(start) || !Number.isFinite(end) || start >= size || start > end) {
@@ -538,6 +541,8 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
 }));
 
 // Transcoded playback with hardware acceleration, quality presets & multi-audio selection.
+const DIRECT_CHUNK_BYTES = 12 * 1024 * 1024;
+
 mediaRouter.get("/:id/transcode", asyncHandler( async (req, res) => {
   const item = await prisma.mediaItem.findUnique({ where: { id: req.params.id } });
   if (!item) return res.status(404).json({ error: "Not found" });
