@@ -12341,3 +12341,72 @@ button.ms-tab.active {
   white-space: nowrap;
   border: 0;
 }
+
+/* ===================================================================
+   POLISH 2026-12 (cascade-last)
+   1) Tile hover panel is pure black (keeps its border/outline).
+   2) Portrait covers grow evenly in every direction (no upward lift).
+   3) Buttons only change colour on hover: no lifting / sliding.
+   =================================================================== */
+.nf-tile .nf-hover-card,
+.nf-tile:hover .nf-hover-card,
+.nf-tile:focus-within .nf-hover-card {
+  background: #000;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.nf-tile.has-card-info:not(:hover):not(:focus-within) .nf-hover-card,
+.nf-tile:not(.has-card-info) .nf-hover-card {
+  background: transparent;
+}
+
+.nf-tile:not(.has-card-info):hover .nf-hover-card,
+.nf-tile:not(.has-card-info):focus-within .nf-hover-card {
+  background: #000;
+}
+
+.nf-editorial-footer,
+.nf-editorial-footer:hover {
+  background: linear-gradient(
+    to top,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.7) 86%,
+    transparent 100%
+  );
+}
+
+.nf-editorial-scrim {
+  background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.72) 16%, rgba(0, 0, 0, 0.2) 34%, transparent 52%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nf-tile.nf-poster-tile:not(.tv-tile) > .card {
+    transform-origin: center center;
+  }
+
+  .nf-tile.nf-poster-tile:not(.tv-tile):hover > .card,
+  .nf-tile.nf-poster-tile:not(.tv-tile):has(:focus-visible) > .card {
+    transform: scale(1.06);
+  }
+
+  .nf-tile.nf-poster-tile:not(.tv-tile):hover .poster.nf-editorial-poster,
+  .nf-tile.nf-poster-tile:not(.tv-tile):has(:focus-visible) .poster.nf-editorial-poster {
+    border-color: #4a4c54;
+    border-bottom-color: #4a4c54;
+  }
+}
+
+button:hover,
+button:active,
+.nf-hover-btn:hover,
+.nf-hover-play:hover,
+.hero-text .banner-actions .nf-hero-play:hover,
+.hero-text .banner-actions .nf-hero-info:hover,
+.hero-text .banner-actions button.nf-icon-btn:hover,
+button.cinema-skip-intro-btn:hover,
+button.cinema-error-primary:hover,
+button.cinema-error-secondary:hover,
+button.round:hover {
+  transform: none;
+}
