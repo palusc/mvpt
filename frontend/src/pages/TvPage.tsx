@@ -249,11 +249,21 @@ export default function TvPage({ settings }: { settings: AppSettings }) {
       }
     }
     if (mods.iptv && iptvChannels.length > 0) {
-      const prioritized = [
-        ...favoriteChannels,
-        ...iptvChannels.filter((c) => !favSet.has(c.id) && Boolean(c.logoUrl)),
-        ...iptvChannels.filter((c) => !favSet.has(c.id) && !c.logoUrl),
-      ];
+      // Hero shows recognisable channels: skip shopping/religious/unsorted lists and logo-less rows.
+      const heroOk = (c: IptvChannel) =>
+        Boolean(c.logoUrl) && !/shop|relig|legislative|undefined|adult|xxx/i.test(c.groupName ?? "");
+      const byRubrik = (c: IptvChannel) => RUBRIK_ORDER.indexOf(rubrikFor(c.name, c.groupName) as (typeof RUBRIK_ORDER)[number]);
+      const pool = iptvChannels.filter((c) => !favSet.has(c.id) && heroOk(c));
+      // One standout per rubric first so the hero is varied (news, sport, films, …).
+      const picked: IptvChannel[] = [];
+      const usedRubrik = new Set<number>();
+      for (const c of pool) {
+        const r = byRubrik(c);
+        if (r < 0 || usedRubrik.has(r)) continue;
+        usedRubrik.add(r);
+        picked.push(c);
+      }
+      const prioritized = [...favoriteChannels, ...picked, ...pool];
       const seen = new Set<string>();
       for (const ch of prioritized) {
         if (slides.length >= 5) break;

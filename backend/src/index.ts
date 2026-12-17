@@ -28,6 +28,7 @@ import { ratingsRouter } from "./routes/ratings.js";
 import { youtubeRouter } from "./routes/youtube.js";
 import { bootstrapFromEnv, isFfmpegAvailable, startAutoScanner } from "./services/bootstrap.js";
 import { stopOptimizerOnShutdown } from "./services/optimizer.js";
+import { seedDefaultIptv } from "./services/iptv.js";
 import { seedDefaults } from "./services/seedChannels.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -145,6 +146,7 @@ const ready = Promise.all([
   seedDefaults().catch((err) => console.error("Failed to seed defaults:", err)),
   bootstrapFromEnv().catch((err) => console.error("Failed to run env bootstrap:", err)),
 ]);
+void seedDefaultIptv().catch(() => {});
 
 // ponytail: a single unhandled rejection (e.g. Prisma FK error in a route
 // without try/catch) must never take the whole server down — log and keep

@@ -121,3 +121,21 @@ export async function importPlaylist(sourceId: string, text: string): Promise<nu
 
   return channels.length;
 }
+
+/**
+ * First start with an empty IPTV list: connect the public German playlist so the TV page
+ * is filled out of the box. Runs in the background, never blocks startup, silently skips
+ * when offline. Disable with DISABLE_IPTV_SEED=true (or by deleting the source in Management
+ * - it is only added again while no source exists at all).
+ */
+export async function seedDefaultIptv(): Promise<void> {
+  if (process.env.DISABLE_IPTV_SEED === "true" || process.env.DISABLE_DEMO_SEED === "true") return;
+  if ((await prisma.iptvSource.count()) > 0) return;
+  const url = "https://iptv-org.github.io/iptv/countries/de.m3u";
+  const source = await prisma.iptvSource.create({ data: { name: "IPTV-org · Deutschland", url } });
+  try {
+    await importPlaylist(source.id, await fetchPlaylist(url));
+  } catch {
+    await prisma.iptvSource.delete({ where: { id: source.id } }).catch(() => {});
+  }
+}
