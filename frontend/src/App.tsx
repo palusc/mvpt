@@ -55,7 +55,6 @@ const PlaylistDetailPage = lazyWithRetry(() => import("./pages/PlaylistDetailPag
 const PhotosPage = lazyWithRetry(() => import("./pages/PhotosPage"));
 const PlaylistsPage = lazyWithRetry(() => import("./pages/PlaylistsPage"));
 const RoomPage = lazyWithRetry(() => import("./pages/RoomPage"));
-const WatchlistPage = lazyWithRetry(() => import("./pages/WatchlistPage"));
 const WatchPartyLobbyPage = lazyWithRetry(() => import("./pages/WatchPartyLobbyPage"));
 const YouTubePage = lazyWithRetry(() => import("./pages/YouTubePage"));
 
@@ -124,14 +123,7 @@ export default function App() {
                     </RequireAuth>
                   }
                 />
-                <Route
-                  path="/watchlist"
-                  element={
-                    <RequireModule enabled={mods.watchlist}>
-                      <WatchlistPage settings={settings} />
-                    </RequireModule>
-                  }
-                />
+                <Route path="/watchlist" element={<Navigate to="/me?tab=watchlist" replace />} />
                 <Route
                   path="/person/:name"
                   element={

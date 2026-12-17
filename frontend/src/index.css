@@ -10597,3 +10597,9 @@ button.nf-cast-link{display:flex;flex-direction:column;align-items:center;flex:0
 .ms-settings-wrap > .ms-settings-head { grid-column: 1 / -1; margin-bottom: 4px; }
 .nf-hero-overlay button.nf-icon-btn { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
 .nf-hero-overlay button.nf-icon-btn svg { display: block; margin: 0; flex: none; }
+
+/* Überarbeitung 6: Hero-Logo linksbündig mit den Infos, Profilmenü optisch am Rand */
+.hero-text .hero-logo-wrap { justify-content: flex-start; margin: 0 0 6px; }
+.hero-text .hero-logo-img { margin: 0; object-position: left bottom; }
+.hero-text .hero-logo-wrap h1 { text-align: left; }
+.profile-menu { left: -6px; top: calc(100% + 8px); }

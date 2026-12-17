@@ -151,7 +151,7 @@ export default function TopNav({
                       <span>{t("mySpace")}</span>
                     </Link>
                     {mods.watchlist && (
-                      <Link to="/watchlist" onClick={() => setMenuOpen(false)}>
+                      <Link to="/me?tab=watchlist" onClick={() => setMenuOpen(false)}>
                         <Bookmark size={15} />
                         <span>{t("watchlist")}</span>
                         {watchlistCount ? <span className="profile-menu-count">{watchlistCount}</span> : null}
