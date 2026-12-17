@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { api, getCached, MediaItem } from "../api/client";
 import { formatDuration } from "../format";
+import { useI18n } from "../i18n";
 import { coverGradient, displayTitle, itemPosterSrc } from "./MediaCard";
 import { usePreviewModal } from "./NetflixPreviewModal";
 
@@ -21,6 +22,7 @@ function pickRandom<T>(arr: T[], excludeId?: string): T {
 }
 
 export default function SurpriseMeModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { openPreview } = usePreviewModal();
 
@@ -149,7 +151,7 @@ export default function SurpriseMeModal({ open, onClose }: { open: boolean; onCl
   if (!open) return null;
 
   return createPortal(
-    <div className="surprise-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Überrasch mich">
+    <div className="surprise-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={t("surpriseMe")}>
       <div className="surprise-modal" onClick={(e) => e.stopPropagation()}>
         <div className="surprise-header">
           <div className="surprise-title-wrap">

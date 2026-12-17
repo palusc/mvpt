@@ -1113,7 +1113,7 @@ export default function SettingsPage() {
                       autoComplete="off"
                     />
                     {settings.tmdbApiKeySet && (
-                      <button type="button" className="danger" onClick={clearTmdbKey}>
+                      <button type="button" className="danger" aria-label="Remove" title="Remove" onClick={clearTmdbKey}>
                         <Trash2 size={14} />
                       </button>
                     )}

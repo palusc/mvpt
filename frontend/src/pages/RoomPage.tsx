@@ -918,7 +918,7 @@ export default function RoomPage({ settings }: { settings: AppSettings }) {
 
         {/* In-Room Switch Title Modal */}
         {pickerOpen && (
-          <div className="room-picker-backdrop" onClick={() => setPickerOpen(false)}>
+          <div className="room-picker-backdrop" role="dialog" aria-modal="true" onClick={() => setPickerOpen(false)}>
             <div className="room-picker-modal" onClick={(e) => e.stopPropagation()}>
               <div className="room-picker-head">
                 <div>

@@ -794,7 +794,7 @@ function MediathekDetailModal({
                     .filter(Boolean)
                     .join(" · ");
                   return (
-                    <div key={rel.id} className="nf-more-card" onClick={() => onSelectOther(rel)}>
+                    <div key={rel.id} className="nf-more-card" role="button" tabIndex={0} onClick={() => onSelectOther(rel)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelectOther(rel); } }}>
                       <div className="nf-more-thumb" style={{ background: coverGradient(rel.title) }}>
                         <img
                           className="nf-more-thumb-img"

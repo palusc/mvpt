@@ -32,7 +32,7 @@ export default function PWAInstallButton({ compact = false }: { compact?: boolea
       </button>
 
       {showHelp && (
-        <div className="modal-backdrop" onClick={() => setShowHelp(false)}>
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={t("installApp")} onClick={() => setShowHelp(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3>{t("installApp")}</h3>
