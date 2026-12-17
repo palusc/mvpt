@@ -152,7 +152,14 @@ export default function SurpriseMeModal({ open, onClose }: { open: boolean; onCl
 
   return createPortal(
     <div className="surprise-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={t("surpriseMe")}>
-      <div className="surprise-modal" onClick={(e) => e.stopPropagation()}>
+      <div className={`surprise-modal${landed ? " is-landed" : ""}`} onClick={(e) => e.stopPropagation()}>
+        {picked && (
+          <div
+            className="surprise-ambient"
+            aria-hidden="true"
+            style={{ backgroundImage: `url(${itemPosterSrc(picked)})`, opacity: landed ? 1 : 0 }}
+          />
+        )}
         <div className="surprise-header">
           <div className="surprise-title-wrap">
             <Shuffle size={18} style={{ color: "var(--accent)" }} />
@@ -211,8 +218,6 @@ export default function SurpriseMeModal({ open, onClose }: { open: boolean; onCl
             ) : (
               <>
                 <div className="surprise-center-frame" aria-hidden="true" />
-                <div className="surprise-pointer-top" aria-hidden="true" />
-                <div className="surprise-pointer-bottom" aria-hidden="true" />
                 <div
                   className={`surprise-reel-track${animateTrack ? " animating" : ""}`}
                   style={{ transform: `translate3d(${translateX}px, 0, 0)` }}
@@ -222,7 +227,7 @@ export default function SurpriseMeModal({ open, onClose }: { open: boolean; onCl
                     return (
                       <div
                         key={`${m.id}-${idx}`}
-                        className={`surprise-reel-card${isWinner ? " winner" : ""}`}
+                        className={`surprise-reel-card${isWinner ? " winner" : ""}${landed && !isWinner ? " dim" : ""}`}
                         style={{ background: coverGradient(displayTitle(m)) }}
                       >
                         <img
@@ -250,11 +255,12 @@ export default function SurpriseMeModal({ open, onClose }: { open: boolean; onCl
         <div className="surprise-result">
           {spinning ? (
             <div className="surprise-spinning-status">
-              <span>Wird ausgelost…</span>
+              <span className="surprise-dots" aria-label="Wird ausgelost"><i /><i /><i /></span>
             </div>
           ) : landed && picked ? (
             <div className="surprise-picked-wrap">
               <div className="surprise-picked-info">
+                <span className="surprise-picked-kicker">{picked.showName ? "Serie" : "Film"}</span>
                 <h3>{picked.showName || displayTitle(picked)}</h3>
                 <div className="surprise-picked-meta">
                   {picked.year && <span>{picked.year}</span>}

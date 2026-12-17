@@ -8,7 +8,15 @@ collectionsRouter.use(requireAuth);
 
 collectionsRouter.get("/", asyncHandler( async (_req, res) => {
   const collections = await prisma.collection.findMany({
-    include: { _count: { select: { items: true } } },
+    include: {
+      _count: { select: { items: true } },
+      // A few titles give the tile its artwork (franchise look: backdrop + logo + poster fan).
+      items: {
+        take: 4,
+        orderBy: [{ year: "asc" }, { title: "asc" }],
+        select: { id: true, title: true, year: true, posterUrl: true, backdropUrl: true, logoUrl: true },
+      },
+    },
     orderBy: { name: "asc" },
   });
   res.json(collections.filter((c) => c._count.items >= 2));

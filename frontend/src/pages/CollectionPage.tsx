@@ -9,7 +9,7 @@ import { useI18n } from "../i18n";
 export default function CollectionPage({ settings }: { settings: AppSettings }) {
   const { t } = useI18n();
   const { id } = useParams<{ id: string }>();
-  const [collection, setCollection] = useState<(Collection & { items: MediaItem[] }) | null>(null);
+  const [collection, setCollection] = useState<(Omit<Collection, "items"> & { items: MediaItem[] }) | null>(null);
 
   useEffect(() => {
     if (id) api.collection(id).then(setCollection).catch(() => {});

@@ -3,6 +3,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, Collection, getCached, Library, MediaItem, Playlist, Settings as AppSettings } from "../api/client";
 import EmptyBanner from "../components/EmptyBanner";
+import CollectionTile from "../components/CollectionTile";
 import MediaCard, { coverGradient, displayTitle, itemPosterSrc, tintGradient } from "../components/MediaCard";
 import { usePreviewModal } from "../components/NetflixPreviewModal";
 import RailRow from "../components/RailRow";
@@ -447,24 +448,11 @@ export default function LibraryPage({ settings, section }: { settings: AppSettin
                 </RailRow>
               )}
               {collections.length > 0 && (
-                <div className="rail">
-                  <div className="section-title rail-title"><span>{t("collections")}</span></div>
-                  <div className="grid row rail-scroller">
-                    {collections.map((c) => (
-                      <Link key={c.id} className="card" to={`/collections/${c.id}`}>
-                        <div className="poster" style={{ background: coverGradient(c.name) }}>
-                          <div className="poster-scrim" />
-                        </div>
-                        <div className="card-info">
-                          <div className="card-info-title">{c.name}</div>
-                          <div className="card-info-meta">
-                            {c._count?.items ?? 0} {t("titlesCount")}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+                <RailRow title={t("collections")}>
+                  {collections.map((c) => (
+                    <CollectionTile key={c.id} collection={c} />
+                  ))}
+                </RailRow>
               )}
               {scoped.slice(0, 20).length > 0 && (
                 <RailRow title={t("recentlyAdded")} className="rail-poster">

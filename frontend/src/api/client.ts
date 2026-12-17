@@ -251,7 +251,7 @@ export const api = {
       setCached("continueWatching", []);
     }),
   collections: () => request<Collection[]>("/collections").then((d) => setCached("collections", d)),
-  collection: (id: string) => request<Collection & { items: MediaItem[] }>(`/collections/${id}`),
+  collection: (id: string) => request<Omit<Collection, "items"> & { items: MediaItem[] }>(`/collections/${id}`),
   updateProgress: (id: string, positionSec: number) =>
     request(`/media/${id}/progress`, { method: "PUT", body: JSON.stringify({ positionSec }) }),
   updateProgressKeepalive: (id: string, positionSec: number) => {
@@ -533,10 +533,20 @@ export function saveVolume(v: number): void {
   }
 }
 
+export interface CollectionPreviewItem {
+  id: string;
+  title: string;
+  year: number | null;
+  posterUrl: string | null;
+  backdropUrl: string | null;
+  logoUrl: string | null;
+}
+
 export interface Collection {
   id: string;
   name: string;
   _count?: { items: number };
+  items?: CollectionPreviewItem[];
 }
 
 export type RoomReactionKind = "heart" | "flame" | "thumbsUp" | "sparkles" | "party";
