@@ -10544,11 +10544,7 @@ button.nf-cast-link{display:flex;flex-direction:column;align-items:center;flex:0
 .nf-play-btn .nf-play-progress{position:absolute;left:18px;right:18px;bottom:6px;height:3px;border-radius:999px;background:rgba(0,0,0,.16);overflow:hidden}
 .nf-play-btn .nf-play-progress>span{display:block;height:100%;border-radius:999px;background:#000}
 
-/* Schalter in Einstellungen */
-.ms-switch{width:46px;height:26px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);padding:2px;cursor:pointer;display:inline-flex;align-items:center;flex:none;transform:none;transition:background .2s ease}
-.ms-switch span{width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s ease}
-.ms-switch.on{background:#fff}
-.ms-switch.on span{transform:translateX(20px);background:#000}
+
 .nf-play-btn:has(.nf-play-progress){padding-top:4px;padding-bottom:14px;min-height:52px}
 .nf-play-btn .nf-play-progress{bottom:8px}
 
@@ -10565,3 +10561,34 @@ button.nf-cast-link{display:flex;flex-direction:column;align-items:center;flex:0
 
 /* Springen: Standbild der Zielstelle, bis der Stream da ist */
 .cinema-seek-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;filter:brightness(.7);pointer-events:none}
+
+/* ===== Overhaul 4 ===== */
+/* Hero: Titel, Infos und Buttons bündig links */
+.hero-text,.hero-text .hero-logo-wrap,.hero-text .hero-logo,.hero-text h1,.hero-text .nf-hero-meta{text-align:left;justify-content:flex-start;align-items:flex-start}
+.hero-text .nf-hero-meta{display:flex;flex-wrap:wrap}
+
+/* Überrasch mich: weiche Ränder über Maske statt schwarzer Ecken */
+.surprise-edge-fade{display:none}
+.surprise-reel-window{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+
+/* Mein Bereich: Tabs in einer Zeile, auf dem Handy wischbar */
+.ms-tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.ms-tabs::-webkit-scrollbar{display:none}
+.ms-tab,button.ms-tab{white-space:nowrap;flex:none}
+
+/* Handy: Hauptnavigation kompakter, damit alle Punkte sichtbar sind */
+@media (max-width:520px){
+  .topbar{gap:6px}
+  .nav-links{gap:0;flex:1;min-width:0}
+  .nav-links a{padding:7px 8px !important;font-size:13.5px !important}
+}
+.hero-text .nf-hero-meta{gap:6px 14px}
+.hero-text .nf-hero-meta>*{padding-left:0;padding-right:0;margin:0}
+@media (max-width:520px){
+  .nav-links a{padding:6px 6px !important;font-size:13px !important}
+  .ms-tabs{display:flex;width:100%}
+  .ms-tab,button.ms-tab{padding:9px 11px;font-size:13px;gap:6px}
+  .ms-tab-count{display:none}
+}
+.hero-text .nf-hero-meta{padding-left:0 !important;margin-left:0 !important}
+@media (max-width:520px){.ms-tab,button.ms-tab{padding:9px 8px;gap:4px;font-size:12.5px}.ms-tabs{padding:3px;gap:2px}}

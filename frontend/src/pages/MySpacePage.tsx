@@ -16,7 +16,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { FormEvent, useContext, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import WatchlistView from "../components/WatchlistView";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   api,
   clearToken,
@@ -42,7 +43,7 @@ import { LangCode, LANGUAGES, useI18n } from "../i18n";
 import { isWatchPartyPreferred, SettingsContext, setWatchPartyPreferred, useEnabledModules } from "../useSettings";
 import { useWatchlist } from "../useWatchlist";
 
-type MySpaceTab = "history" | "requests" | "settings";
+type MySpaceTab = "history" | "watchlist" | "requests" | "settings";
 
 const REQUEST_KINDS: { id: RequestKind; label: string }[] = [
   { id: "MOVIE", label: "Film" },
@@ -90,17 +91,20 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
   const isTabAllowed = (tName: MySpaceTab) =>
     tName === "settings" ||
     (tName === "history" && mods.history) ||
+    (tName === "watchlist" && mods.watchlist) ||
     (tName === "requests" && mods.requests);
 
   const defaultTab: MySpaceTab = mods.history
     ? "history"
-    : mods.requests
-      ? "requests"
-      : "settings";
+    : mods.watchlist
+      ? "watchlist"
+      : mods.requests
+        ? "requests"
+        : "settings";
 
   const initialTab = ((): MySpaceTab => {
     const q = searchParams.get("tab");
-    if ((q === "requests" || q === "settings" || q === "history") && isTabAllowed(q)) {
+    if ((q === "watchlist" || q === "requests" || q === "settings" || q === "history") && isTabAllowed(q)) {
       return q;
     }
     return defaultTab;
@@ -131,7 +135,7 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
 
   useEffect(() => {
     const q = searchParams.get("tab");
-    if (q === "requests" || q === "settings" || q === "history") {
+    if (q === "watchlist" || q === "requests" || q === "settings" || q === "history") {
       setTab(isTabAllowed(q) ? q : defaultTab);
     } else if (!isTabAllowed(tab)) {
       setTab(defaultTab);
@@ -303,11 +307,17 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
             </button>
           )}
           {mods.watchlist && (
-            <Link to="/watchlist" className="ms-tab">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "watchlist"}
+              className={tab === "watchlist" ? "ms-tab active" : "ms-tab"}
+              onClick={() => selectTab("watchlist")}
+            >
               <Bookmark size={16} />
               <span>{t("myWatchlist")}</span>
               {watchlist.items.length > 0 && <span className="ms-tab-count">{watchlist.items.length}</span>}
-            </Link>
+            </button>
           )}
           <button
             type="button"
@@ -354,6 +364,12 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
                 </div>
               )
             )}
+          </section>
+        )}
+
+        {tab === "watchlist" && mods.watchlist && (
+          <section className="ms-panel">
+            <WatchlistView />
           </section>
         )}
 
@@ -521,24 +537,21 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
               </div>
 
               {adminParty && (
-                <div className="ms-setting-row">
+                <label className="ms-setting-row clickable">
                   <div>
                     <strong>Watch Party</strong>
                     <span>Gemeinsam schauen mit Freunden – standardmäßig aus, hier einschalten</span>
                   </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={partyOn}
-                    className={partyOn ? "ms-switch on" : "ms-switch"}
-                    onClick={() => {
-                      setWatchPartyPreferred(!partyOn);
-                      setPartyOn(!partyOn);
+                  <input
+                    type="checkbox"
+                    className="ms-switch"
+                    checked={partyOn}
+                    onChange={(e) => {
+                      setWatchPartyPreferred(e.target.checked);
+                      setPartyOn(e.target.checked);
                     }}
-                  >
-                    <span />
-                  </button>
-                </div>
+                  />
+                </label>
               )}
 
               <div className="ms-setting-row">
