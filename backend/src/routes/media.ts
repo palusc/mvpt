@@ -324,6 +324,17 @@ mediaRouter.get("/:id/image", asyncHandler( async (req, res) => {
   res.sendFile(path.resolve(item.filePath), { headers: { "Content-Type": imageMime(item.filePath) } });
 }));
 
+function videoMime(filePath: string): string {
+  switch (path.extname(filePath).toLowerCase()) {
+    case ".webm": return "video/webm";
+    case ".mkv": return "video/x-matroska";
+    case ".mov": return "video/quicktime";
+    case ".avi": return "video/x-msvideo";
+    case ".ts": return "video/mp2t";
+    default: return "video/mp4";
+  }
+}
+
 function imageMime(filePath: string): string {
   switch (path.extname(filePath).toLowerCase()) {
     case ".png": return "image/png";
@@ -470,7 +481,7 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
     void dispatchWebhook("playback.start", { title: item.title, mediaItemId: item.id, mode: "direct" });
     res.writeHead(200, {
       "Content-Length": fileStat.size,
-      "Content-Type": "video/mp4",
+      "Content-Type": videoMime(item.filePath),
       "Accept-Ranges": "bytes",
     });
     pipeFile();
@@ -507,7 +518,7 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
     "Content-Range": `bytes ${start}-${end}/${size}`,
     "Accept-Ranges": "bytes",
     "Content-Length": chunkSize,
-    "Content-Type": "video/mp4",
+    "Content-Type": videoMime(item.filePath),
   });
   pipeFile({ start, end });
 }));
