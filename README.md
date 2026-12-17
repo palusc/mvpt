@@ -23,6 +23,21 @@ Das Skript fragt nach Medienordner und Port, erzeugt ein Geheimnis und startet d
 
 Manuell: `cp .env.example .env && docker compose up -d --build`
 
+## NAS (Synology, QNAP, Unraid …)
+
+Auf dem NAS wird nichts gebaut – es wird nur das fertige Image geladen. Per SSH oder im Terminal des NAS:
+
+```bash
+mkdir -p /volume1/docker/movpot && cd /volume1/docker/movpot
+curl -fsSL https://raw.githubusercontent.com/palusc/mvpt/main/docker-compose.nas.yml -o docker-compose.yml
+docker compose up -d
+```
+
+Dann `http://<nas-ip>:1101/admin` öffnen. Den Medienordner stellt man vorher in `docker-compose.yml` bei `volumes` ein (z. B. `/volume1/video:/media`). Update: `docker compose pull && docker compose up -d`.
+
+> **Wichtig (einmalig für den Repo-Besitzer):** GitHub → Profil → Packages → `mvpt` → Package settings → Change visibility → **Public**, sonst kann das NAS das Image nicht laden.
+> Nicht „Projekt aus Git-URL erstellen“ in der NAS-Oberfläche nutzen – das braucht `git` im NAS und scheitert dort.
+
 ## Medien hinzufügen
 
 Beim ersten Start entstehen die Ordner **Filme** und **Serien**. Im Management unter **Bibliotheken → Medien hochladen** Dateien oder Ordner hineinziehen – Filme landen in `Filme`, Episoden (`Show.S01E02.mkv`) in `Serien/Show/Staffel 01`. Alternativ Dateien per Netzwerkfreigabe ablegen und **Scannen** drücken. Uploads laufen im Hintergrund weiter.

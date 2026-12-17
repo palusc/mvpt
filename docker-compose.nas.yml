@@ -1,0 +1,22 @@
+# movpot fürs NAS: zieht das fertige Image, baut nichts (kein git, kein Build nötig).
+# Starten:  docker compose up -d      Aktualisieren:  docker compose pull && docker compose up -d
+services:
+  movpot:
+    image: ghcr.io/palusc/mvpt:latest
+    container_name: movpot
+    restart: unless-stopped
+    ports:
+      - "1101:1101"
+    environment:
+      PORT: 1101
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      DATABASE_URL: file:/data/movpot.db
+      MEDIA_ROOT: /media
+      TZ: Europe/Berlin
+      DISABLE_DEMO_SEED: "true"
+    volumes:
+      # Datenbank/Einstellungen (Ordner "data" neben dieser Datei)
+      - ./data:/data
+      # Medienordner: links den Pfad auf dem NAS anpassen, z. B. /volume1/video
+      - ./media:/media
