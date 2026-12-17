@@ -21,12 +21,14 @@ export function isLangCode(v: unknown): v is LangCode {
 
 const DICT = {
   de: {
+    searchPlaceholderTv: "TV durchsuchen",
+    searchPlaceholderMediathek: "Mediathek durchsuchen",
     navStart: "Start",
     navMovies: "Filme",
     navSeries: "Serien",
     navPlaylists: "Playlists",
     navYouTube: "YouTube",
-    searchPlaceholder: "Titel suchen…",
+    searchPlaceholder: "Filme & Serien durchsuchen",
     searchTitle: "Suchen",
     profileTitle: "Profil",
     watchlist: "Watchlist",
@@ -131,12 +133,14 @@ const DICT = {
     pictureInPicture: "Bild-in-Bild",
   },
   en: {
+    searchPlaceholderTv: "Search TV",
+    searchPlaceholderMediathek: "Search Mediathek",
     navStart: "Home",
     navMovies: "Movies",
     navSeries: "Series",
     navPlaylists: "Playlists",
     navYouTube: "YouTube",
-    searchPlaceholder: "Search titles…",
+    searchPlaceholder: "Search movies & series",
     searchTitle: "Search",
     profileTitle: "Profile",
     watchlist: "Watchlist",

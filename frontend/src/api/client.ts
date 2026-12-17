@@ -317,8 +317,10 @@ export const api = {
     request<MediaRequest>("/requests", { method: "POST", body: JSON.stringify(data) }),
   deleteRequest: (id: string) => request<void>(`/requests/${id}`, { method: "DELETE" }),
 
-  mediathekSearch: (params: { q: string; channel?: string; source?: "public" | "all"; limit?: number }) => {
-    const qs = new URLSearchParams({ q: params.q });
+  mediathekBrowse: () => request<MediathekBrowseResponse>("/entertain/mediathek/browse"),
+  mediathekSearch: (params: { q?: string; topic?: string; channel?: string; source?: "public" | "all"; limit?: number }) => {
+    const qs = new URLSearchParams({ q: params.q ?? "" });
+    if (params.topic) qs.set("topic", params.topic);
     if (params.channel) qs.set("channel", params.channel);
     if (params.source) qs.set("source", params.source);
     if (params.limit) qs.set("limit", String(params.limit));
@@ -346,6 +348,17 @@ export interface MediathekResult {
   websiteUrl: string | null;
   videoUrl: string;
   videoUrlLow: string | null;
+}
+
+export interface MediathekCategory {
+  id: string;
+  label: string;
+  items: MediathekResult[];
+}
+
+export interface MediathekBrowseResponse {
+  categories: MediathekCategory[];
+  quicklinks: string[];
 }
 
 export interface MediathekSearchResponse {

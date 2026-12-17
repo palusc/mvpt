@@ -1,5 +1,7 @@
 import {
   ArrowLeft,
+  Bell,
+  BellRing,
   Bookmark,
   ChevronLeft,
   ChevronRight,
@@ -8,6 +10,7 @@ import {
   Loader2,
   Play,
   Search,
+  Tv2,
   X,
 } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -15,6 +18,7 @@ import {
   api,
   getCached,
   getToken,
+  MediathekCategory,
   MediathekResult,
   setCached,
   Settings as AppSettings,
@@ -26,15 +30,18 @@ import StreamPlayer from "../components/StreamPlayer";
 import TileCard from "../components/TileCard";
 import TopNav from "../components/TopNav";
 import { formatCompactDuration, formatDuration } from "../format";
+import { useHeroSlider } from "../hooks/useHeroSlider";
 import { useI18n } from "../i18n";
 import { useWatchlist } from "../useWatchlist";
 
 const HERO_INTERVAL_MS = 14000;
 const SAVED_MEDIATHEK_KEY = "movpot_mediathek_saved";
+const FOLLOW_KEY = "movpot_mediathek_follow";
 const SAVED_CATEGORY = "__saved__";
+const FOLLOW_CATEGORY = "__follow__";
 
 const CHANNELS = [
-  { label: "Alle", value: "" },
+  { label: "Alle Sender", value: "" },
   { label: "ARD", value: "ARD" },
   { label: "ZDF", value: "ZDF" },
   { label: "arte", value: "arte" },
@@ -42,21 +49,6 @@ const CHANNELS = [
   { label: "phoenix", value: "phoenix" },
   { label: "KiKA", value: "KiKA" },
 ];
-
-/** Browse-on-load suggestions: curated real queries per public broadcaster. */
-const SUGGESTIONS: { channel: string; label: string; q: string }[] = [
-  { channel: "ARD", label: "ARD", q: "Tatort" },
-  { channel: "ZDF", label: "ZDF", q: "Kommissar" },
-  { channel: "arte", label: "arte", q: "Dokumentation" },
-  { channel: "3sat", label: "3sat", q: "Kulturzeit" },
-  { channel: "phoenix", label: "phoenix", q: "Geschichte" },
-  { channel: "KiKA", label: "KiKA", q: "Sendung mit der Maus" },
-];
-
-interface BrowseRow {
-  label: string;
-  items: MediathekResult[];
-}
 
 function posterSrc(item: MediathekResult): string {
   const token = getToken();
@@ -72,32 +64,29 @@ function formatBroadcastDate(iso: string | null): string | null {
   return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
-function loadSavedItems(): MediathekResult[] {
+function loadJson<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(SAVED_MEDIATHEK_KEY);
-    if (!raw) return [];
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return (Array.isArray(fallback) ? (Array.isArray(parsed) ? parsed : fallback) : parsed) as T;
   } catch {
-    return [];
+    return fallback;
   }
 }
 
-function saveSavedItems(items: MediathekResult[]) {
+function saveJson(key: string, value: unknown) {
   try {
-    localStorage.setItem(SAVED_MEDIATHEK_KEY, JSON.stringify(items.slice(0, 60)));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // ignore storage errors
   }
 }
 
 /**
- * Mediathek unified 1:1 with Start/Filme/Serien:
- * - TopNav integrated live search (debounced, with sender filter pills)
- * - Full-bleed dark-glass Hero Carousel featuring top highlights across broadcasters
- * - Zero-reload sender category pills (Alle, Gemerkt, ARD, ZDF, arte, 3sat, phoenix, KiKA)
- * - Clicking a tile opens the matching dark-glass Detail Modal (with related broadcasts & Play)
- * - Instant revisit caching via memCache + cinema StreamPlayer
+ * Mediathek, organised by KIND of programme (Krimi, Dokus, Kinder, …) – the broadcaster is only a
+ * small side note on each tile. Programmes ("Sendungen") can be followed and appear as quick links.
+ * Search on this page only searches the Mediathek.
  */
 export default function MediathekPage({ settings }: { settings: AppSettings }) {
   const { t } = useI18n();
@@ -113,19 +102,37 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
   const [playing, setPlaying] = useState<MediathekResult | null>(null);
   const [previewItem, setPreviewItem] = useState<MediathekResult | null>(null);
   const [previewHistory, setPreviewHistory] = useState<MediathekResult[]>([]);
-  const [browse, setBrowse] = useState<BrowseRow[]>(() => getCached<BrowseRow[]>("mediathekBrowse", []));
-  const [browseBusy, setBrowseBusy] = useState(
-    () => getCached<BrowseRow[]>("mediathekBrowse", []).length === 0,
+  const [categories, setCategories] = useState<MediathekCategory[]>(() =>
+    getCached<MediathekCategory[]>("mediathekCategories", []),
   );
-  const [savedItems, setSavedItems] = useState<MediathekResult[]>(loadSavedItems);
+  const [quicklinks, setQuicklinks] = useState<string[]>(() => getCached<string[]>("mediathekQuicklinks", []));
+  const [browseBusy, setBrowseBusy] = useState(
+    () => getCached<MediathekCategory[]>("mediathekCategories", []).length === 0,
+  );
+  const [browseError, setBrowseError] = useState<string | null>(null);
+  const [savedItems, setSavedItems] = useState<MediathekResult[]>(() => loadJson(SAVED_MEDIATHEK_KEY, []));
+  const [follows, setFollows] = useState<string[]>(() => loadJson<string[]>(FOLLOW_KEY, []));
+  const [show, setShow] = useState<string | null>(null);
+  const [showItems, setShowItems] = useState<MediathekResult[]>([]);
+  const [showBusy, setShowBusy] = useState(false);
 
   const savedIds = useMemo(() => new Set(savedItems.map((i) => i.id)), [savedItems]);
+  const followSet = useMemo(() => new Set(follows.map((f) => f.toLowerCase())), [follows]);
 
   const toggleSaved = useCallback((item: MediathekResult) => {
     setSavedItems((prev) => {
       const exists = prev.some((x) => x.id === item.id);
-      const next = exists ? prev.filter((x) => x.id !== item.id) : [item, ...prev];
-      saveSavedItems(next);
+      const next = exists ? prev.filter((x) => x.id !== item.id) : [item, ...prev].slice(0, 60);
+      saveJson(SAVED_MEDIATHEK_KEY, next);
+      return next;
+    });
+  }, []);
+
+  const toggleFollow = useCallback((topic: string) => {
+    setFollows((prev) => {
+      const exists = prev.some((x) => x.toLowerCase() === topic.toLowerCase());
+      const next = exists ? prev.filter((x) => x.toLowerCase() !== topic.toLowerCase()) : [topic, ...prev];
+      saveJson(FOLLOW_KEY, next);
       return next;
     });
   }, []);
@@ -137,9 +144,7 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
 
   const selectOtherDetail = useCallback((nextItem: MediathekResult) => {
     setPreviewItem((prev) => {
-      if (prev && prev.id !== nextItem.id) {
-        setPreviewHistory((h) => [...h, prev]);
-      }
+      if (prev && prev.id !== nextItem.id) setPreviewHistory((h) => [...h, prev]);
       return nextItem;
     });
   }, []);
@@ -147,8 +152,7 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
   const goBackDetail = useCallback(() => {
     setPreviewHistory((h) => {
       if (h.length === 0) return h;
-      const previous = h[h.length - 1];
-      setPreviewItem(previous);
+      setPreviewItem(h[h.length - 1]);
       return h.slice(0, -1);
     });
   }, []);
@@ -158,32 +162,65 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
     setPreviewItem(null);
   }, []);
 
-  const loadBrowse = useCallback(async () => {
-    const cached = getCached<BrowseRow[]>("mediathekBrowse", []);
-    if (cached.length === 0) setBrowseBusy(true);
-    const rows = await Promise.all(
-      SUGGESTIONS.map(async (s) => {
-        try {
-          const res = await api.mediathekSearch({ q: s.q, channel: s.channel, limit: 18 });
-          return res.results.length ? { label: s.label, items: res.results } : null;
-        } catch {
-          return null;
-        }
-      }),
-    );
-    const clean = rows.filter((r): r is BrowseRow => Boolean(r));
-    if (clean.length > 0) {
-      setCached("mediathekBrowse", clean);
-      setBrowse(clean);
-    }
-    setBrowseBusy(false);
+  const openShow = useCallback((topic: string) => {
+    setPreviewHistory([]);
+    setPreviewItem(null);
+    setQuery("");
+    setActiveCategory("");
+    setShow(topic);
+    window.scrollTo({ top: 0 });
   }, []);
 
   useEffect(() => {
-    void loadBrowse();
-  }, [loadBrowse]);
+    let alive = true;
+    if (categories.length === 0) setBrowseBusy(true);
+    api
+      .mediathekBrowse()
+      .then((res) => {
+        if (!alive) return;
+        setCached("mediathekCategories", res.categories);
+        setCached("mediathekQuicklinks", res.quicklinks);
+        setCategories(res.categories);
+        setQuicklinks(res.quicklinks);
+        setBrowseError(null);
+      })
+      .catch((err) => {
+        if (alive) setBrowseError(err instanceof Error ? err.message : "Mediathek nicht erreichbar");
+      })
+      .finally(() => {
+        if (alive) setBrowseBusy(false);
+      });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Live debounced search wired directly to TopNav
+  // Episodes of the opened programme.
+  useEffect(() => {
+    if (!show) {
+      setShowItems([]);
+      return;
+    }
+    let alive = true;
+    setShowBusy(true);
+    api
+      .mediathekSearch({ topic: show, q: "", limit: 48 })
+      .then((res) => {
+        if (alive) setShowItems(res.results);
+      })
+      .catch(() => {
+        if (alive) setShowItems([]);
+      })
+      .finally(() => {
+        if (alive) setShowBusy(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [show]);
+
+  // Live debounced search (Mediathek only).
   const trimmedQuery = query.trim();
   const searching = trimmedQuery.length > 0;
 
@@ -215,35 +252,53 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
           if (alive) setSearchBusy(false);
         });
     }, 320);
-
     return () => {
       alive = false;
       window.clearTimeout(timer);
     };
   }, [trimmedQuery, searchChannel]);
 
-  // Curate top 5 Hero highlights (1 standout long broadcast per broadcaster)
+  // Hero highlights: one standout long broadcast per kind of programme.
   const heroItems = useMemo<MediathekResult[]>(() => {
     const picks: MediathekResult[] = [];
-    for (const row of browse) {
+    const used = new Set<string>();
+    for (const cat of categories) {
       if (picks.length >= 5) break;
       const best =
-        row.items.find((i) => (i.durationSec ?? 0) >= 1500 && Boolean(i.description)) ?? row.items[0];
-      if (best) picks.push(best);
+        cat.items.find(
+          (i) => (i.durationSec ?? 0) >= 1500 && Boolean(i.description) && !used.has((i.topic ?? i.id).toLowerCase()),
+        ) ?? cat.items.find((i) => !used.has((i.topic ?? i.id).toLowerCase()));
+      if (best) {
+        used.add((best.topic ?? best.id).toLowerCase());
+        picks.push(best);
+      }
     }
     return picks;
-  }, [browse]);
+  }, [categories]);
 
   const activeCategoryItems = useMemo(() => {
     if (!activeCategory) return [];
     if (activeCategory === SAVED_CATEGORY) return savedItems;
-    return browse.find((r) => r.label.toLowerCase() === activeCategory.toLowerCase())?.items ?? [];
-  }, [activeCategory, savedItems, browse]);
+    return categories.find((c) => c.id === activeCategory)?.items ?? [];
+  }, [activeCategory, savedItems, categories]);
+
+  const activeCategoryLabel =
+    activeCategory === SAVED_CATEGORY ? "Gemerkt" : categories.find((c) => c.id === activeCategory)?.label ?? "";
+
+  // Quick links: followed programmes first, then the suggested ones.
+  const chips = useMemo(() => {
+    const out: { name: string; followed: boolean }[] = follows.map((name) => ({ name, followed: true }));
+    for (const name of quicklinks) {
+      if (!followSet.has(name.toLowerCase())) out.push({ name, followed: false });
+    }
+    return out;
+  }, [follows, quicklinks, followSet]);
 
   const relatedForPreview = useMemo(() => {
     if (!previewItem) return [];
     const pool = [
-      ...(browse.find((r) => r.label.toLowerCase() === previewItem.channel.toLowerCase())?.items ?? []),
+      ...categories.flatMap((c) => c.items).filter((i) => i.topic && i.topic === previewItem.topic),
+      ...categories.flatMap((c) => c.items),
       ...results,
     ];
     const seen = new Set<string>([previewItem.id]);
@@ -255,7 +310,7 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
       if (out.length >= 6) break;
     }
     return out;
-  }, [previewItem, browse, results]);
+  }, [previewItem, categories, results]);
 
   const renderTile = (r: MediathekResult) => {
     const isSaved = savedIds.has(r.id);
@@ -268,8 +323,8 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
         coverTitle={r.title}
         metaPrimary={r.title}
         metaSecondary={durLabel}
-        kindLabel={r.channel}
-        genreLabel={r.topic ?? formatBroadcastDate(r.broadcastDate)}
+        kindLabel={r.topic ?? r.channel}
+        genreLabel={r.topic ? r.channel : formatBroadcastDate(r.broadcastDate)}
         actionIcon="bookmark"
         actionActive={isSaved}
         actionLabel={isSaved ? t("onWatchlist") : t("addToWatchlist")}
@@ -279,6 +334,13 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
       />
     );
   };
+
+  const pillClass = (id: string) => `genre-pill${activeCategory === id ? " active" : ""}`;
+  const followedRowItems = useMemo(() => {
+    if (follows.length === 0) return [];
+    const all = categories.flatMap((c) => c.items);
+    return all.filter((i) => i.topic && followSet.has(i.topic.toLowerCase()));
+  }, [follows, followSet, categories]);
 
   return (
     <div>
@@ -334,6 +396,34 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
             <div className="empty-state">Keine Treffer — anderer Begriff oder Sender?</div>
           )}
         </div>
+      ) : show ? (
+        <div className="container mediathek-show">
+          <div className="mediathek-show-head">
+            <button type="button" className="ghost mediathek-show-back" onClick={() => setShow(null)}>
+              <ArrowLeft size={16} />
+              <span>Mediathek</span>
+            </button>
+            <h1 className="mediathek-show-title">{show}</h1>
+            <button
+              type="button"
+              className={`mediathek-follow-btn${followSet.has(show.toLowerCase()) ? " is-on" : ""}`}
+              onClick={() => toggleFollow(show)}
+            >
+              {followSet.has(show.toLowerCase()) ? <BellRing size={16} /> : <Bell size={16} />}
+              <span>{followSet.has(show.toLowerCase()) ? "Ich folge" : "Folgen"}</span>
+            </button>
+          </div>
+          {showBusy && showItems.length === 0 ? (
+            <div className="mediathek-loading">
+              <Loader2 size={22} className="spin" />
+              <span>Folgen werden geladen…</span>
+            </div>
+          ) : showItems.length > 0 ? (
+            <div className="grid genre-filtered-grid">{showItems.map(renderTile)}</div>
+          ) : (
+            <div className="empty-state">Keine Folgen gefunden.</div>
+          )}
+        </div>
       ) : (
         <div>
           {heroItems.length > 0 ? (
@@ -352,12 +442,10 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
                   <h1>{t("mediathekTitle")}</h1>
                 </div>
                 <div className="meta-row nf-hero-meta">
-                  <span>ARD</span>
-                  <span>ZDF</span>
-                  <span>arte</span>
-                  <span>3sat</span>
-                  <span>phoenix</span>
-                  <span>KiKA</span>
+                  <span>Krimi</span>
+                  <span>Dokus</span>
+                  <span>Kinder</span>
+                  <span>Kultur</span>
                 </div>
                 {browseBusy && (
                   <div className="mediathek-hero-loading">
@@ -370,12 +458,34 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
           )}
 
           <div className="container rows">
-            <div className="genre-switcher-bar" role="tablist" aria-label="Sender">
+            {chips.length > 0 && (
+              <div className="mediathek-quicklinks" aria-label="Sendungen">
+                <span className="mediathek-quicklinks-label">
+                  <Tv2 size={15} />
+                  Sendungen
+                </span>
+                <div className="mediathek-quicklinks-row">
+                  {chips.map((c) => (
+                    <button
+                      key={c.name}
+                      type="button"
+                      className={`mediathek-chip${c.followed ? " is-followed" : ""}`}
+                      onClick={() => openShow(c.name)}
+                    >
+                      {c.followed && <BellRing size={12} />}
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="genre-switcher-bar" role="tablist" aria-label="Art der Sendung">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeCategory === ""}
-                className={`genre-pill${activeCategory === "" ? " active" : ""}`}
+                className={pillClass("")}
                 onClick={() => setActiveCategory("")}
               >
                 Alle
@@ -385,22 +495,20 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
                   type="button"
                   role="tab"
                   aria-selected={activeCategory === SAVED_CATEGORY}
-                  className={`genre-pill${activeCategory === SAVED_CATEGORY ? " active" : ""}`}
-                  onClick={() =>
-                    setActiveCategory((prev) => (prev === SAVED_CATEGORY ? "" : SAVED_CATEGORY))
-                  }
+                  className={pillClass(SAVED_CATEGORY)}
+                  onClick={() => setActiveCategory((p) => (p === SAVED_CATEGORY ? "" : SAVED_CATEGORY))}
                 >
                   Gemerkt
                 </button>
               )}
-              {CHANNELS.filter((c) => c.value !== "").map((c) => (
+              {categories.map((c) => (
                 <button
-                  key={c.value}
+                  key={c.id}
                   type="button"
                   role="tab"
-                  aria-selected={activeCategory === c.value}
-                  className={`genre-pill${activeCategory === c.value ? " active" : ""}`}
-                  onClick={() => setActiveCategory((prev) => (prev === c.value ? "" : c.value))}
+                  aria-selected={activeCategory === c.id}
+                  className={pillClass(c.id)}
+                  onClick={() => setActiveCategory((p) => (p === c.id ? "" : c.id))}
                 >
                   {c.label}
                 </button>
@@ -410,40 +518,45 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
             {activeCategory && (
               <section className="genre-filtered-section">
                 <div className="section-title genre-filtered-head">
-                  <span>{activeCategory === SAVED_CATEGORY ? "Gemerkt" : activeCategory}</span>
+                  <span>{activeCategoryLabel}</span>
                   <span className="genre-filtered-count">{activeCategoryItems.length}</span>
                 </div>
                 {activeCategoryItems.length > 0 ? (
                   <div className="grid genre-filtered-grid">{activeCategoryItems.map(renderTile)}</div>
                 ) : (
-                  <div className="empty-state">Noch keine Sendungen für diesen Sender geladen.</div>
+                  <div className="empty-state">Noch nichts in dieser Rubrik.</div>
                 )}
               </section>
             )}
 
             <div className={activeCategory ? "is-category-hidden" : undefined}>
-              {savedItems.length > 0 && (
-                <RailRow title="Gemerkt">{savedItems.map(renderTile)}</RailRow>
+              {followedRowItems.length > 0 && (
+                <RailRow title="Neu von deinen Sendungen">{followedRowItems.slice(0, 18).map(renderTile)}</RailRow>
               )}
+              {savedItems.length > 0 && <RailRow title="Gemerkt">{savedItems.map(renderTile)}</RailRow>}
 
-              {browse.map((row) => (
-                <RailRow key={row.label} title={row.label}>
-                  {row.items.map(renderTile)}
+              {categories.map((cat) => (
+                <RailRow key={cat.id} title={cat.label}>
+                  {cat.items.map(renderTile)}
                 </RailRow>
               ))}
 
-              {browseBusy && browse.length === 0 && (
+              {browseBusy && categories.length === 0 && (
                 <div className="mediathek-loading">
                   <Loader2 size={22} className="spin" />
                   <span>Sendungen werden geladen…</span>
                 </div>
               )}
 
-              {!browseBusy && browse.length === 0 && (
+              {!browseBusy && categories.length === 0 && (
                 <EmptyBanner
                   icon={Search}
                   title={t("mediathekTitle")}
-                  text="Oben rechts nach Sendungen suchen — z. B. „Tatort“, „Maus“ oder „Kulturzeit“."
+                  text={
+                    browseError
+                      ? `Die Mediathek ist gerade nicht erreichbar (${browseError}).`
+                      : "Oben rechts nach Sendungen suchen — z. B. „Tatort“, „Maus“ oder „Kulturzeit“."
+                  }
                   className="tv-empty"
                 />
               )}
@@ -458,7 +571,10 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
           previousItem={previewHistory.length > 0 ? previewHistory[previewHistory.length - 1] : null}
           related={relatedForPreview}
           isSaved={savedIds.has(previewItem.id)}
+          isFollowing={Boolean(previewItem.topic && followSet.has(previewItem.topic.toLowerCase()))}
           onToggleSave={() => toggleSaved(previewItem)}
+          onToggleFollow={() => previewItem.topic && toggleFollow(previewItem.topic)}
+          onOpenShow={() => previewItem.topic && openShow(previewItem.topic)}
           onPlay={() => {
             const target = previewItem;
             closeDetail();
@@ -474,7 +590,7 @@ export default function MediathekPage({ settings }: { settings: AppSettings }) {
         <StreamPlayer
           url={playing.videoUrl}
           title={playing.title}
-          subtitle={[playing.channel, playing.topic].filter(Boolean).join(" · ")}
+          subtitle={[playing.topic, playing.channel].filter(Boolean).join(" · ")}
           fallbackUrl={playing.websiteUrl}
           onClose={() => setPlaying(null)}
         />
@@ -499,17 +615,13 @@ const MediathekHero = memo(function MediathekHero({
   pausedByModal: boolean;
 }) {
   const { t } = useI18n();
-  const [index, setIndex] = useState(0);
   const [controlsHovered, setControlsHovered] = useState(false);
   const [bgFailed, setBgFailed] = useState<Record<string, boolean>>({});
+  const touchStartX = useRef<number | null>(null);
+  const slider = useHeroSlider(items);
   const n = items.length;
-  const safeIndex = n > 0 ? index % n : 0;
-  const current = items[safeIndex];
-  const paused = pausedByModal || controlsHovered || n < 2;
-
-  useEffect(() => {
-    if (index >= n && n > 0) setIndex(0);
-  }, [index, n]);
+  const { current } = slider;
+  const paused = pausedByModal || controlsHovered || n < 2 || slider.animating;
 
   if (!current) return null;
 
@@ -520,25 +632,40 @@ const MediathekHero = memo(function MediathekHero({
     <div
       className="banner stream-hero-banner"
       style={{ background: tintGradient(current.title) }}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touchStartX.current;
+        touchStartX.current = null;
+        if (start == null || n < 2) return;
+        const dx = (e.changedTouches[0]?.clientX ?? start) - start;
+        if (Math.abs(dx) > 48) slider.move(dx < 0 ? 1 : -1, true);
+      }}
     >
-      <div className="hero-track is-instant" aria-hidden="true">
-        <div className="hero-pane" style={{ background: tintGradient(current.title) }}>
-          {!bgFailed[current.id] && (
-            <img
-              key={current.id}
-              className="hero-pane-img"
-              src={posterSrc(current)}
-              alt=""
-              referrerPolicy="no-referrer"
-              decoding="async"
-              onError={() => setBgFailed((m) => ({ ...m, [current.id]: true }))}
-            />
-          )}
-        </div>
+      <div
+        className={`hero-track${slider.instant ? " is-instant" : slider.fast ? " is-fast" : ""}`}
+        style={{ transform: `translateX(${slider.shift}%)` }}
+        aria-hidden="true"
+      >
+        {slider.panes.map((item) => (
+          <div key={item.id} className="hero-pane" style={{ background: tintGradient(item.title) }}>
+            {!bgFailed[item.id] && (
+              <img
+                className="hero-pane-img"
+                src={posterSrc(item)}
+                alt=""
+                referrerPolicy="no-referrer"
+                decoding="async"
+                onError={() => setBgFailed((m) => ({ ...m, [item.id]: true }))}
+              />
+            )}
+          </div>
+        ))}
       </div>
 
       <div
-        className="hero-text is-in"
+        className={`hero-text is-${slider.textPhase}${slider.fast ? " is-fast" : ""}`}
         onMouseEnter={() => setControlsHovered(true)}
         onMouseLeave={() => setControlsHovered(false)}
       >
@@ -546,10 +673,10 @@ const MediathekHero = memo(function MediathekHero({
           <h1>{current.title}</h1>
         </div>
         <div className="meta-row nf-hero-meta">
-          <span>{current.channel}</span>
           {current.topic && <span className="nf-hero-genre">{current.topic}</span>}
           {current.durationSec ? <span>{formatCompactDuration(current.durationSec)}</span> : null}
           {dateLabel && <span>{dateLabel}</span>}
+          <span>{current.channel}</span>
         </div>
         <div className="banner-actions">
           <button type="button" className="primary nf-hero-play" onClick={() => onPlay(current)}>
@@ -577,7 +704,7 @@ const MediathekHero = memo(function MediathekHero({
           <button
             type="button"
             className="hero-nav-arrow hero-nav-prev"
-            onClick={() => setIndex((i) => (i - 1 + n) % n)}
+            onClick={() => slider.move(-1, true)}
             onMouseEnter={() => setControlsHovered(true)}
             onMouseLeave={() => setControlsHovered(false)}
             aria-label="Vorherige Sendung"
@@ -587,7 +714,7 @@ const MediathekHero = memo(function MediathekHero({
           <button
             type="button"
             className="hero-nav-arrow hero-nav-next"
-            onClick={() => setIndex((i) => (i + 1) % n)}
+            onClick={() => slider.move(1, true)}
             onMouseEnter={() => setControlsHovered(true)}
             onMouseLeave={() => setControlsHovered(false)}
             aria-label="Nächste Sendung"
@@ -603,21 +730,21 @@ const MediathekHero = memo(function MediathekHero({
               <button
                 key={item.id}
                 type="button"
-                className={i === safeIndex ? "dot-btn active" : "dot-btn"}
+                className={i === slider.activeIndex ? "dot-btn active" : "dot-btn"}
                 data-title={item.title}
-                onClick={() => setIndex(i)}
+                onClick={() => slider.goTo(i)}
                 aria-label={item.title}
               >
-                {i === safeIndex && (
+                {i === slider.activeIndex && (
                   <span
-                    key={`${item.id}-${safeIndex}`}
+                    key={`${item.id}-${slider.cycle}`}
                     className="dot-fill"
                     style={{
                       animationDuration: `${HERO_INTERVAL_MS}ms`,
                       animationPlayState: paused ? "paused" : "running",
                     }}
                     onAnimationEnd={() => {
-                      if (!paused) setIndex((prev) => (prev + 1) % n);
+                      if (!paused) slider.move(1, false);
                     }}
                   />
                 )}
@@ -635,7 +762,10 @@ function MediathekDetailModal({
   previousItem,
   related,
   isSaved,
+  isFollowing,
   onToggleSave,
+  onToggleFollow,
+  onOpenShow,
   onPlay,
   onSelectOther,
   onGoBack,
@@ -645,7 +775,10 @@ function MediathekDetailModal({
   previousItem: MediathekResult | null;
   related: MediathekResult[];
   isSaved: boolean;
+  isFollowing: boolean;
   onToggleSave: () => void;
+  onToggleFollow: () => void;
+  onOpenShow: () => void;
   onPlay: () => void;
   onSelectOther: (item: MediathekResult) => void;
   onGoBack: () => void;
@@ -732,6 +865,17 @@ function MediathekDetailModal({
               >
                 <Bookmark size={17} fill={isSaved ? "currentColor" : "none"} />
               </button>
+              {item.topic && (
+                <button
+                  type="button"
+                  className={`ghost nf-icon-btn${isFollowing ? " is-active" : ""}`}
+                  onClick={onToggleFollow}
+                  aria-label={isFollowing ? `„${item.topic}“ nicht mehr folgen` : `„${item.topic}“ folgen`}
+                  title={isFollowing ? `„${item.topic}“ nicht mehr folgen` : `„${item.topic}“ folgen`}
+                >
+                  {isFollowing ? <BellRing size={17} /> : <Bell size={17} />}
+                </button>
+              )}
               {item.websiteUrl && (
                 <a
                   href={item.websiteUrl}
@@ -758,6 +902,12 @@ function MediathekDetailModal({
                 {item.durationSec ? <span>{formatDuration(item.durationSec)}</span> : null}
               </div>
               {item.description && <p className="nf-overview">{item.description}</p>}
+              {item.topic && (
+                <button type="button" className="mediathek-all-episodes" onClick={onOpenShow}>
+                  Alle Folgen von „{item.topic}“
+                  <ChevronRight size={15} />
+                </button>
+              )}
             </div>
 
             {(item.topic || dateLabel) && (
@@ -784,7 +934,7 @@ function MediathekDetailModal({
 
           {related.length > 0 && (
             <div className="nf-section">
-              <h3>Mehr von {item.channel}</h3>
+              <h3>Mehr aus der Mediathek</h3>
               <div className="nf-more-grid">
                 {related.map((rel) => {
                   const relMeta = [

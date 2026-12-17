@@ -12410,3 +12410,126 @@ button.cinema-error-secondary:hover,
 button.round:hover {
   transform: none;
 }
+
+/* ===================================================================
+   MEDIATHEK: kinds of programme, followed shows, show page
+   =================================================================== */
+.mediathek-quicklinks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 18px;
+}
+
+.mediathek-quicklinks-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+}
+
+.mediathek-quicklinks-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.mediathek-quicklinks-row::-webkit-scrollbar {
+  display: none;
+}
+
+button.mediathek-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+button.mediathek-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+button.mediathek-chip.is-followed {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.mediathek-show {
+  padding-top: 96px;
+}
+
+.mediathek-show-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.mediathek-show-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+button.mediathek-show-back,
+button.mediathek-follow-btn,
+button.mediathek-all-episodes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+button.mediathek-show-back:hover,
+button.mediathek-follow-btn:hover,
+button.mediathek-all-episodes:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+button.mediathek-follow-btn.is-on {
+  background: #fff;
+  border-color: #fff;
+  color: #111;
+}
+
+button.mediathek-follow-btn.is-on:hover {
+  background: #e6e6e6;
+}
+
+button.mediathek-all-episodes {
+  margin-top: 14px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+}

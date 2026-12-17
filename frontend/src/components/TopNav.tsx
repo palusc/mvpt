@@ -3,7 +3,6 @@ import {
   Bookmark,
   ChevronDown,
   ChevronUp,
-  History,
   Image as ImageIcon,
   ListVideo,
   MessageSquarePlus,
@@ -30,12 +29,14 @@ export default function TopNav({
   query,
   onQuery,
   watchlistCount,
+  searchPlaceholder,
 }: {
   siteName?: string;
   active?: NavSection;
   query?: string;
   onQuery?: (q: string) => void;
   watchlistCount?: number;
+  searchPlaceholder?: string;
 }) {
   const navigate = useNavigate();
   const { t } = useI18n();
@@ -48,6 +49,14 @@ export default function TopNav({
   const menuRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchExpanded = Boolean(searchOpen || query);
+  // Search always covers the area you are in: Filme & Serien on Start/Filme/Serien, TV on TV, Mediathek on Mediathek.
+  const placeholder =
+    searchPlaceholder ??
+    (active === "tv" || active === "live" || active === "iptv"
+      ? t("searchPlaceholderTv")
+      : active === "mediathek"
+        ? t("searchPlaceholderMediathek")
+        : t("searchPlaceholder"));
 
   // Slim top bar: Playlists live inside the category pills on Start, Filme, and Serien.
   const sections: { key: NavSection; label: string; to: string }[] = [
@@ -154,11 +163,11 @@ export default function TopNav({
                       <ListVideo size={15} />
                       <span>{t("navPlaylists")}</span>
                     </Link>
-                    {mods.history && (
-                      <Link to="/me?tab=history" onClick={() => setMenuOpen(false)}>
-                        <History size={15} />
-                        <span>Verlauf</span>
-                      </Link>
+                    {mods.surpriseMe && (
+                      <button type="button" className="menu-item" onClick={openSurpriseRoulette}>
+                        <Shuffle size={15} />
+                        <span>{t("surpriseMe")}</span>
+                      </button>
                     )}
 
                     <div className="menu-divider" />
@@ -193,12 +202,6 @@ export default function TopNav({
                             <span>Watch Party</span>
                           </Link>
                         )}
-                        {mods.surpriseMe && (
-                          <button type="button" className="menu-item" onClick={openSurpriseRoulette}>
-                            <Shuffle size={15} />
-                            <span>{t("surpriseMe")}</span>
-                          </button>
-                        )}
                         {mods.requests && (
                           <Link to="/me?tab=requests" onClick={() => setMenuOpen(false)}>
                             <MessageSquarePlus size={15} />
@@ -206,7 +209,7 @@ export default function TopNav({
                           </Link>
                         )}
 
-                        {(mods.youtube || mods.photos || mods.watchParty || mods.surpriseMe || mods.requests) && (
+                        {(mods.youtube || mods.photos || mods.watchParty || mods.requests) && (
                           <div className="menu-divider" />
                         )}
                         <a href="/admin" onClick={() => setMenuOpen(false)}>
@@ -248,7 +251,7 @@ export default function TopNav({
                 ref={searchInputRef}
                 tabIndex={searchExpanded ? 0 : -1}
                 aria-hidden={!searchExpanded}
-                placeholder={t("searchPlaceholder")}
+                placeholder={placeholder}
                 value={query ?? ""}
                 onChange={(e) => onQuery(e.target.value)}
                 onBlur={() => {
