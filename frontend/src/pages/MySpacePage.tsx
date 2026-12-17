@@ -16,7 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   api,
   clearToken,

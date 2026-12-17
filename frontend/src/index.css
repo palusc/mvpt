@@ -1,4 +1,4 @@
-/* keep in sync with admin/src/index.css (:root tokens) */
+
 :root {
   --bg: #000;
   --bg-elevated: #16161d;
@@ -48,9 +48,6 @@ a {
   padding: 0 40px 60px;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Top nav — full-bleed, always-solid dark bar with plain tracked links   */
-/* ---------------------------------------------------------------------- */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -116,13 +113,6 @@ a {
   flex-shrink: 0;
 }
 
-.search-input {
-  min-width: 200px;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Buttons                                                                */
-/* ---------------------------------------------------------------------- */
 button {
   font-family: inherit;
   display: inline-flex;
@@ -204,7 +194,6 @@ a:focus-visible,
   outline-offset: 2px;
 }
 
-/* Inputs */
 input,
 select {
   font-family: inherit;
@@ -227,41 +216,6 @@ select:focus {
   background: var(--surface-hover);
 }
 
-/* ---------------------------------------------------------------------- */
-/* Stat tiles                                                             */
-/* ---------------------------------------------------------------------- */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin: 28px 0 36px;
-}
-
-.stat-tile {
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-}
-
-.stat-tile .value {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-
-.stat-tile .label {
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-top: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Section headings + rows                                                */
-/* ---------------------------------------------------------------------- */
 .section-title {
   font-size: 20px;
   font-weight: 700;
@@ -272,21 +226,6 @@ select:focus {
   justify-content: space-between;
 }
 
-.filter-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 10px;
-}
-
-.chip-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* Media grid — spacious, unobstructed 16:9 cinema tiles everywhere */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -294,8 +233,6 @@ select:focus {
   margin-top: 16px;
 }
 
-/* Netflix rail: full-bleed horizontal carousel. Breaks out of .container
-   padding so the track runs edge-to-edge; title/arrows stay aligned. */
 .rail {
   margin: 0 -40px;
   padding: 0;
@@ -309,7 +246,7 @@ select:focus {
 .rail-scroller {
   grid-template-columns: none;
   grid-auto-flow: column;
-  /* Netflix density: ~6 tiles across, wider than tall, next peeked at edge */
+  
   grid-auto-columns: clamp(210px, 17vw, 300px);
   gap: 10px;
   margin-top: 0;
@@ -327,11 +264,6 @@ select:focus {
 
 .rail-scroller > * {
   scroll-snap-align: start;
-}
-
-.rail-arrows {
-  display: inline-flex;
-  gap: 6px;
 }
 
 .rail-arrow {
@@ -445,39 +377,6 @@ select:focus {
   background: #fff;
 }
 
-.card-info {
-  padding: 10px 2px 0;
-}
-
-.card-info-title {
-  font-size: 14px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.18s ease;
-}
-
-.card-wrap:hover .card-info-title {
-  color: #fff;
-}
-
-.card-info-meta {
-  margin-top: 2px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ponytail: title/meta under every tile stays visible in rails too
-   (removing it made Filme/Serien look broken). */
-
 .nf-tile {
   position: relative;
 }
@@ -505,30 +404,6 @@ select:focus {
     opacity: 1;
     transform: none;
   }
-}
-
-.nf-hover-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.nf-hover-play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  cursor: pointer;
-  background: #fff;
-  color: #000;
-  text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease;
-}
-
-.nf-hover-play:hover {
-  background: #e5e5e5;
-  transform: scale(1.06);
 }
 
 .nf-hover-btn {
@@ -562,53 +437,15 @@ select:focus {
   margin-bottom: 6px;
 }
 
-.nf-hover-rating {
-  color: var(--success);
-  font-weight: 700;
-}
-
-.nf-hover-title {
-  font-size: 14.5px;
-  font-weight: 650;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.nf-hover-sub {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.nf-hover-genres {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
-  margin-top: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 @media (hover: none) {
   .nf-hover-card {
     display: none;
   }
 }
-
-.card-body,
-.card h3,
-.card .meta {
+.card h3,.card .meta {
   display: none;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Hero banner — full-bleed, tall, bottom-fade into the page              */
-/* ---------------------------------------------------------------------- */
 .banner {
   position: relative;
   overflow: hidden;
@@ -725,36 +562,6 @@ select:focus {
   background: var(--bg-elevated);
 }
 
-/* ---------------------------------------------------------------------- */
-/* Login                                                                  */
-/* ---------------------------------------------------------------------- */
-.auth-shell {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 360px;
-  padding: 36px 32px;
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-
-.auth-card h2 {
-  margin: 0 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 22px;
-}
-
 form {
   display: flex;
   flex-direction: column;
@@ -766,25 +573,6 @@ form {
   font-size: 13px;
 }
 
-/* Library create form */
-.new-library-form {
-  max-width: 420px;
-  margin-bottom: 20px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  padding: 16px;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Player                                                                 */
-/* ---------------------------------------------------------------------- */
-.player-wrap {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 24px 60px;
-}
-
 video {
   width: 100%;
   max-height: 78vh;
@@ -793,17 +581,6 @@ video {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 
-.player-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Profile menu, hero slider, hover trailers                              */
-/* ---------------------------------------------------------------------- */
 a.brand {
   text-decoration: none;
   color: inherit;
@@ -875,21 +652,12 @@ a.brand {
   transition: opacity 0.4s ease;
 }
 
-/* ponytail: no iframe.trailer-layer rules anymore — previews are always
-   own-file <video> (object-fit: cover above). YouTube trailers only exist
-   inside TrailerPlayer's cinema frame. */
-
 .trailer-layer.ready {
   opacity: 1;
 }
 
 .poster .trailer-layer {
   z-index: 1;
-}
-
-.poster .poster-title,
-.poster .play-hint {
-  z-index: 2;
 }
 
 .banner .trailer-layer.ready {
@@ -955,24 +723,12 @@ video.trailer-layer {
   max-height: none;
 }
 
-.watchlist-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.watchlist-entry > button {
-  font-size: 12px;
-  padding: 6px 10px;
-}
-
 h1,
 h2,
 h3 {
   font-weight: 600;
 }
 
-/* Search: just a magnifier until clicked, then an inline field */
 .search {
   display: flex;
   align-items: center;
@@ -1001,7 +757,6 @@ h3 {
   background: transparent;
 }
 
-/* How many cards a row shows at once (the last one is deliberately cut off) */
 @media (max-width: 1000px) {
   :root {
     --visible-cards: 3.5;
@@ -1012,31 +767,6 @@ h3 {
   :root {
     --visible-cards: 2.5;
   }
-}
-
-/* Profile picker */
-.profiles-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding: 40px 20px;
-  background: var(--bg);
-}
-
-.profiles-shell h1 {
-  font-size: 34px;
-  font-weight: 500;
-  margin: 0;
-}
-
-.profile-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
 }
 
 button.profile-tile {
@@ -1089,32 +819,6 @@ button.profile-tile:hover .avatar {
 
 .profile-tile .name {
   font-size: 15px;
-}
-
-.profile-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 300px;
-}
-
-.profile-form .row {
-  display: flex;
-  gap: 10px;
-}
-
-.profile-form .row > button {
-  flex: 1;
-}
-
-.profile-footer {
-  display: flex;
-  gap: 12px;
-}
-
-.profile-brand {
-  color: var(--text-faint);
-  font-size: 13px;
 }
 
 .profile-head-row {
@@ -1171,9 +875,6 @@ button.profile-tile:hover .avatar {
   padding: 4px 0 2px;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Language Picker in TopNav & Auth                                       */
-/* ---------------------------------------------------------------------- */
 .lang-picker {
   display: inline-flex;
   align-items: center;
@@ -1211,9 +912,6 @@ button.profile-tile:hover .avatar {
   color: var(--text);
 }
 
-/* ---------------------------------------------------------------------- */
-/* Unified Page Header (Live TV, Playlists, YouTube, Guide, Watchlist)    */
-/* ---------------------------------------------------------------------- */
 .page-enter {
   animation: none;
 }
@@ -1249,74 +947,6 @@ button.profile-tile:hover .avatar {
   color: var(--text-dim);
   font-size: 14px;
   max-width: 640px;
-}
-
-/* Live TV & Playlist cards — elevated unified dark style */
-.channel-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.channel-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease;
-}
-
-.channel-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-}
-
-.channel-card .channel-poster {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.channel-card .channel-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.channel-card:hover .channel-poster img {
-  transform: scale(1.04);
-}
-
-.channel-card .channel-body {
-  padding: 14px 16px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
-.channel-card .channel-body h3 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.channel-card .channel-meta {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  line-height: 1.45;
 }
 
 .live-tag {
@@ -1358,212 +988,6 @@ button.profile-tile:hover .avatar {
   }
 }
 
-.yt-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border-radius: var(--radius);
-  background: rgba(10, 10, 14, 0.78);
-  border: none;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-/* ---------------------------------------------------------------------- */
-/* YouTube Privacy & Adblocker Theater                                    */
-/* ---------------------------------------------------------------------- */
-.yt-add-bar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: 16px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  margin-bottom: 24px;
-}
-
-.yt-add-bar input[type="text"],
-.yt-add-bar input:not([type]) {
-  flex: 1 1 260px;
-}
-
-.yt-theater {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 18px;
-  margin-bottom: 32px;
-  animation: page-fade-up 0.25s ease both;
-}
-
-.yt-theater.single {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.yt-stage {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.yt-frame-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-
-.yt-frame-wrap > div,
-.yt-frame-wrap iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.yt-skip-toast {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border-radius: var(--radius);
-  background: rgba(12, 12, 18, 0.9);
-  border: none;
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-  animation: page-fade-up 0.2s ease both;
-}
-
-.adblock-panel {
-  padding: 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border-top: 1px solid var(--border-soft);
-}
-
-.adblock-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.adblock-toggles {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  align-items: center;
-  font-size: 12.5px;
-  color: var(--text-dim);
-}
-
-.adblock-toggles label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.adblock-timeline {
-  position: relative;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.adblock-segment {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--danger);
-  opacity: 0.85;
-}
-
-.yt-queue {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  max-height: 540px;
-  overflow: hidden;
-}
-
-.yt-queue-header {
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--border-soft);
-  font-size: 13.5px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.yt-queue-list {
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.yt-queue-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border: none;
-  border-radius: 0;
-  border-bottom: 1px solid var(--border-soft);
-  background: transparent;
-  color: var(--text);
-  text-align: left;
-  justify-content: flex-start;
-  width: 100%;
-}
-
-.yt-queue-item:hover {
-  background: var(--surface);
-  border-color: var(--border-soft);
-}
-
-.yt-queue-item.active {
-  background: var(--surface-hover);
-  border-left: 2px solid var(--accent);
-}
-
-.yt-queue-item img {
-  width: 68px;
-  height: 38px;
-  border-radius: var(--radius);
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-@media (max-width: 960px) {
-  .yt-theater {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ---------------------------------------------------------------------- */
-/* Real Poster Artwork, Continue Watching Remove & Hero Backdrop          */
-/* ---------------------------------------------------------------------- */
 .poster-img {
   position: absolute;
   inset: 0;
@@ -1574,8 +998,6 @@ button.profile-tile:hover .avatar {
   transition: transform 0.35s ease;
 }
 
-/* TMDB title logo rendered on the card */
-/* Rail tiles: image only (title text below removed in rails); hover expands. */
 .poster-logo {
   position: absolute;
   left: 50%;
@@ -1685,26 +1107,8 @@ button.card-remove-btn.holding,
   transition: stroke-dashoffset 750ms linear, opacity 0.1s ease;
 }
 
-.hero-backdrop-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.42;
-  filter: saturate(1.15);
-  pointer-events: none;
-  z-index: 0 !important;
-}
-
-/* Hero live preview sits ABOVE the backdrop image and below the text —
-   when ready it fully covers the still (no double-exposure ghosting). */
 .banner .trailer-layer {
   z-index: 1;
-}
-
-.banner.has-live-preview .hero-backdrop-img {
-  opacity: 0;
 }
 
 .banner .hero-content {
@@ -1740,9 +1144,6 @@ button.card-remove-btn.holding,
   margin: 4px 0;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Signature movpot Full-Viewport Cinema Player                           */
-/* ---------------------------------------------------------------------- */
 .player-page-root {
   position: fixed;
   inset: 0;
@@ -1906,7 +1307,6 @@ button.cinema-back-btn:hover {
   flex-shrink: 0;
 }
 
-/* Frameless Edge-to-Edge Cinema Console */
 .cinema-console {
   width: 100%;
   max-width: none;
@@ -1919,7 +1319,6 @@ button.cinema-back-btn:hover {
   backdrop-filter: none;
 }
 
-/* Center Feedback & Buffering */
 .cinema-center-indicator {
   position: absolute;
   top: 50%;
@@ -1964,7 +1363,6 @@ button.cinema-back-btn:hover {
   }
 }
 
-/* Idle Pause Overlay ("Du schaust") */
 .nf-pause-overlay {
   position: absolute;
   inset: 0;
@@ -2033,7 +1431,6 @@ button.cinema-back-btn:hover {
   color: rgba(255, 255, 255, 0.48);
 }
 
-/* Post-Play / End Screen Overlay */
 .nf-postplay {
   position: absolute;
   inset: 0;
@@ -2173,7 +1570,6 @@ button.nf-postplay-card:hover .nf-postplay-card-play {
   }
 }
 
-/* Precision Scrubber + Live Frame Thumbnail Preview */
 .cinema-scrub-row {
   display: flex;
   align-items: center;
@@ -2311,7 +1707,6 @@ button.cinema-time-toggle:hover {
   color: #fff;
 }
 
-/* 3-Zone Bottom Control Row */
 .cinema-controls-row {
   display: grid;
   grid-template-columns: 1fr minmax(0, auto) 1fr;
@@ -2427,7 +1822,6 @@ button.cinema-play-icon:hover {
   text-align: center;
 }
 
-/* Hover-Expanding Volume Control */
 .cinema-volume {
   display: flex;
   align-items: center;
@@ -2458,7 +1852,6 @@ button.cinema-play-icon:hover {
   cursor: pointer;
 }
 
-/* Player Popovers */
 .cinema-popover-wrap {
   position: relative;
 }
@@ -2526,7 +1919,6 @@ button.cinema-pop-opt.active {
   flex-shrink: 0;
 }
 
-/* 2-Column Audio & Subtitles Popover */
 .cinema-audiosub-popover {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2541,7 +1933,6 @@ button.cinema-pop-opt.active {
   gap: 3px;
 }
 
-/* Speed-Only Horizontal Track Popover */
 .cinema-speed-popover {
   min-width: 330px;
   padding: 14px 16px 16px;
@@ -2611,7 +2002,6 @@ button.cinema-speed-step.active .cinema-speed-dot {
   box-shadow: 0 0 12px var(--accent-soft);
 }
 
-/* In-Player Episodes Drawer Popover */
 .cinema-episodes-popover {
   min-width: 340px;
   max-width: 400px;
@@ -2714,9 +2104,6 @@ button.cinema-ep-item.active {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Mein Bereich (Profile Personal Hub)                                    */
-/* ---------------------------------------------------------------------- */
 .myspace-avatar {
   width: 58px;
   height: 58px;
@@ -2728,47 +2115,6 @@ button.cinema-ep-item.active {
   font-weight: 700;
   color: #fff;
   flex-shrink: 0;
-}
-
-.myspace-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-@media (max-width: 820px) {
-  .myspace-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.myspace-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  padding: 22px;
-}
-
-.myspace-card-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.myspace-badge {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent-strong);
-  font-size: 12px;
-  font-weight: 600;
 }
 
 .myspace-form {
@@ -2783,32 +2129,6 @@ button.cinema-ep-item.active {
   gap: 6px;
   font-size: 13px;
   color: var(--text-dim);
-}
-
-.myspace-form > label.myspace-toggle {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  color: var(--text);
-  cursor: pointer;
-}
-
-.myspace-form > label.myspace-toggle input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-  flex-shrink: 0;
-}
-
-.myspace-hint {
-  font-size: 12px;
-  color: var(--text-dim);
-  margin-top: 2px;
 }
 
 .myspace-btn-row {
@@ -2827,9 +2147,6 @@ button.cinema-ep-item.active {
   font-weight: 500;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Offline Indicator & PWA Install Modal                                  */
-/* ---------------------------------------------------------------------- */
 .offline-banner {
   position: fixed;
   bottom: 18px;
@@ -2903,9 +2220,6 @@ button.cinema-ep-item.active {
   justify-content: flex-end;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Smart TV / 10-Foot Remote Mode                                         */
-/* ---------------------------------------------------------------------- */
 html[data-tv-mode="true"] {
   font-size: 18px;
 }
@@ -2922,17 +2236,12 @@ html[data-tv-mode="true"] .grid.row {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .yt-theater,
-  .yt-skip-toast,
-  .live-pulse-ring {
+.live-pulse-ring {
     animation: none !important;
     transition: none !important;
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Authentic Borderless Netflix Title Detail Modal                        */
-/* ---------------------------------------------------------------------- */
 .nf-backdrop {
   position: fixed;
   inset: 0;
@@ -2962,9 +2271,7 @@ html[data-tv-mode="true"] .grid.row {
   overflow: hidden;
   background: #101014;
 }
-
-.nf-hero-bg,
-.nf-hero-video {
+.nf-hero-bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2974,24 +2281,6 @@ html[data-tv-mode="true"] .grid.row {
 
 .nf-hero-bg {
   z-index: 0;
-  opacity: 1;
-}
-
-.nf-hero-video {
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
-/* Chrome-less YouTube preview inside the hero: never swallow clicks,
-   never paint over the title/buttons (they sit above at z-index 4). */
-iframe.nf-hero-video.trailer-yt {
-  border: 0;
-  pointer-events: none;
-}
-
-.nf-hero-video.ready {
   opacity: 1;
 }
 
@@ -3047,29 +2336,6 @@ iframe.nf-hero-video.trailer-yt {
   color: #fff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78);
   overflow-wrap: anywhere;
-}
-
-.nf-resume-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 340px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.72);
-  font-variant-numeric: tabular-nums;
-}
-
-.nf-resume-track {
-  flex: 1;
-  height: 3.5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  overflow: hidden;
-}
-
-.nf-resume-fill {
-  height: 100%;
-  background: var(--accent);
 }
 
 .nf-hero-actions {
@@ -3221,13 +2487,6 @@ iframe.nf-hero-video.trailer-yt {
 .nf-ep-row.active {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.nf-ep-num {
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-dim);
 }
 
 .nf-ep-thumb {
@@ -3392,8 +2651,6 @@ iframe.nf-hero-video.trailer-yt {
   }
 }
 
-/* IMDb-style details: subtitle, rating, genre chips */
-/* Title-art logo in heroes/modals (falls back to plain text title) */
 .nf-hero-logo {
   max-width: min(360px, 62%);
   max-height: 92px;
@@ -3410,9 +2667,6 @@ iframe.nf-hero-video.trailer-yt {
   margin: 0 0 16px;
   filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.6));
 }
-
-/* ponytail: hero is the original full-bleed .banner again (under the
-   top bar). Only the layout touches (logo, meta line, badges) stay. */
 
 .nf-hero-meta {
   margin-bottom: 20px;
@@ -3463,34 +2717,12 @@ iframe.nf-hero-video.trailer-yt {
   }
 }
 
-.nf-hero-original {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.72);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
-  margin-top: -6px;
-}
-
 .nf-rating-max {
   color: var(--text-faint);
   font-weight: 500;
   font-size: 12px;
 }
 
-.nf-genre-chips {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.nf-genre-chip {
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: none;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Cast row */
 .nf-cast-row {
   display: flex;
   gap: 14px;
@@ -3541,7 +2773,6 @@ iframe.nf-hero-video.trailer-yt {
   margin-top: 2px;
 }
 
-/* Trailer in our own player (TrailerPlayer) — sits above the modal */
 .trailer-player-root {
   position: fixed;
   inset: 0;
@@ -3573,9 +2804,6 @@ iframe.nf-hero-video.trailer-yt {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Simple End-User Mein Bereich (Verlauf, Meine Liste, Einstellungen)     */
-/* ---------------------------------------------------------------------- */
 .ms-header {
   display: flex;
   align-items: center;
@@ -3669,100 +2897,6 @@ iframe.nf-hero-video.trailer-yt {
   font-size: 13.5px;
 }
 
-.ms-history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ms-history-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 14px;
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.ms-history-row:hover {
-  background: var(--surface);
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
-.ms-history-thumb {
-  position: relative;
-  width: 124px;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
-  flex-shrink: 0;
-}
-
-.ms-history-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.ms-history-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.ms-history-bar > span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-}
-
-.ms-history-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.ms-history-title {
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ms-history-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-  font-size: 12.5px;
-  color: var(--text-dim);
-}
-
-.ms-history-done {
-  padding: 1px 7px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--success) 15%, transparent);
-  color: var(--success);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-
-.ms-history-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
 .ms-settings-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -3823,7 +2957,6 @@ iframe.nf-hero-video.trailer-yt {
   min-width: 210px;
 }
 
-/* Friendly native-feel toggle switch */
 .ms-switch {
   appearance: none;
   -webkit-appearance: none;
@@ -3859,12 +2992,6 @@ iframe.nf-hero-video.trailer-yt {
   transform: translateX(20px);
 }
 
-.ms-danger-zone {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-soft);
-}
-
 .ms-danger-link {
   padding: 0;
   border: none;
@@ -3879,23 +3006,7 @@ iframe.nf-hero-video.trailer-yt {
   text-decoration: underline;
 }
 
-.ms-confirm-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 13.5px;
-  color: var(--text-dim);
-}
-
 @media (max-width: 640px) {
-  .ms-history-row {
-    flex-wrap: wrap;
-  }
-  .ms-history-thumb {
-    width: 96px;
-  }
   .ms-setting-row {
     flex-direction: column;
     align-items: flex-start;
@@ -3905,9 +3016,6 @@ iframe.nf-hero-video.trailer-yt {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* End-User Request / Ticket Module in Mein Bereich                       */
-/* ---------------------------------------------------------------------- */
 .ms-req-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3925,32 +3033,6 @@ iframe.nf-hero-video.trailer-yt {
   margin: -6px 0 16px;
   font-size: 13.5px;
   color: var(--text-dim);
-}
-
-.ms-kind-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ms-kind-chip {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  background: var(--surface);
-  border: none;
-  color: var(--text-dim);
-}
-
-.ms-kind-chip:hover {
-  color: var(--text);
-}
-
-.ms-kind-chip.active {
-  background: var(--accent);
-  border: none;
-  color: #0b0d14;
-  font-weight: 600;
 }
 
 .myspace-form textarea {
@@ -4064,9 +3146,6 @@ iframe.nf-hero-video.trailer-yt {
   margin-top: 2px;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Selectable Profile Icons & TopNav Avatar                               */
-/* ---------------------------------------------------------------------- */
 .topnav-avatar-btn {
   color: #fff;
   font-size: 14px;
@@ -4076,20 +3155,6 @@ iframe.nf-hero-video.trailer-yt {
 
 .topnav-avatar-btn:hover {
   transform: scale(1.04);
-}
-
-.profile-tile .admin-badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(12, 14, 24, 0.82);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  color: var(--accent-strong);
-  align-items: center;
-  justify-content: center;
 }
 
 .avatar-picker {
@@ -4122,23 +3187,6 @@ iframe.nf-hero-video.trailer-yt {
 
 .avatar-opt.active {
   box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent-soft);
-}
-
-/* ---------------------------------------------------------------------- */
-/* Watch Together & Live TV Cinema HUD Extras                             */
-/* ---------------------------------------------------------------------- */
-.room-sync-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--success) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--success) 34%, transparent);
-  color: var(--success);
-  font-size: 12px;
-  font-weight: 600;
-  backdrop-filter: blur(8px);
 }
 
 .room-code-btn {
@@ -4180,102 +3228,6 @@ iframe.nf-hero-video.trailer-yt {
   color: var(--text-dim);
 }
 
-/* ---------------------------------------------------------------------- */
-/* Frameless Expanding Icon Buttons (borderless icon at rest, expands)    */
-/* ---------------------------------------------------------------------- */
-button.icon-expand-btn {
-  position: relative;
-  height: var(--hero-btn-h);
-  min-width: var(--hero-btn-h);
-  padding: 0;
-  overflow: visible;
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.92);
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-/* Centered pill grows from the icon and overlays neighbours instead of
-   shoving them. The .35s delay lives in the BASE (rest) transition, so it
-   only applies when collapsing (~0.35s hold, then ~0.45s close), never
-   when opening — the after-change style governs the transition. */
-button.icon-expand-btn .icon-expand-inner {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  height: var(--hero-btn-h);
-  padding: 0 10px;
-  gap: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
-  transition:
-    background 0.45s ease 0.35s,
-    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
-    gap 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-}
-
-button.icon-expand-btn svg {
-  flex-shrink: 0;
-}
-
-button.icon-expand-btn .icon-expand-label {
-  display: grid;
-  grid-template-columns: 0fr;
-  opacity: 0;
-  font-size: 14px;
-  font-weight: 500;
-  transition:
-    grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
-    opacity 0.3s ease 0.35s;
-}
-
-button.icon-expand-btn .icon-expand-label > span {
-  overflow: hidden;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-button.icon-expand-btn:hover,
-button.icon-expand-btn:focus-visible {
-  background: transparent;
-  border: none;
-  color: #fff;
-}
-
-button.icon-expand-btn:hover .icon-expand-inner,
-button.icon-expand-btn:focus-visible .icon-expand-inner {
-  padding: 0 16px;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.16);
-  transition-delay: 0s;
-}
-
-button.icon-expand-btn:hover .icon-expand-label,
-button.icon-expand-btn:focus-visible .icon-expand-label {
-  grid-template-columns: 1fr;
-  opacity: 1;
-  transition-delay: 0s;
-}
-
-button.icon-expand-btn.is-active .icon-expand-inner {
-  color: var(--accent-strong);
-  background: transparent;
-}
-
-button.icon-expand-btn.is-active:hover .icon-expand-inner,
-button.icon-expand-btn.is-active:focus-visible .icon-expand-inner {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  color: #fff;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Classic Floating "Intro überspringen" Button (Series + YouTube)        */
-/* ---------------------------------------------------------------------- */
 button.cinema-skip-intro-btn {
   position: absolute;
   right: 32px;
@@ -4314,9 +3266,6 @@ button.cinema-skip-intro-btn:hover {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Cinema YouTube Browse & Native Full-Viewport Player                    */
-/* ---------------------------------------------------------------------- */
 .yt-cinema-hero {
   position: relative;
   min-height: 54vh;
@@ -4526,9 +3475,6 @@ button.cinema-skip-intro-btn:hover {
   flex-shrink: 0;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Watch Party Lobby (/party)                                             */
-/* ---------------------------------------------------------------------- */
 .party-lobby-container {
   padding-top: 96px;
   padding-bottom: 64px;
@@ -4855,9 +3801,6 @@ button.party-title-card:hover .party-title-hover {
   display: none;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Watch Party Room: Live Chat Drawer, Floating Reactions & Title Switch  */
-/* ---------------------------------------------------------------------- */
 .room-stage-layout {
   display: flex;
   width: 100%;
@@ -4875,20 +3818,6 @@ button.party-title-card:hover .party-title-hover {
 .room-code-btn.active {
   background: color-mix(in srgb, var(--accent) 24%, transparent);
   border: none;
-}
-
-.room-unread-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: #090b12;
-  font-size: 11px;
-  font-weight: 700;
 }
 
 .room-chat-drawer {
@@ -5324,9 +4253,6 @@ button.room-picker-row img {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Animated "Überrasch mich" Cover Roulette Modal                         */
-/* ---------------------------------------------------------------------- */
 .surprise-backdrop {
   position: fixed;
   inset: 0;
@@ -5481,31 +4407,6 @@ button.surprise-close-btn:hover {
   z-index: 4;
 }
 
-.surprise-pointer-top,
-.surprise-pointer-bottom {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.surprise-pointer-top {
-  top: 2px;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 9px solid var(--accent);
-}
-
-.surprise-pointer-bottom {
-  bottom: 2px;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 9px solid var(--accent);
-}
-
 .surprise-edge-fade {
   position: absolute;
   top: 0;
@@ -5623,56 +4524,6 @@ button.surprise-details-btn:hover {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Mediathek (ARD / ZDF / 3sat / arte)                                    */
-/* ---------------------------------------------------------------------- */
-.mediathek-search {
-  margin: 4px 0 6px;
-}
-
-.mediathek-search-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.mediathek-input {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 1 1 320px;
-  min-width: 0;
-}
-
-.mediathek-input svg {
-  position: absolute;
-  left: 14px;
-  color: var(--text-faint);
-  pointer-events: none;
-}
-
-.mediathek-input input {
-  width: 100%;
-  height: 42px;
-  padding-left: 40px;
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-}
-
-.mediathek-search-row select {
-  height: 42px;
-  width: auto;
-  min-width: 180px;
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-}
-
-.mediathek-search-row > button {
-  height: 42px;
-  flex-shrink: 0;
-}
-
 .mediathek-loading {
   display: flex;
   align-items: center;
@@ -5680,51 +4531,6 @@ button.surprise-details-btn:hover {
   padding: 48px 0;
   color: var(--text-dim);
   font-size: 14px;
-}
-
-.mediathek-rail .mediathek-card {
-  flex: 0 0 272px;
-}
-
-.mediathek-card {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius);
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-
-.mediathek-card:hover {
-  transform: translateY(-3px);
-  background: transparent;
-}
-
-.mediathek-thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--bg-elevated);
-  border: none;
-}
-
-.mediathek-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.mediathek-card:hover .mediathek-thumb img {
-  transform: scale(1.04);
 }
 
 .mediathek-play {
@@ -5739,125 +4545,6 @@ button.surprise-details-btn:hover {
   transition: opacity 0.2s ease;
 }
 
-.mediathek-card:hover .mediathek-play,
-.mediathek-card:focus-visible .mediathek-play {
-  opacity: 1;
-}
-
-.mediathek-dur {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  padding: 2px 7px;
-  border-radius: var(--radius);
-  background: rgba(0, 0, 0, 0.72);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-
-.mediathek-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.mediathek-channel {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.mediathek-title {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.mediathek-topic {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mediathek-player-shell {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: #050507;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px 24px 28px;
-  overflow-y: auto;
-}
-
-.mediathek-player-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.mediathek-player-head > button {
-  flex-shrink: 0;
-}
-
-.mediathek-player-title {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.mediathek-player-title strong {
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mediathek-site-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--text-dim);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.mediathek-site-link:hover {
-  color: var(--text);
-}
-
-.mediathek-player-video {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-}
-
-.mediathek-player-video video {
-  width: 100%;
-  max-height: calc(100vh - 200px);
-  border-radius: var(--radius);
-  background: #000;
-}
-
 .mediathek-player-error {
   display: flex;
   flex-direction: column;
@@ -5868,17 +4555,6 @@ button.surprise-details-btn:hover {
   padding: 40px;
 }
 
-.mediathek-player-desc {
-  margin: 0 auto;
-  max-width: 900px;
-  color: var(--text-dim);
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-
-/* ---------------------------------------------------------------------- */
-/* IPTV (M3U playlists)                                                   */
-/* ---------------------------------------------------------------------- */
 .iptv-toolbar {
   display: flex;
   gap: 8px;
@@ -5893,13 +4569,6 @@ button.surprise-details-btn:hover {
   min-width: 180px;
   border-radius: var(--radius);
   background: var(--bg-elevated);
-}
-
-.iptv-group-chips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
 }
 
 .iptv-chip {
@@ -5949,39 +4618,6 @@ button.surprise-details-btn:hover {
   transform: translateY(-2px);
 }
 
-.iptv-card-logo {
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0c0c12;
-  padding: 18px;
-}
-
-.iptv-card-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.iptv-card-logo span {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-faint);
-  text-align: center;
-}
-
-.iptv-card-name {
-  padding: 0 12px 12px;
-  font-size: 13.5px;
-  font-weight: 550;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* TV hub: start-page hero + pretty sender cards */
 .tv-banner {
   min-height: 38vh;
 }
@@ -5997,187 +4633,10 @@ button.surprise-details-btn:hover {
   text-align: left;
 }
 
-.tv-iptv-grid {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-
-.group-rail .iptv-card {
-  flex: 0 0 240px;
-}
-
 .tv-card {
   position: relative;
 }
 
-.tv-card-logo {
-  position: relative;
-  min-height: 110px;
-  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 60%), #0c0c12;
-}
-
-.tv-live-badge {
-  top: 10px;
-  left: 10px;
-}
-
-.tv-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 0 12px 12px;
-}
-
-.tv-card-group {
-  font-size: 11.5px;
-  color: var(--text-faint);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.channel-play-hint {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius);
-  background: rgba(10, 10, 14, 0.72);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
-}
-
-.channel-card:hover .channel-play-hint,
-.tv-card:hover .channel-play-hint,
-.tv-mediatek-card:hover .channel-play-hint {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.channel-visual {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.channel-now-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.channel-progress {
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
-  margin-top: 8px;
-}
-
-.channel-progress > div {
-  height: 100%;
-  border-radius: 999px;
-}
-
-.tv-mediatek-card {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  padding: 18px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-soft);
-  background: var(--bg-elevated);
-  color: inherit;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
-}
-
-.tv-mediatek-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-}
-
-.tv-mediatek-visual {
-  position: relative;
-  flex: 0 0 150px;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 65%), #0c0c12;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tv-mediatek-body h3 {
-  margin: 0 0 6px;
-  font-size: 17px;
-}
-
-.tv-mediatek-body p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-
-.movies-subtabs {
-  display: flex;
-  gap: 8px;
-  padding: 86px 40px 0;
-  align-items: center;
-}
-
-.movies-subtab {
-  padding: 7px 16px;
-  border-radius: var(--radius);
-  border: none;
-  background: var(--bg-elevated);
-  color: var(--text-dim);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.movies-subtab:hover {
-  color: var(--text);
-}
-
-.movies-subtab.active {
-  background: var(--accent);
-  border: none;
-  color: #0b0d14;
-}
-
-@media (max-width: 720px) {
-  .movies-subtabs {
-    padding: 78px 18px 0;
-  }
-  .tv-mediatek-card {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .tv-mediatek-visual {
-    flex-basis: auto;
-  }
-}
-
-/* ---------------------------------------------------------------------- */
-/* Photo libraries                                                        */
-/* ---------------------------------------------------------------------- */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -6251,64 +4710,6 @@ button.surprise-details-btn:hover {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Auth: one login form for admins and viewers                            */
-/* ---------------------------------------------------------------------- */
-.auth-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  margin-bottom: 16px;
-  border-radius: var(--radius);
-  background: var(--bg);
-  border: 1px solid var(--border-soft);
-}
-
-.auth-tabs button {
-  flex: 1;
-  padding: 8px 10px;
-  border: none;
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-dim);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.auth-tabs button:hover {
-  color: var(--text);
-}
-
-.auth-tabs button.active {
-  background: var(--surface-hover);
-  color: var(--text);
-}
-
-.auth-footnote {
-  margin: 16px 0 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-faint);
-  text-align: center;
-}
-
-.myspace-field-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 720px) {
-  .myspace-field-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* TV/Mediathek tiles: same 16:9 tile as Filme/Serien, no text underneath.
-   ponytail: radii unified on --radius;
-   50% stays for circles/avatars, 999px only for true pills (progress bars). */
 .tv-tile-poster {
   width: 100%;
   padding: 0;
@@ -6363,64 +4764,22 @@ button.surprise-details-btn:hover {
   z-index: 2;
 }
 
-.tv-tile-play {
-  z-index: 3;
-}
-
-.tv-tile:hover .tv-tile-play,
-.tv-tile:focus-within .tv-tile-play {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.tv-search-inline {
-  flex: 0 1 300px;
-  min-width: 180px;
-  align-self: center;
-}
-
 .tv-source-select {
   margin-top: 12px;
   height: 42px;
   border-radius: var(--radius);
   background: var(--bg-elevated);
 }
-
-/* Bordered buttons -> borderless: chips/pills/badges keep their fill only.
-   Focus visibility stays via outline (button:focus-visible global rule). */
-.iptv-chip,
-.movies-subtab,
-.nf-genre-chip,
-.mediathek-dur,
-.nf-badge,
-.banner .meta-row .pill,
-.yt-badge {
+.iptv-chip,.nf-badge,.banner .meta-row .pill {
+  border: none;
+}
+.iptv-chip.active {
+  border: none;
+}
+.banner .meta-row .pill,.nf-badge,.iptv-chip {
   border: none;
 }
 
-.iptv-chip.active,
-.movies-subtab.active {
-  border: none;
-}
-
-/* Design system, final: no framed chips/badges/pills anywhere.
-   (Cards/inputs/menus keep their hairline — those are surfaces, not buttons.) */
-.yt-badge,
-.yt-skip-toast,
-.banner .meta-row .pill,
-.nf-badge,
-.nf-genre-chip,
-.iptv-chip,
-.movies-subtab {
-  border: none;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Netflix-shaped, movpot-styled: pill buttons, flat fills, no glass.
-   Overrides earlier rules by cascade order — keep at file end.          */
-/* ---------------------------------------------------------------------- */
-
-/* Nav: active link = filled pill (like Netflix), others flat text */
 .nav-links a,
 .nav-links .nav-link {
   padding: 7px 14px;
@@ -6433,18 +4792,10 @@ button.surprise-details-btn:hover {
   color: var(--text);
   font-weight: 600;
 }
-
-/* All buttons/chips are pills now (except true circles: avatars, icon dots) */
-button,
-.iptv-chip,
-.movies-subtab,
-.nf-hero-info,
-.banner-actions button.primary,
-.mediathek-search-row > button {
+button,.iptv-chip,.nf-hero-info,.banner-actions button.primary {
   border-radius: 999px;
 }
 
-/* Hero actions: Play = solid white pill, Infos = flat dark pill, no glass */
 .nf-hero-play {
   border-radius: 999px;
   padding: 10px 28px;
@@ -6465,21 +4816,11 @@ button,
   border-radius: 999px;
   padding: 10px 26px;
 }
-
-/* Flat design: kill glass blur on overlays/badges/popovers (keep readability
-   via solid translucent fills instead of backdrop blur). */
-.live-tag,
-.yt-badge,
-.yt-skip-toast,
-.cinema-popover,
-.nf-badge,
-.poster-ep-badge {
+.live-tag,.cinema-popover,.nf-badge,.poster-ep-badge {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-/* Hover panel INSIDE the tile (overlay bottom) — never clipped by the
-   horizontal scroller, unlike the old below-tile card. */
 .nf-tile .nf-hover-card {
   top: auto;
   bottom: 0;
@@ -6493,51 +4834,20 @@ button,
   pointer-events: none;
 }
 
-.nf-tile .nf-hover-card .nf-hover-title {
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
-}
-
-.nf-tile .nf-hover-card .nf-hover-sub,
-.nf-tile .nf-hover-card .nf-hover-genres {
-  color: rgba(255, 255, 255, 0.78);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
-}
-
-/* Hover zoom: card lifts instead of sliding (scale inside scroller is clipped) */
 .nf-tile:hover .poster,
 .nf-tile:focus-within .poster {
   transform: translateY(-3px);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
 }
 
-/* Rails run to the SCREEN edge: container no longer caps at 1400px —
-   it only pads. .rail negative margins then reach the viewport edge. */
 .container {
   max-width: none;
 }
-
-/* Netflix tile hover, take 2: rest = clean image (title/meta only on touch),
-   hover = bigger tile + panel INSIDE the poster with big round actions
-   and ONLY duration (+ match + remaining). Buttons must be clickable.
-   NOTE: card-info is NOT hidden in rails anymore — the fixed text box
-   under the poster (see cascade-last block) always shows title/meta.
-   The old `display:none` rule here removed the text entirely. */
 
 .nf-tile .nf-hover-card {
   pointer-events: auto;
   padding: 30px 14px 12px;
   background: linear-gradient(transparent, rgba(12, 12, 18, 0.96) 42%);
-}
-
-.nf-tile .nf-hover-actions {
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.nf-tile .nf-hover-play {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
 }
 
 .nf-tile .nf-hover-btn {
@@ -6557,10 +4867,6 @@ button,
   margin-bottom: 0;
 }
 
-.nf-tile .nf-hover-rating {
-  color: var(--success);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .nf-tile:hover .poster,
   .nf-tile:focus-within .poster {
@@ -6570,26 +4876,6 @@ button,
   .nf-tile:hover {
     z-index: 20;
   }
-}
-
-/* Hover actions: NO circles, NO frames — plain icons in the tile radius.
-   Play is a filled rounded rect (like the tile), others are bare icons. */
-.nf-tile .nf-hover-actions {
-  gap: 6px;
-}
-
-.nf-tile .nf-hover-play {
-  width: 46px;
-  height: 38px;
-  flex: 0 0 46px;
-  border-radius: var(--radius);
-  background: #fff;
-  color: #111;
-}
-
-.nf-tile .nf-hover-play:hover {
-  background: #e2e2e2;
-  transform: none;
 }
 
 .nf-tile .nf-hover-btn {
@@ -6609,7 +4895,6 @@ button,
   color: var(--accent-strong);
 }
 
-/* No scale/lift choreography on rails — tiles stay put, only the panel fades in. */
 @media (hover: hover) and (pointer: fine) {
   .nf-tile:hover .poster,
   .nf-tile:focus-within .poster {
@@ -6617,20 +4902,9 @@ button,
     box-shadow: none;
   }
 }
-
-/* Flat everywhere: kill remaining glass blur (badges stay readable via solid fill) */
-.live-tag,
-.cinema-center-indicator,
-.nf-py-badge,
-.poster-ep-badge {
+.live-tag,.cinema-center-indicator,.poster-ep-badge {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-}
-
-/* ONE button system: everything is a pill (999px). Cards keep --radius,
-   circles only for play affordances. Overrides the eckig hover experiments. */
-button.icon-expand-btn {
-  border-radius: 999px;
 }
 
 .nf-hero-play,
@@ -6643,29 +4917,8 @@ button.primary {
   border-radius: 999px;
 }
 
-/* Tile hover: BIG round buttons, no meta text at all (duration lives in
-   the card-info line on touch / in the modal). Netflix-style. */
 .nf-tile .nf-hover-card {
   padding: 18px 12px 12px;
-}
-
-.nf-tile .nf-hover-actions {
-  gap: 10px;
-  margin-bottom: 0;
-}
-
-.nf-tile .nf-hover-play {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  border-radius: 50%;
-  background: #fff;
-  color: #111;
-}
-
-.nf-tile .nf-hover-play:hover {
-  background: #e2e2e2;
-  transform: none;
 }
 
 .nf-tile .nf-hover-btn {
@@ -6685,15 +4938,6 @@ button.primary {
   color: var(--accent-strong);
 }
 
-/* TV/Mediathek tile play hint: round, same language */
-.channel-play-hint {
-  border-radius: 50%;
-}
-
-/* Netflix tile hover (final): tile GROWS (scale 1.08, over neighbours,
-   shadow), panel sits INSIDE the bottom of the image. All round buttons
-   the SAME size (36px): white play, dark watchlist/info circles.
-   No separate below-tile card, no oversized play circle. */
 @media (hover: hover) and (pointer: fine) {
   .nf-tile {
     transition: transform 0.22s ease, z-index 0s;
@@ -6731,27 +4975,6 @@ button.primary {
   animation: nf-hover-in 0.16s ease both;
 }
 
-.nf-tile .nf-hover-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-}
-
-.nf-tile .nf-hover-play {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  border-radius: 50%;
-  background: #fff;
-  color: #111;
-}
-
-.nf-tile .nf-hover-play:hover {
-  background: #e2e2e2;
-  transform: none;
-}
-
 .nf-tile .nf-hover-btn {
   width: 36px;
   height: 36px;
@@ -6769,20 +4992,6 @@ button.primary {
   margin-left: auto;
 }
 
-/* Hover icons must be VISIBLE: the circles are 36px, icons 20px with
-   explicit size (global button padding/font rules must not shrink them). */
-.nf-tile .nf-hover-actions svg {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  display: block;
-}
-
-.nf-tile .nf-hover-play svg {
-  margin-left: 2px;
-}
-
-/* Panel bg a touch darker so white icons read on bright posters */
 .nf-tile .nf-hover-card {
   background: linear-gradient(transparent, rgba(8, 8, 12, 0.94) 55%);
 }
@@ -6792,17 +5001,9 @@ button.primary {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-/* Final alignment (cascade-last wins):
-   1) Hover circles: NO inset ring/border — fill only, icons stay 20px.
-   2) Hero pills: Abspielen/Infos IDENTICAL box (same height/padding/font). */
 .nf-tile .nf-hover-btn {
   box-shadow: none;
   border: none;
-}
-
-.nf-tile .nf-hover-actions svg {
-  width: 20px;
-  height: 20px;
 }
 
 .banner-actions {
@@ -6833,8 +5034,6 @@ button.primary {
   border: none;
 }
 
-/* Rails tighter: title sits closer above tiles, next title closer below.
-   Was: title margin 34/10 + scroller pad 10/26 = ~70px gap (a tile tall). */
 .rail-title {
   margin: 22px 0 6px;
 }
@@ -6852,9 +5051,6 @@ button.primary {
   }
 }
 
-/* Gradient ambience instead of flat grey: body carries a soft accent wash
-   (page tint), hero gets its per-film tint inline. Black stays only as
-   shadow/depth. Tiles bigger. Hero pills slimmer. Hover shadow refined. */
 body {
   background:
     radial-gradient(90% 55% at 85% -5%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
@@ -6872,7 +5068,6 @@ body {
     linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, transparent 55%);
 }
 
-/* Bigger tiles: ~5 across instead of 6 tiny ones */
 .rail-scroller {
   grid-auto-columns: clamp(250px, 21vw, 340px);
 }
@@ -6883,15 +5078,12 @@ body {
   }
 }
 
-/* Hero pills slimmer: text sits closer to the icon (padding 28 -> 20px) */
 .banner-actions .nf-hero-play,
 .banner-actions .nf-hero-info {
   padding: 0 20px;
   gap: 7px;
 }
 
-/* Hover choreography: shadow + scale + panel fade in ONE motion.
-   Panel starts transparent/slightly low and rises with the tile's shadow. */
 .nf-tile {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -6921,11 +5113,6 @@ body {
   pointer-events: auto;
 }
 
-/* FINAL hover rules (cascade-last, single source — replaces the layered
-   experiments above): panel hidden until hover/focus, fades+ rises WITH
-   the tile's scale/shadow in one 0.28s motion. Play = hero pill geometry
-   (48px tall, 999px, white) as an icon-only pill; Watchlist/Info =
-   same height pill shape, semi-transparent fills. */
 .nf-tile .nf-hover-card {
   opacity: 0;
   transform: translateY(8px);
@@ -6939,22 +5126,6 @@ body {
   opacity: 1;
   transform: none;
   pointer-events: auto;
-}
-
-.nf-tile .nf-hover-play {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  box-shadow: none;
-  border: none;
-}
-
-.nf-tile .nf-hover-play:hover {
-  background: #e2e2e2;
-  transform: none;
 }
 
 .nf-tile .nf-hover-btn {
@@ -6979,7 +5150,6 @@ body {
   color: #fff;
 }
 
-/* Tile + shadow in the same motion (scale lives on .nf-tile, shadow on poster) */
 @media (hover: hover) and (pointer: fine) {
   .nf-tile {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -6993,14 +5163,6 @@ body {
   }
 }
 
-/* Swap sizes per user correction: Play + Info BIG (52px circle, like the
-   original oversized play), Bookmark SMALLER (36px). Rest unchanged. */
-.nf-tile .nf-hover-play {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-}
-
 .nf-tile .nf-hover-btn {
   width: 36px;
   height: 36px;
@@ -7012,35 +5174,21 @@ body {
   height: 52px;
   flex: 0 0 52px;
 }
-
-/* Button sizes unified on the tile Watchlist button: 36px.
-   Tile icon buttons (Play/Watchlist/Info) = 36x36 circles.
-   Hero text pills (Abspielen/Infos + expand icon) = 36px tall. */
-.nf-tile .nf-hover-play,
-.nf-tile .nf-hover-btn,
-.nf-tile .nf-hover-info {
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info {
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
 }
-
-.banner-actions .nf-hero-play,
-.banner-actions .nf-hero-info,
-.banner-actions button.icon-expand-btn {
+.banner-actions .nf-hero-play,.banner-actions .nf-hero-info {
   height: 36px;
 }
 
-/* Hero pills slimmer: less side padding, same 36px height */
 .banner-actions .nf-hero-play,
 .banner-actions .nf-hero-info {
   padding: 0 14px;
   gap: 6px;
 }
 
-/* Sync fix: ONE motion for scale + shadow + panel (same duration, same
-   easing, no translate offset, no keyframe animation fighting it).
-   Panel starts at opacity 0 / scale .96 in the tile's own transform
-   coordinate so all three land together. */
 .nf-tile .nf-hover-card {
   opacity: 0;
   transform: scale(0.96);
@@ -7065,8 +5213,6 @@ body {
   }
 }
 
-/* Stronger gradient (less washed-out grey): deeper accent wash up top,
-   tinted bottom fade instead of flat --bg grey. */
 body {
   background:
     radial-gradient(100% 60% at 82% -8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
@@ -7075,25 +5221,15 @@ body {
   background-attachment: fixed;
 }
 
-/* Hero preview crisper: backdrop image less faded, scrim lighter on top,
-   so the preview frame doesn't look veiled/blurred. */
-.hero-backdrop-img {
-  opacity: 0.72;
-  filter: saturate(1.2) contrast(1.05);
-}
-
 .banner::after {
   background: linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 30%, transparent 68%),
     linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, transparent 52%);
 }
 
-/* Tile hover: Play left, Watchlist right corner (Info button removed —
-   clicking the tile already opens the info modal). */
 .nf-tile .nf-hover-watch {
   margin-left: auto;
 }
 
-/* Bigger hero, smaller tiles (~6 per row) */
 .banner {
   min-height: 72vh;
 }
@@ -7108,9 +5244,6 @@ body {
   }
 }
 
-/* Modal hero: left actions stay left, Like/Dislike/WatchParty pinned right.
-   All icon buttons: same 36px pill height, NO border at rest (fill only
-   on hover/active), text label expands on hover as before. */
 .nf-hero-overlay {
   position: absolute;
 }
@@ -7122,20 +5255,10 @@ body {
   margin: 0;
 }
 
-/* Height/pill visuals come from the base button.icon-expand-btn +
-   .icon-expand-inner rules (--hero-btn-h token) — nothing to override here. */
-.nf-hero-actions .icon-expand-btn,
-.nf-hero-actions-right .icon-expand-btn {
-  border: none;
-}
-
-/* Original title now lives in the side info column (no hero line anymore) */
 .nf-side-row .nf-side-label {
   white-space: nowrap;
 }
 
-/* More-like-this cards: no box chrome — match home tiles. Radius lives on
-   the thumb now; title/body sit like .card-info under it. */
 .nf-more-card {
   background: transparent;
   border: none;
@@ -7159,8 +5282,6 @@ body {
   font-weight: 500;
 }
 
-/* Hero buttons: one height token (--hero-btn-h). Modal Play pill was auto-height
-   (~42px) vs the 36px icon pills; banner 48px block overridden to same token. */
 :root {
   --hero-btn-h: 36px;
 }
@@ -7173,17 +5294,10 @@ body {
   align-items: center;
   gap: 7px;
 }
-
-.banner-actions .nf-hero-play,
-.banner-actions .nf-hero-info,
-.banner-actions button.icon-expand-btn,
-.nf-hero-actions .icon-expand-btn,
-.nf-hero-actions-right .icon-expand-btn {
+.banner-actions .nf-hero-play,.banner-actions .nf-hero-info {
   height: var(--hero-btn-h);
 }
 
-/* Profile menu: pill rows/field matching the button/search system.
-   Menu shell is restyled in its base rule (#000, 18px radius); pill rows kept here. */
 .profile-menu a,
 .profile-menu button.menu-item {
   border-radius: 999px;
@@ -7195,7 +5309,6 @@ body {
   padding-right: 14px;
 }
 
-/* Search: open state is a 34px pill matching the round icon/avatar buttons */
 .search.open {
   height: 34px;
   padding: 0 12px 0 6px;
@@ -7206,9 +5319,6 @@ body {
   height: 100%;
 }
 
-/* Navbar: solid dark on scroll (hero tucks under via .banner margin-top,
-   which stays shared by start/movies). Never transparent so links,
-   search and avatar stay readable over any content. */
 .topbar {
   background: linear-gradient(180deg, rgba(6, 6, 9, 0.94) 0%, rgba(6, 6, 9, 0.90) 100%);
 }
@@ -7218,9 +5328,6 @@ body {
   box-shadow: none;
 }
 
-/* Tile grows as ONE card: image must NOT zoom independently.
-   (Previous .poster-img scale(1.02/1.04) inside .poster made the picture
-   crop-zoom while the card scaled — image now fills the poster 1:1.) */
 .nf-tile .poster-img,
 .card-wrap:hover .poster .poster-img,
 .nf-tile:hover .poster-img,
@@ -7228,9 +5335,6 @@ body {
   transform: none;
 }
 
-/* Navbar final (cascade-last wins, replaces L7290/L962 layers):
-   top = blended gradient over hero, scrolled = solid dark overlay
-   crossfaded via ::before opacity (gradients can't transition). */
 .topbar {
   isolation: isolate;
   background: linear-gradient(180deg, rgba(6, 6, 9, 0.82) 0%, rgba(6, 6, 9, 0.55) 55%, rgba(6, 6, 9, 0) 100%);
@@ -7256,13 +5360,10 @@ body {
   opacity: 1;
 }
 
-/* tile-scale: hovered tile grows over neighbours (1.12, above rail), rail padding gives vertical room so scale is not clipped by overflow-y:hidden */
 @media (hover:hover) and (pointer:fine){.nf-tile:hover,.nf-tile:focus-within{transform:scale(1.12);z-index:40}}
 .rail-scroller{padding:16px 40px 22px}
 @media (max-width:720px){.rail-scroller{padding:14px 18px 20px}}
 
-/* hero-progress: active dot shows fill progress (duration from TSX inline),
-   hero content fades in on slide change (remounts via key=current.id) */
 @keyframes hero-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hero-dots .dot-btn{position:relative;overflow:hidden}
 .hero-dots .dot-btn.active{background:rgba(255,255,255,0.3)}
@@ -7274,14 +5375,9 @@ button.nf-icon-btn{width:var(--hero-btn-h);min-width:var(--hero-btn-h);height:va
 button.nf-icon-btn:hover{background:rgba(255,255,255,0.16);color:#fff}
 button.nf-icon-btn.is-active{color:var(--accent-strong);background:transparent}
 button.nf-icon-btn.is-active:hover{background:color-mix(in srgb,var(--accent) 18%,transparent);color:#fff}
-
-/* nav-pill: Playlists pill right after Filme in the top bar (pushes siblings aside on mount). Reuses .nav-links a/.active chrome. */
-.nav-links a.nav-pill{animation:nav-pill-in .25s ease both}
 @keyframes nav-pill-in{from{max-width:0;opacity:0;padding-left:0;padding-right:0}to{max-width:140px;opacity:1}}
-@media (prefers-reduced-motion:reduce){.nav-pill{animation:none}}
 @media (max-width:720px){.nav-links{overflow-x:auto;scrollbar-width:none}}
 
-/* player-style: rounded cinema frame + pill controls (cascade-last wins) */
 .cinema-player{border-radius:var(--radius)}
 .cinema-player:fullscreen{border-radius:0}
 .room-stage-layout:fullscreen .cinema-player{border-radius:0}
@@ -7289,8 +5385,6 @@ button.nf-icon-btn.is-active:hover{background:color-mix(in srgb,var(--accent) 18
 .cinema-icon-btn:hover,button.cinema-icon-btn:hover,.cinema-back-btn:hover,button.cinema-back-btn:hover{background:rgba(8,9,14,.8)}
 .cinema-player-error{position:absolute;inset:0;justify-content:center;background:rgba(0,0,0,.55);z-index:6}
 
-/* hero-strip: 32px solid black strip (banner starts 32px into the 64px nav zone
-   over body --bg) + long soft top blend melting image/video into it. */
 .banner {
   margin-top: calc(var(--nav-h) * -1 + 32px);
 }
@@ -7299,36 +5393,12 @@ button.nf-icon-btn.is-active:hover{background:color-mix(in srgb,var(--accent) 18
   background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.45) 26%, transparent 42%), linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 30%, transparent 68%), linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, transparent 52%);
 }
 
-/* tile-foot-panel: solid foot panel anchored bottom:0 inside poster (clipping-safe
-   in .rail-scroller overflow-x:auto; row = Play | Bookmark | Info margin-left:auto). */
 .nf-tile .nf-hover-card{left:0;right:0;bottom:0;top:auto;background:#17171f;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 var(--radius) var(--radius);padding:12px}
 .nf-tile .nf-hover-watch{margin-left:0}
-
-/* hero-fade: soft crossfades on slide change + preview start (no abrupt cut).
-   Backdrop remounts per slide (key=current.id) and fades 0 -> cascaded opacity
-   (.72, or 0 under .has-live-preview); animation ends by .8s, preview mounts
-   only after 1400ms (LibraryPage L360), so no animation/cascade conflict.
-   Hero-scoped .trailer-layer .8s overrides base .4s only inside .banner. */
-.hero-backdrop-img{transition:opacity .6s ease;animation:hero-bg-in .8s ease}
 @keyframes hero-bg-in{from{opacity:0}}
 .banner .trailer-layer{transition:opacity .8s ease}
 .banner .hero-content{animation:hero-fade .6s ease both}
-@media (prefers-reduced-motion:reduce){.hero-backdrop-img{animation:none}}
 
-/* StreamPlayer: the wrapper is flex:1 in the column shell, so cinema-player
-   height:100% + flex-basis:0% would stretch it over the whole shell and the
-   HUD would float below shorter videos. flex:0 0 auto + height:auto sizes the
-   wrapper to the video (width:100% + intrinsic aspect); margin-block:auto
-   re-centers it vertically in the shell (head stays top, footer bottom). */
-.mediathek-player-video.stream-player{flex:0 0 auto;margin-block:auto;height:auto;width:100%;max-width:100%}
-.mediathek-player-video.stream-player .cinema-video{width:100%;max-height:calc(100vh - 200px);border-radius:var(--radius);background:#000}
-.stream-player.cinema-player:fullscreen{width:100vw;height:100vh}
-.stream-player.cinema-player:fullscreen .cinema-video{width:100%;height:100%;max-height:none;border-radius:0}
-.stream-player .cinema-hud-bottom{pointer-events:auto}
-
-/* Top zone PURE BLACK (no grey bar): body wash starts below the nav,
-   topbar fades pure-black -> transparent, hero top lane stays #000.
-   The 32px offset remains — image still sits below, blend stays long. */
 body {
   background:
     linear-gradient(180deg, #000 0%, #000 72px, transparent 72px),
@@ -7349,9 +5419,6 @@ body {
   background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0) 100%);
 }
 
-/* Hover panel BELOW the poster (top:100%), poster stands alone above it.
-   Rail padding-bottom grows so the foot panel is never clipped by the
-   scroller; z-index lifts it over the next row. */
 .nf-tile .nf-hover-card {
   top: 100%;
   bottom: auto;
@@ -7370,9 +5437,6 @@ body {
   }
 }
 
-/* Hero top, final: image starts ~48px below page top (black strip),
-   top fade SHORT (~18% of hero) pure black -> transparent, no grey.
-   Body below hero is plain --bg (no wash bands/stripes). */
 body {
   background: var(--bg);
   background-attachment: scroll;
@@ -7386,20 +5450,10 @@ body {
   background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%), linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 30%, transparent 68%), linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, transparent 52%);
 }
 
-/* One hero picture at a time: no lingering double-exposure on slide change.
-   Backdrop swaps cleanly (short fade), preview fades in on top. */
-.hero-backdrop-img {
-  animation: none;
-  transition: opacity 0.35s ease;
-}
-
 .banner .trailer-layer {
   transition: opacity 0.5s ease;
 }
 
-/* Hover foot panel: sits at the BOTTOM INSIDE the poster (always visible,
-   never clipped by the scroller), as a solid band under the picture area.
-   Poster stays alone above the band; band is BELOW the image content. */
 .nf-tile .nf-hover-card {
   top: auto;
   bottom: 0;
@@ -7410,7 +5464,6 @@ body {
   padding: 10px 12px;
 }
 
-/* Rail bottom padding back to normal (panel no longer hangs below) */
 .rail-scroller {
   padding-bottom: 22px;
 }
@@ -7421,8 +5474,6 @@ body {
   }
 }
 
-/* Hero: NO strip, NO offset — image runs to the very top, only a SHORT
-   soft black fade (top ~72px) into the picture. No grey, no hard edge. */
 .banner {
   margin-top: calc(var(--nav-h) * -1);
 }
@@ -7433,9 +5484,6 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Hover foot bar BELOW the picture: panel is a sibling under the poster
-   (in-flow), revealed by max-height/opacity on hover — poster above
-   stays clean alone, bar drops down underneath it. */
 .nf-tile {
   display: block;
 }
@@ -7468,20 +5516,16 @@ body {
   pointer-events: auto;
 }
 
-/* Poster keeps its own radius; foot bar rounds the tile's bottom edge */
 .nf-tile .poster {
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
-/* Touch: no hover — foot bar never shows (tap = play, info via modal) */
 @media (hover: none) {
   .nf-tile .nf-hover-card {
     display: none;
   }
 }
 
-/* Tiles ALWAYS fully round (all corners) — foot bar floats free below
-   the poster and rounds itself, poster never gets square bottom corners. */
 .nf-tile .poster {
   border-radius: var(--radius);
 }
@@ -7491,8 +5535,6 @@ body {
   margin-top: 6px;
 }
 
-/* Slimmer navbar: 64px -> 56px, soft fade-out at its bottom edge
-   (no hard line under the active pill — blends into the hero). */
 :root {
   --nav-h: 66px;
 }
@@ -7509,8 +5551,6 @@ body {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.62) 62%, rgba(0, 0, 0, 0) 100%);
 }
 
-/* Hero progress segments are real buttons (click = jump to slide):
-   bigger hit area, pointer cursor, fill restarts via index-keyed timer. */
 .hero-dots .dot-btn {
   cursor: pointer;
   height: 6px;
@@ -7520,26 +5560,10 @@ body {
   background: rgba(255, 255, 255, 0.5);
 }
 
-/* Hero switch CLEAN (no double picture): when a new slide starts the
-   preview unmounts immediately and the backdrop hides instantly —
-   only ONE picture ever shows, fading in fresh. No ghost overlap. */
-.banner.has-live-preview .hero-backdrop-img {
-  opacity: 0;
-  transition: none;
-}
-
-.hero-backdrop-img {
-  animation: none;
-  transition: opacity 0.35s ease;
-}
-
 .banner .trailer-layer {
   transition: opacity 0.35s ease;
 }
 
-/* FINAL (cascade-last, single source):
-   Hero: NO offset/strip — picture runs to the very top, only a short
-   72px black fade at its top edge. Bottom of page plain --bg. */
 .banner {
   margin-top: calc(var(--nav-h) * -1);
 }
@@ -7554,8 +5578,6 @@ body {
   background: var(--bg);
 }
 
-/* Foot bar BELOW the picture, in-flow: poster alone above,
-   bar drops down underneath on hover (max-height), never overlays. */
 .nf-tile {
   display: flex;
   flex-direction: column;
@@ -7590,21 +5612,12 @@ body {
   pointer-events: auto;
 }
 
-/* MediaCard: card-info stays below the foot bar when present */
-.nf-tile .card-info {
-  order: 3;
-}
-
 @media (hover: none) {
   .nf-tile .nf-hover-card {
     display: none;
   }
 }
 
-/* Foot bar in the GAP below the grown tile: absolutely positioned under
-   the poster (no box/field around buttons, buttons themselves only),
-   small (32px). Nothing in flow moves — rail padding-bottom reserves
-   the gap so the next row title is never overlapped. */
 .nf-tile .nf-hover-card {
   position: absolute;
   left: 0;
@@ -7630,23 +5643,10 @@ body {
   margin-top: 6px;
   transform: none;
 }
-
-.nf-tile .nf-hover-actions {
-  gap: 8px;
-}
-
-.nf-tile .nf-hover-play,
-.nf-tile .nf-hover-btn,
-.nf-tile .nf-hover-info {
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info {
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
-}
-
-.nf-tile .nf-hover-actions svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
 }
 
 .rail-scroller {
@@ -7659,12 +5659,10 @@ body {
   }
 }
 
-/* Navbar scrolled: soft blended edge (no hard black bar bottom edge) */
 .topbar.scrolled {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.88) 68%, rgba(0, 0, 0, 0) 100%);
 }
 
-/* Hero dots: bigger click target (28x18 hit area, 4px visual bar) */
 .hero-dots .dot-btn {
   height: 18px;
   padding: 7px 0;
@@ -7698,20 +5696,6 @@ body {
   bottom: auto;
 }
 
-/* Hero layers: backdrop and preview must NEVER overlap.
-   Backdrop is hidden the instant a preview mounts (has-live-preview),
-   preview only appears after its own 1.4s delay on the NEW slide —
-   the CSS below enforces instant swap instead of crossfade ghosting. */
-.hero-backdrop-img {
-  transition: none;
-}
-
-.banner.has-live-preview .hero-backdrop-img {
-  opacity: 0;
-  visibility: hidden;
-  transition: none;
-}
-
 .banner .trailer-layer {
   transition: opacity 0.3s ease;
 }
@@ -7720,82 +5704,42 @@ body {
   opacity: 1;
 }
 
-/* Navbar blend persists on scroll: kill the solid ::before block
-   (L7226-7244, solid bg winner L7491) that covered the gradient with a
-   full-height black bar; keep the soft bottom fade at all scroll
-   positions, remove the 1px hairline shadow (L7239). Gradient restated
-   from L7650 so .topbar.scrolled is single-sourced. Unscrolled state
-   (L7487-7489 blend) deliberately untouched. */
 .topbar.scrolled::before { opacity: 0; }
 .topbar.scrolled { background: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.88) 68%, rgba(0, 0, 0, 0) 100%); box-shadow: none; }
 
-/* Foot bar aligned to ORIGINAL tile width: tile grows via scale(1.12) on
-   .nf-tile (L7247); panel/buttons are descendants so they render 1.12x and
-   overshoot 6%W per side. Counter-scale panel by 1/1.12 about its DEFAULT
-   CENTER origin: panel spans left:0..right:0 so panel center-x == tile
-   center-x, hence both edges land exactly on the original tile edges.
-   (Top-left origin would instead leave the panel shifted -6%W left — do
-   NOT use it; center origin is what achieves the edge alignment.)
-   Nominal sizes now equal rendered sizes (net scale 1.0): 28px buttons,
-   16px icons, gap still 8px (L7621). Poster untouched/stays rounded. */
 @media (hover: hover) and (pointer: fine) {
   .nf-tile .nf-hover-card { transform: translateY(-4px) scale(0.892857); }
   .nf-tile:hover .nf-hover-card,
   .nf-tile:focus-within .nf-hover-card { transform: scale(0.892857); }
-  .nf-tile .nf-hover-play,
-  .nf-tile .nf-hover-btn,
-  .nf-tile .nf-hover-info { width: 28px; height: 28px; flex: 0 0 28px; }
-  .nf-tile .nf-hover-actions svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info { width: 28px; height: 28px; flex: 0 0 28px; }
 }
-
-/* Hero: backdrop stays UNDER the preview and crossfades with it (no
-   visibility:hidden black-out). Same-keyed layers (key=current.id on img,
-   TrailerPreview, hero-content) so still->clip fade is within-slide only;
-   no cross-slide ghosting, no double picture. visibility:visible must be
-   restated or L7698 visibility:hidden keeps applying. */
-.hero-backdrop-img { transition: opacity 0.35s ease; }
-.banner.has-live-preview .hero-backdrop-img { opacity: 0; visibility: visible; transition: opacity 0.35s ease; }
 .banner .trailer-layer { transition: opacity 0.35s ease; }
 
-/* HERO TOP+PREVIEW single source: flush to top, 72px pure-black top fade only, backdrop crossfades UNDER ready-gated preview, never visibility:hidden. */
 .banner{margin-top:calc(var(--nav-h)*-1)}
 .banner::after{background:linear-gradient(180deg,rgba(0,0,0,0.44) 0%,rgba(0,0,0,0.14) 55%,transparent 100%),radial-gradient(62% 58% at 14% 92%,rgba(0,0,0,0.68) 0%,rgba(0,0,0,0.28) 54%,transparent 100%),linear-gradient(0deg,var(--bg) 0%,rgba(8,8,11,0.52) 24%,transparent 64%),linear-gradient(90deg,rgba(0,0,0,0.46) 0%,transparent 48%);background-size:100% 110px,100% 100%,100% 100%,100% 100%;background-repeat:no-repeat}
 body{background:var(--bg)}
 .topbar{background:linear-gradient(180deg,rgba(0,0,0,0.45) 0%,transparent 100%);background-repeat:no-repeat;border-bottom:none}
 .topbar::before{opacity:0}
 .topbar.scrolled{background:rgba(8,9,13,0.78);box-shadow:none;border-bottom:none}
-.hero-backdrop-img{opacity:0.72;visibility:visible;transition:opacity 0.35s ease}
-.banner.has-live-preview .hero-backdrop-img{opacity:0;visibility:visible;transition:opacity 0.35s ease}
 .banner .trailer-layer{opacity:0;transition:opacity 0.35s ease}
 .banner .trailer-layer.ready{opacity:1}
 
-/* HERO SEGMENTS single source: above hero-content (z3), real 28px hit height, ::before/dot-fill bars unchanged and centered. */
 .hero-dots{z-index:4}
 .hero-dots .dot-btn{height:28px}
 .hero-dots .dot-btn:hover{background:transparent}
-
-/* FOOT BUTTONS single source: true circles, real content box for svg centering. */
-.nf-tile .nf-hover-play,.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info{width:28px;height:28px;flex:0 0 28px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.nf-tile .nf-hover-actions svg{width:16px;height:16px;flex:0 0 16px;display:block}
-.nf-tile .nf-hover-play svg{margin-left:2px}
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info {width:28px;height:28px;flex:0 0 28px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .nf-tile .nf-hover-btn svg,.nf-tile .nf-hover-info svg{margin:0}
 
-/* FOOT BAR single source: poster scales, panel unscaled at original tile width, margin 0 + 12px hit bridge into grown poster. */
 @media (hover:hover) and (pointer:fine){.nf-tile:hover,.nf-tile:focus-within{transform:none;z-index:40}.nf-tile:hover .poster,.nf-tile:focus-within .poster{transform:scale(1.12);box-shadow:0 18px 44px rgba(0,0,0,.7)}}
 .nf-tile .nf-hover-card{margin-top:0;padding-top:12px;transform:none}
 .nf-tile:hover .nf-hover-card,.nf-tile:focus-within .nf-hover-card{margin-top:0;padding-top:12px;transform:none;opacity:1;pointer-events:auto}
 
-/* RAIL ARROWS single source: overflow-gated (TSX), vertically centered at scroller edges. */
 .rail-body{position:relative}
 .rail-arrow-prev,.rail-arrow-next{position:absolute;top:50%;z-index:50;padding:0;transform:translateY(-50%)}
 .rail-arrow-prev{left:8px}
 .rail-arrow-next{right:8px}
 .rail-arrow-prev:hover,.rail-arrow-next:hover{transform:translateY(-50%) scale(1.06)}
 
-/* Foot bar: real gap below grown poster (no more glued-on look).
-   Panel starts 8px under the poster; the transparent top padding
-   (12px bridge) keeps hover alive across the gap.
-   Layout: Play left, Genre·Dauer center, Watchlist right (+Info after). */
 .nf-tile .nf-hover-card {
   margin-top: 8px;
   padding-top: 20px;
@@ -7813,61 +5757,13 @@ body{background:var(--bg)}
   margin-left: auto;
 }
 
-.nf-tile .nf-hover-center {
-  flex: 1 1 auto;
-  text-align: center;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.82);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
-}
-
-/* Hero slide swap ATOMIC: the whole picture layer is keyed by slide —
-   old layer (backdrop+preview) unmounts in the same commit the new one
-   mounts. New layer fades in fresh over the tint; content fades with it.
-   No crossfade overlap = no ghost double picture, no wrong-info flash. */
-.hero-slide-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  animation: hero-slide-in 0.45s ease both;
-}
-
 @keyframes hero-slide-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-.hero-slide-layer .hero-backdrop-img,
-.hero-slide-layer .trailer-layer {
-  position: absolute;
-  inset: 0;
-}
-
-.banner.has-live-preview .hero-backdrop-img {
-  opacity: 0;
-  visibility: visible;
-  transition: opacity 0.35s ease;
-}
-
-/* Content exits/rises with its slide (remounts per slide via key) */
 .banner .hero-content {
   animation: hero-fade 0.45s ease both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide-layer { animation: none; }
-}
-
-/* Hero enter animation (single source, cascade-last):
-   picture + content rise/slide IN together on every slide change.
-   Old layer is already unmounted (key change) — nothing overlaps. */
-.hero-slide-layer {
-  animation: hero-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-enter {
@@ -7885,24 +5781,7 @@ body{background:var(--bg)}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide-layer, .banner .hero-content { animation: none; }
-}
-
-/* Hero slide sequence (single source, cascade-last):
-   EXIT: current picture+content slide DOWN and fade out (0.35s).
-   ENTER: new picture+content slide UP in (0.5s) — only after exit done
-   (JS swaps display in one commit, layers keyed by displayTick).
-   Never both visible at once. */
-.hero-slide-layer.is-exit {
-  animation: hero-exit 0.35s ease-in both;
-}
-
-.hero-slide-layer.is-enter {
-  animation: hero-enter-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-slide-layer.is-idle {
-  animation: none;
+.banner .hero-content { animation: none; }
 }
 
 @keyframes hero-exit {
@@ -7928,29 +5807,7 @@ body{background:var(--bg)}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide-layer,
-  .banner .hero-content { animation: none; }
-}
-
-/* Carousel sequence (cascade-last, single source):
-   TEXT exits DOWN (0.35s) while picture stays.
-   Then BACKGROUND slides sideways in (0.55s, from right) while text hidden.
-   Then TEXT pops UP from below (0.45s). Picture/text never mismatch. */
-.hero-slide-layer.is-exit {
-  animation: none;
-  opacity: 1;
-  transform: none;
-}
-
-.hero-slide-layer.is-bg {
-  animation: hero-bg-slide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-slide-layer.is-enter,
-.hero-slide-layer.is-idle {
-  animation: none;
-  opacity: 1;
-  transform: none;
+.banner .hero-content { animation: none; }
 }
 
 @keyframes hero-bg-slide {
@@ -7983,14 +5840,9 @@ body{background:var(--bg)}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide-layer.is-bg,
-  .banner .hero-content.is-exit,
-  .banner .hero-content.is-enter { animation: none; }
+.banner .hero-content.is-exit,.banner .hero-content.is-enter { animation: none; }
 }
 
-/* Tight rails: no reserved gap. Foot bar floats absolutely below the
-   grown poster into the next row's title zone and HIDES that title
-   only while hovering (via .rail:has), so nothing looks added/lost. */
 .rail-scroller {
   padding-bottom: 14px;
 }
@@ -8031,8 +5883,6 @@ body{background:var(--bg)}
   padding: 0;
 }
 
-/* While a tile in this rail is hovered, fade the NEXT rail's title out
-   (the foot bar overlaps its slot instead of reserving blank space). */
 .rail:has(.nf-tile:hover) + .rail .rail-title,
 .rail:has(.nf-tile:focus-within) + .rail .rail-title {
   opacity: 0;
@@ -8042,17 +5892,6 @@ body{background:var(--bg)}
   transition: opacity 0.2s ease;
 }
 
-/* Hover foot center: rating in accent/green, duration plain */
-.nf-tile .nf-hover-center {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* Foot bar FINAL (cascade-last):
-   - Poster scales 1.12 on hover; bar sits BELOW the grown poster with
-     a clear 14px gap (not glued, not overlapping the picture).
-   - Bar is ABOVE everything (z-index 60) and carries its own solid
-     dark backing so the next row/title can never paint over it.
-   - Hover bridge: transparent padding strip keeps hover alive. */
 .nf-tile .nf-hover-card {
   position: absolute;
   left: 0;
@@ -8083,45 +5922,9 @@ body{background:var(--bg)}
   padding: 14px 12px 0;
 }
 
-/* Visible backing ONLY behind the buttons row (no field around them,
-   just readable on any page background) */
-.nf-tile .nf-hover-actions {
-  background: rgba(10, 10, 14, 0.88);
-  border-radius: 999px;
-  padding: 6px 10px;
-}
-
-/* Next-row title stays hidden while hovering (unchanged rule) */
 .rail:has(.nf-tile:hover) + .rail .rail-title,
 .rail:has(.nf-tile:focus-within) + .rail .rail-title {
   opacity: 0;
-}
-
-/* Hero layers FINAL (cascade-last, single source):
-   - Only ONE picture visible at any time.
-   - Backdrop <-> preview swap is a HARD cut (no transition, no animation
-     on either layer), gated by previewReady.
-   - Slide enter/exit animations apply ONLY to .hero-content (text),
-     never to the picture layer (no fade, no slide on images). */
-.hero-slide-layer,
-.hero-slide-layer.is-exit,
-.hero-slide-layer.is-bg,
-.hero-slide-layer.is-enter,
-.hero-slide-layer.is-idle {
-  animation: none;
-  opacity: 1;
-  transform: none;
-}
-
-.hero-backdrop-img {
-  transition: none;
-  animation: none;
-}
-
-.banner.has-live-preview .hero-backdrop-img {
-  opacity: 0;
-  visibility: hidden;
-  transition: none;
 }
 
 .banner .trailer-layer {
@@ -8132,7 +5935,6 @@ body{background:var(--bg)}
   opacity: 1;
 }
 
-/* Text keeps its exit-down / pop-up choreography */
 .banner .hero-content.is-exit {
   animation: hero-text-exit 0.35s ease-in both;
 }
@@ -8141,20 +5943,6 @@ body{background:var(--bg)}
   animation: hero-enter-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ===================================================================
-   HERO SWIPE + FIXED TILE FOOT BAR (cascade-last, single source):
-   1) (Hero wipe removed: the hero slideshow is no longer used.)
-   2) Tile height is FIXED: poster + reserved foot-bar slot (44px) +
-      card-info slot. Hovering NEVER moves anything: the foot bar
-      simply fades its black backing + buttons in inside its own slot.
-      The black backing is a plain full-width strip directly under the
-      poster (square edges, NO pill around the buttons) and covers
-      only the space right above the card-info text. Tiles without
-      card-info text (TileCard rails) get no black strip — the buttons
-      use their own dark circles there so they stay readable.
-   3) Rails tighter: less vertical padding above/below each row.
-   =================================================================== */
-/* --- Fixed tile: poster + fixed-height text box, nothing moves --- */
 .nf-tile {
   display: flex;
   flex-direction: column;
@@ -8165,105 +5953,6 @@ body{background:var(--bg)}
   flex-direction: column;
 }
 
-/* Text box under the poster: FIXED height, always present on MediaCard.
-   Inside it, a fixed strip hosts the hover actions directly under the
-   poster; title/meta stay visible below the strip. Hovering only fades
-   opacity — layout never changes, no row grows or shrinks.
-   Height budget (tight line-heights in the title/meta rules below):
-   4px top padding + 19px title + 17px meta + 6px gap + 36px strip = 82px. */
-.nf-tile.has-card-info .card-info {
-  height: 82px;
-  padding: 4px 2px 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.nf-tile.has-card-info .card-info-title {
-  line-height: 1.3;
-  flex: none;
-}
-
-.nf-tile.has-card-info .card-info-meta {
-  margin-top: 0;
-  line-height: 1.3;
-  flex: none;
-}
-
-.nf-tile.has-card-info .nf-hover-card {
-  position: static;
-  display: block;
-  flex: none;
-  height: 36px;
-  margin: 6px -2px 0;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  overflow: visible;
-  max-height: none;
-  opacity: 0;
-  transform: none;
-  transition: opacity 0.25s ease, background-color 0.25s ease;
-  pointer-events: none;
-  z-index: auto;
-}
-
-/* Text sits under the tile => on hover the strip inside the text box
-   turns black (full tile width, square), so button icons stay readable.
-   Title/meta stay visible below the strip (fixed text-box height). */
-@media (hover: hover) and (pointer: fine) {
-  .nf-tile.has-card-info:hover .nf-hover-card,
-  .nf-tile.has-card-info:focus-within .nf-hover-card {
-    opacity: 1;
-    pointer-events: auto;
-    background: #000;
-  }
-}
-
-.nf-tile .nf-hover-actions {
-  background: transparent;
-  border-radius: 0;
-  padding: 0 8px;
-  margin-bottom: 0;
-  height: 36px;
-  align-items: center;
-}
-
-/* Tiles WITHOUT a text box (TileCard rails: next pixel is a tile, not
-   text): no black strip, nothing changes. Buttons keep their own dark
-   circles so they stay readable on any poster. */
-.nf-tile:not(.has-card-info) .nf-hover-card {
-  height: 44px;
-  margin: 8px 0 0;
-  background: transparent;
-  opacity: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nf-tile:not(.has-card-info):hover .nf-hover-card,
-  .nf-tile:not(.has-card-info):focus-within .nf-hover-card {
-    opacity: 1;
-    pointer-events: auto;
-    background: transparent;
-  }
-}
-
-.nf-tile:not(.has-card-info) .nf-hover-play,
-.nf-tile:not(.has-card-info) .nf-hover-btn {
-  background: rgba(10, 10, 14, 0.85);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-}
-
-.nf-tile:not(.has-card-info) .nf-hover-play {
-  background: #fff;
-  color: #000;
-  box-shadow: none;
-}
-
-/* Nothing moves on hover: kill the old poster grow (scale 1.12) too.
-   Only the foot-bar strip fades in inside its fixed slot. */
 @media (hover: hover) and (pointer: fine) {
   .nf-tile:hover .poster,
   .nf-tile:focus-within .poster {
@@ -8272,8 +5961,6 @@ body{background:var(--bg)}
   }
 }
 
-/* Hover must ONLY fade the strip: neutralize older hover rules above
-   that still set margin/padding/transform on .nf-hover-card. */
 @media (hover: hover) and (pointer: fine) {
   .nf-tile:hover .nf-hover-card,
   .nf-tile:focus-within .nf-hover-card {
@@ -8281,19 +5968,8 @@ body{background:var(--bg)}
     padding-top: 0;
     transform: none;
   }
-  .nf-tile:not(.has-card-info):hover .nf-hover-card,
-  .nf-tile:not(.has-card-info):focus-within .nf-hover-card {
-    margin-top: 8px;
-  }
 }
 
-/* Rails FIXED + tight: explicit heights, rows never shift in height.
-   "Empfohlen für dich" / "Neu hinzugefügt" / genre rows all use RailRow
-   (.rail-fixed scroller). Hover fades the tile strip only. Tile budget:
-   poster (tile width / 16*9) + 82px text box; at the widest clamp
-   (340px) that is 191 + 82 = 273px, so the scroller reserves 285px and
-   rows sit directly under each other (8px title margin, 4px padding).
-   TileCard-only rails (no text box) fit the same height easily. */
 .rail-title {
   height: 26px;
   margin: 8px 0 2px;
@@ -8318,50 +5994,10 @@ body{background:var(--bg)}
   }
 }
 
-/* ===================================================================
-   HERO REBUILD (cascade-last, single source — replaces ALL hero rules
-   above from line ~605 on):
-   ONE track (.hero-track) with panes side by side, translated as a
-   whole. No stacked slide layers, no cross-blend between slides, no
-   opacity tricks holding two pictures over each other. The still ->
-   live-preview swap happens only inside the settled pane.
-   =================================================================== */
-
-/* --- legacy neutralization: everything the old three-layer system
-   set on the banner children is reset to a clean single-track base --- */
-.hero-slide-layer,
-.hero-slide-layer.is-exit,
-.hero-slide-layer.is-bg,
-.hero-slide-layer.is-enter,
-.hero-slide-layer.is-idle,
-.hero-slide-layer.is-outgoing {
-  animation: none !important;
-  opacity: 1;
-  transform: none;
-}
-
-.hero-backdrop-img {
-  animation: none !important;
-  transition: none !important;
-  opacity: 0.72;
-  visibility: visible;
-}
-
-.banner.has-live-preview .hero-backdrop-img {
-  opacity: 0.72;
-  visibility: visible;
-}
-
-/* Scoped ONLY to the Library hero (no .tv-banner): the generic
-   .banner .hero-content kill must not strip entrance animations from
-   TvPage/LiveTvPage/IptvPage/MediathekPage, which still use it. */
 .banner:not(.tv-banner) .hero-content {
   animation: none !important;
 }
 
-/* --- track --- */
-/* Higher specificity than the base `.banner > *` rule (0,2,0 > 0,1,0)
-   so layering never depends on source order alone. */
 :root {
   --page-gutter: clamp(20px, 3.6vw, 60px);
   --rail-gap: 10px;
@@ -8427,8 +6063,6 @@ body{background:var(--bg)}
   transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Panes are the new layout anchors: base .hero-backdrop-img is
-   position:absolute, so inside the flex track it must be relative. */
 .hero-pane {
   position: relative;
   flex: 0 0 100%;
@@ -8453,8 +6087,6 @@ body{background:var(--bg)}
   opacity: 0;
 }
 
-/* Scoped to .banner (0,3,0) so no earlier .banner .trailer-layer rule
-   (0,2,0) can ever win by source order and break the crossfade. */
 .banner .hero-pane .trailer-layer {
   position: absolute;
   inset: 0;
@@ -8471,7 +6103,6 @@ body{background:var(--bg)}
   opacity: 1;
 }
 
-/* --- text: balanced cinema hero stack (logo + meta locked to exact button-row edges) --- */
 .hero-text {
   position: relative;
   z-index: 3;
@@ -8560,8 +6191,6 @@ body{background:var(--bg)}
   text-wrap: balance;
 }
 
-/* Optically inset by 14px inside the rounded pill shoulders so text feels
-   visually flush with Abspielen on the left and Watchlist on the right. */
 .hero-text .nf-hero-meta {
   display: flex;
   flex-wrap: nowrap;
@@ -8594,11 +6223,6 @@ body{background:var(--bg)}
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.nf-hero-sep {
-  opacity: 0.4;
-  user-select: none;
 }
 
 .hero-text .banner-actions {
@@ -8760,7 +6384,6 @@ body{background:var(--bg)}
   transform: translate3d(0, 8px, 0);
 }
 
-/* Discrete frosted-glass Hero prev/next arrows — invisible at rest, appear on banner hover */
 .hero-nav-arrow {
   position: absolute;
   top: 50%;
@@ -8815,7 +6438,6 @@ body{background:var(--bg)}
   transform: translateY(-50%) scale(0.96);
 }
 
-/* Flush with the bottom baseline of the hero buttons (padding-bottom: 44px on .banner) */
 .hero-dots {
   z-index: 4;
   right: var(--page-gutter);
@@ -8857,7 +6479,6 @@ body{background:var(--bg)}
   height: 4px;
 }
 
-/* Sleek frosted title tooltip preview on dot hover */
 .hero-dots .dot-btn[data-title]::after {
   content: attr(data-title);
   position: absolute;
@@ -8895,7 +6516,6 @@ body{background:var(--bg)}
   border-radius: 999px;
 }
 
-/* Clean grounded rhythm between the hero carousel and the first rail below */
 .rows {
   margin-top: 10px;
 }
@@ -8908,14 +6528,6 @@ body{background:var(--bg)}
   .hero-pane .trailer-layer { transition: none; }
 }
 
-/* ===================================================================
-   TILES & RAILS FINAL (cascade-last):
-   - Generous page gutter (--page-gutter) so leftmost tiles never glue to edge.
-   - Larger, bold editorial section headings.
-   - Bigger hover zoom (1.16×) rising cleanly OVER neighboring tiles,
-     with zero legacy double-scale conflict.
-   - Edge-aware rail arrows that smoothly vanish at row start/end.
-   =================================================================== */
 .rail {
   position: relative;
   z-index: 1;
@@ -8929,8 +6541,6 @@ body{background:var(--bg)}
   transition: z-index 0s linear 0s;
 }
 
-/* Neutralize old blanket next-row title hide: MediaCard fades ONLY the
-   specific heading span directly beneath the hovered tile. */
 .rail:has(.nf-tile:hover) + .rail .rail-title,
 .rail:has(.nf-tile :focus-visible) + .rail .rail-title {
   opacity: 1;
@@ -8986,7 +6596,6 @@ body{background:var(--bg)}
   align-items: start;
 }
 
-/* Rail scroll arrows: hidden at rest, appear IMMEDIATELY (0ms delay) when hovering the rail */
 .rail-arrow-prev,
 .rail-arrow-next {
   position: absolute;
@@ -9053,8 +6662,6 @@ body{background:var(--bg)}
   transition: z-index 0s linear 320ms;
 }
 
-/* When rapidly sweeping across tiles in the same rail, drop non-hovered siblings
-   back to z-index: 1 immediately so departing tiles NEVER collide with the new hovered tile! */
 .rail-scroller:has(.nf-tile:hover) .nf-tile:not(:hover) {
   z-index: 1;
   transition: z-index 0s linear 0s;
@@ -9072,7 +6679,6 @@ body{background:var(--bg)}
   z-index: 1;
 }
 
-/* Unified rising card shell — smooth liquid lift & scale */
 .nf-tile > .card {
   position: relative;
   display: block;
@@ -9122,7 +6728,6 @@ body{background:var(--bg)}
   transition: opacity 200ms ease 0ms;
 }
 
-/* Smooth gradient bridge melting the bottom of the cover into #08080b on hover (zero hard cut) */
 .nf-tile .poster::after {
   content: "";
   position: absolute;
@@ -9205,7 +6810,7 @@ body{background:var(--bg)}
     transform: none;
   }
 
-  /* Neutralize legacy :focus-within hover lock after mouse clicks */
+  
   .nf-tile:not(.tv-tile):focus-within:not(:hover):not(:has(:focus-visible)) .poster {
     transform: none;
     border-radius: 8px;
@@ -9217,7 +6822,7 @@ body{background:var(--bg)}
     transform: translate3d(0, 0, 0) scale(1);
   }
 
-  /* Subtle 1px light-grey glass hairline on hover only (never tinted by covers, invisible at rest) */
+  
   .nf-tile:not(.tv-tile):hover .poster,
   .nf-tile:not(.tv-tile):has(:focus-visible) .poster {
     transform: none;
@@ -9261,8 +6866,7 @@ body{background:var(--bg)}
     transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
   }
 
-  /* Smoothly centered combined tile: slim lift (-16px) + gentle scale (1.13)
-     in complete sync with the tucked-in hover footer */
+  
   .nf-tile:not(.tv-tile):hover > .card,
   .nf-tile:not(.tv-tile):has(:focus-visible) > .card {
     transform: translate3d(0, -16px, 0) scale(1.13);
@@ -9280,11 +6884,7 @@ body{background:var(--bg)}
       box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
   }
 }
-
-/* Slim deep-black hover footer (#08080b) tucked seamlessly into the cover's bottom black fade */
-.nf-tile .nf-hover-card,
-.nf-tile:not(.has-card-info) .nf-hover-card,
-.nf-tile.has-card-info .nf-hover-card {
+.nf-tile .nf-hover-card {
   position: absolute;
   box-sizing: border-box;
   background-clip: padding-box;
@@ -9321,20 +6921,12 @@ body{background:var(--bg)}
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nf-tile:focus-within:not(:hover):not(:has(:focus-visible)) .nf-hover-card,
-  .nf-tile:not(.has-card-info):focus-within:not(:hover):not(:has(:focus-visible)) .nf-hover-card,
-  .nf-tile.has-card-info:focus-within:not(:hover):not(:has(:focus-visible)) .nf-hover-card {
+.nf-tile:focus-within:not(:hover):not(:has(:focus-visible)) .nf-hover-card {
     opacity: 0;
     transform: translate3d(0, -6px, 0);
     pointer-events: none;
   }
-
-  .nf-tile:hover .nf-hover-card,
-  .nf-tile:has(:focus-visible) .nf-hover-card,
-  .nf-tile:not(.has-card-info):hover .nf-hover-card,
-  .nf-tile:not(.has-card-info):has(:focus-visible) .nf-hover-card,
-  .nf-tile.has-card-info:hover .nf-hover-card,
-  .nf-tile.has-card-info:has(:focus-visible) .nf-hover-card {
+.nf-tile:hover .nf-hover-card,.nf-tile:has(:focus-visible) .nf-hover-card {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     pointer-events: auto;
@@ -9346,27 +6938,7 @@ body{background:var(--bg)}
       transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
   }
 }
-
-.nf-tile .nf-hover-actions {
-  width: 100%;
-  height: 28px;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  backdrop-filter: none;
-  border-radius: 0;
-  box-shadow: none;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-/* Strictly identical 28px circles for Play, Watchlist, and Info */
-.nf-tile .nf-hover-play,
-.nf-tile .nf-hover-btn,
-.nf-tile .nf-hover-info,
-.nf-tile:not(.has-card-info) .nf-hover-play,
-.nf-tile:not(.has-card-info) .nf-hover-btn {
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info {
   width: 28px;
   height: 28px;
   min-width: 28px;
@@ -9385,38 +6957,12 @@ body{background:var(--bg)}
   box-shadow: none;
   transition: transform 150ms ease, background 150ms ease, color 150ms ease;
 }
-
-.nf-tile .nf-hover-actions > button svg {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
-  display: block;
-}
-
-.nf-tile .nf-hover-play,
-.nf-tile:not(.has-card-info) .nf-hover-play {
-  background: #ffffff;
-  color: #070709;
-  box-shadow: none;
-}
-
-.nf-tile .nf-hover-play:hover,
-.nf-tile:not(.has-card-info) .nf-hover-play:hover {
-  background: rgba(255, 255, 255, 0.88);
-  transform: scale(1.06);
-}
-
-.nf-tile .nf-hover-btn,
-.nf-tile .nf-hover-info,
-.nf-tile:not(.has-card-info) .nf-hover-btn {
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info {
   background: rgba(255, 255, 255, 0.11);
   color: rgba(255, 255, 255, 0.92);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
-
-.nf-tile .nf-hover-btn:hover,
-.nf-tile .nf-hover-info:hover,
-.nf-tile:not(.has-card-info) .nf-hover-btn:hover {
+.nf-tile .nf-hover-btn:hover,.nf-tile .nf-hover-info:hover {
   background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
   transform: scale(1.06);
@@ -9450,9 +6996,6 @@ body{background:var(--bg)}
   margin-left: auto;
 }
 
-/* Market-standard 2-line streaming card footer:
-   Line 1: Gold Rating + Year + Runtime (left-aligned, crisp rhythm)
-   Line 2: Kind (Film/Serie) | Genres */
 .nf-tile .nf-hover-meta-row {
   display: flex;
   align-items: center;
@@ -9540,29 +7083,6 @@ body{background:var(--bg)}
   padding-top: 8px;
 }
 
-.tv-tile .nf-hover-title,
-.tv-tile .nf-hover-sub {
-  background: rgba(10, 11, 15, 0.92);
-  padding: 3px 10px;
-}
-
-.tv-tile .nf-hover-title {
-  margin-top: 4px;
-  border-radius: 8px 8px 0 0;
-}
-
-.tv-tile .nf-hover-sub:last-child,
-.tv-tile .nf-hover-title:last-child {
-  padding-bottom: 8px;
-  border-radius: 0 0 8px 8px;
-}
-
-/* ===================================================================
-   CINEMA PLAYER MODERN OVERHAUL (cascade-last)
-   - Back button always interactive above error overlay (z-index 20).
-   - Sleek error card with Retry + Back actions.
-   - Cohesive dark-glass Speed, Audio & Subtitles, and Episodes menus.
-   =================================================================== */
 .cinema-hud-top {
   z-index: 20;
   padding: 22px 28px 64px;
@@ -9789,7 +7309,6 @@ button.cinema-icon-btn.active {
   color: rgba(255, 255, 255, 0.52);
 }
 
-/* Modern Speed Popover (segmented chips matching movpot visual language) */
 .cinema-speed-popover {
   min-width: 276px;
   padding: 14px;
@@ -9831,7 +7350,6 @@ button.cinema-speed-chip.active {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* Modern Audio & Subtitles 2-column glass panel */
 .cinema-audiosub-popover {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -9897,14 +7415,7 @@ button.cinema-ep-item {
 button.cinema-ep-item.active {
   background: rgba(255, 255, 255, 0.14);
 }
-
-/* ===================================================================
-   MONOCHROME WHITE COHESION + DETAIL MODAL POLISH
-   =================================================================== */
-.progress-bar .fill,
-.nf-ep-bar > span,
-.cinema-scrubber-fill,
-.cinema-vol-fill {
+.progress-bar .fill,.nf-ep-bar > span {
   background: #ffffff;
 }
 
@@ -10087,7 +7598,6 @@ button.nf-close-btn:focus-visible {
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* Unified pill-rounded Season Switcher: zero boxy corners, zero border/focus jitter */
 .nf-season-tabs {
   display: inline-flex;
   align-items: center;
@@ -10138,7 +7648,6 @@ button.nf-season-tab.active:hover {
   transform: none;
 }
 
-/* Episodes list: clean, calm, ZERO jarring slide/zoom animations on hover */
 .nf-ep-row {
   grid-template-columns: 28px 148px minmax(0, 1fr);
   padding: 10px 12px;
@@ -10188,20 +7697,6 @@ button.nf-season-tab.active:hover {
   );
 }
 
-.nf-ep-thumb-badge {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  z-index: 3;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: rgba(7, 7, 10, 0.8);
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
 .nf-ep-play {
   z-index: 4;
 }
@@ -10221,13 +7716,6 @@ button.nf-season-tab.active:hover {
   text-overflow: ellipsis;
 }
 
-.nf-ep-inline-meta {
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 12px;
-  font-weight: 500;
-  flex-shrink: 0;
-}
-
 .nf-ep-dur {
   color: rgba(255, 255, 255, 0.56);
   font-size: 12.5px;
@@ -10235,8 +7723,6 @@ button.nf-season-tab.active:hover {
   flex-shrink: 0;
 }
 
-/* Als Nächstes & Weitere Titel: unified movpot frameless tile style,
-   crisp hover lift WITHOUT casting a dark blurred shadow over the caption text below! */
 .nf-more-grid {
   gap: 14px;
 }
@@ -10400,22 +7886,6 @@ button.nf-season-tab.active:hover {
   }
 }
 
-/* ===================================================================
-   TOPBAR BRAND ICON, ANIMATED GLASS SEARCH & FROSTED GLASS PROFILE MENU
-   =================================================================== */
-.brand.brand-icon-only {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: 50%;
-  justify-content: center;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
-}
-
-.brand.brand-icon-only:hover {
-  transform: scale(1.08);
-}
-
 .topbar-actions {
   gap: 14px;
 }
@@ -10562,9 +8032,6 @@ button.nf-season-tab.active:hover {
   }
 }
 
-/* ---------------------------------------------------------------------- */
-/* Family-PIN Gate & Instant Profile Picker                               */
-/* ---------------------------------------------------------------------- */
 .entry-shell {
   min-height: 100vh;
   display: flex;
@@ -10871,28 +8338,13 @@ button.nf-season-tab.active:hover {
     padding: 28px 22px;
   }
 }
-
-/* ===================================================================
-   UNIFIED DESIGN SYSTEM POLISH (cascade-last):
-   - Ultra-thin profile menu glass rim, uniform Mehr button width, top switch pill
-   - Subtle glass feel on ghost & modal action buttons
-   - Symmetric 40px modal hero overlay + animated sliding season switcher pill
-   - Frosted-glass Genre / Category half-pill switcher bar
-   - Unified glass aesthetic across Mein Bereich, TV, and Mediathek
-   =================================================================== */
-
-/* Subtle frosted buttons inside hover bar */
-
-.nf-tile .nf-hover-btn,
-.nf-tile .nf-hover-info,
-.nf-tile:not(.has-card-info) .nf-hover-btn {
+.nf-tile .nf-hover-btn,.nf-tile .nf-hover-info {
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
 }
 
-/* Topbar: zero bottom border (prevents 1px gradient-repeat black seam!), smooth frosted glass on scroll */
 .topbar {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 100%);
   background-repeat: no-repeat;
@@ -10921,7 +8373,6 @@ button.nf-season-tab.active:hover {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* TopNav links: clean borderless text at rest, subtle frosted pill on hover & active */
 .nav-links {
   gap: 6px;
 }
@@ -10965,7 +8416,6 @@ button.nf-season-tab.active:hover {
   font-weight: 600;
 }
 
-/* Empty state banner: always crisp & readable (never darkened by .banner::after scrim) */
 .banner.banner-empty {
   min-height: 58vh;
   margin-top: 0;
@@ -11002,7 +8452,6 @@ button.nf-season-tab.active:hover {
   font-weight: 600;
 }
 
-/* Understated dark-frosted ghost buttons (less glare, cleaner legibility) */
 button.ghost {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
@@ -11016,7 +8465,6 @@ button.ghost:hover {
   border-color: rgba(255, 255, 255, 0.13);
 }
 
-/* Profile Popover: rounded dark-glass movpot style (circular avatar + pill rows + soft glass) */
 .profile-menu {
   left: 0;
   right: auto;
@@ -11152,7 +8600,6 @@ button.ghost:hover {
   padding-top: 2px;
 }
 
-/* Preview Modal: symmetric top Back & Close controls + calmer hero controls */
 .nf-back-btn,
 button.nf-back-btn {
   position: absolute;
@@ -11280,7 +8727,6 @@ button.nf-close-btn:focus-visible {
   color: #ffffff;
 }
 
-/* Modal Weiterschauen progress bar — directly under Weiterschauen, above metadata */
 .nf-modal-progress {
   display: flex;
   align-items: center;
@@ -11312,7 +8758,6 @@ button.nf-close-btn:focus-visible {
   white-space: nowrap;
 }
 
-/* Clean 2-column editorial Episodes list */
 .nf-ep-list {
   display: flex;
   flex-direction: column;
@@ -11429,7 +8874,6 @@ button.nf-close-btn:focus-visible {
   }
 }
 
-/* Season Switcher: animated sliding white glass pill + smooth episode fade-in */
 .nf-season-tabs {
   position: relative;
   display: inline-flex;
@@ -11490,12 +8934,6 @@ button.nf-season-tab.active:hover {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ===================================================================
-   GENRE / CATEGORY HALF-PILL SWITCHER BAR (Start, Filme, Serien, TV, Mediathek)
-   =================================================================== */
-/* CRITICAL: position: relative; z-index: 10 keeps the switcher bar clickable above
-   the preceding rail's 72px negative-margin hover overhang (z-index: 1), while hovered
-   tiles inside that rail (z-index: 30) still cleanly float above the bar. */
 .genre-switcher-bar {
   position: relative;
   z-index: 10;
@@ -11589,9 +9027,6 @@ button.genre-pill.active:hover {
   overflow: visible;
 }
 
-/* ===================================================================
-   UNIFIED SUBPAGES: Mein Bereich, TV & Mediathek in matching dark glass
-   =================================================================== */
 .ms-header {
   padding: 18px 0 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -11664,21 +9099,6 @@ button.ms-tab.active {
     linear-gradient(180deg, rgba(16, 18, 26, 0.92) 0%, var(--bg) 100%);
 }
 
-.mediathek-input,
-.mediathek-input.tv-search-inline {
-  border-radius: 999px;
-  background: rgba(18, 20, 26, 0.56);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  height: 40px;
-  padding: 0 16px;
-}
-
-.mediathek-input:focus-within {
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
 .tv-source-select {
   margin-top: 12px;
   height: 36px;
@@ -11690,9 +9110,6 @@ button.ms-tab.active {
   font-size: 13px;
 }
 
-/* ===================================================================
-   PORTRAIT CINEMA POSTER RAIL (Neu hinzugefügt) — unified dark-glass style
-   =================================================================== */
 .rail.rail-poster {
   --poster-cols: 6;
   --poster-gap: 12px;
@@ -11765,7 +9182,6 @@ button.ms-tab.active {
   transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
 }
 
-/* Dark bottom fade on portrait cards ONLY appears on hover so posters stay pure and bright at rest */
 .nf-editorial-scrim {
   position: absolute;
   inset: 0;
@@ -11818,7 +9234,6 @@ button.ms-tab.active {
   overflow: hidden;
 }
 
-/* Matching dark-glass bottom hover footer with clear black fade so users see the clickable info zone */
 .nf-editorial-footer {
   position: absolute;
   left: 0;
@@ -11861,13 +9276,11 @@ button.ms-tab.active {
   padding-bottom: 19px;
 }
 
-/* Keep progress bar cleanly anchored at the bottom without sliding over metadata */
 .nf-tile.nf-poster-tile .poster-progress-wrap {
   z-index: 5;
   transform: none !important;
 }
 
-/* Hover-only circular progress indicator for titles already started (outside Weiterschauen) */
 .nf-started-badge {
   position: absolute;
   top: 8px;
@@ -11927,7 +9340,7 @@ button.ms-tab.active {
       transform 240ms cubic-bezier(0.22, 1, 0.36, 1) 50ms;
   }
 
-  /* Beat .nf-tile:not(.tv-tile):hover > .card specificity cleanly */
+  
   .nf-tile.nf-poster-tile:not(.tv-tile):hover > .card,
   .nf-tile.nf-poster-tile:not(.tv-tile):has(:focus-visible) > .card {
     transform: translate3d(0, -8px, 0) scale(1.055);
@@ -11969,10 +9382,6 @@ button.ms-tab.active {
   }
 }
 
-/* ===================================================================
-   RAIL HORIZONTAL EDGE FADES (subtle melt into --bg on overflow sides)
-   - Sits above resting cards (z:12), below hovered cards (z:50) & arrows (z:60)
-   =================================================================== */
 .rail-arrow-prev,
 .rail-arrow-next {
   z-index: 60;
@@ -12015,9 +9424,6 @@ button.ms-tab.active {
   );
 }
 
-/* ===================================================================
-   UNIFIED TV & MEDIATHEK OVERHAUL (dark-glass parity with Start/Filme/Serien)
-   =================================================================== */
 .nf-stream-tile .card {
   cursor: pointer;
 }
@@ -12169,7 +9575,6 @@ button.ms-tab.active {
   flex-shrink: 0;
 }
 
-/* Cinema-grade StreamPlayer overlay (Live TV + Mediathek VOD) */
 .stream-overlay-player {
   position: fixed;
   inset: 0;
@@ -12325,11 +9730,6 @@ button.ms-tab.active {
   }
 }
 
-
-
-
-
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -12342,27 +9742,11 @@ button.ms-tab.active {
   border: 0;
 }
 
-/* ===================================================================
-   POLISH 2026-12 (cascade-last)
-   1) Tile hover panel is pure black (keeps its border/outline).
-   2) Portrait covers grow evenly in every direction (no upward lift).
-   3) Buttons only change colour on hover: no lifting / sliding.
-   =================================================================== */
 .nf-tile .nf-hover-card,
 .nf-tile:hover .nf-hover-card,
 .nf-tile:focus-within .nf-hover-card {
   background: #000;
   border-color: rgba(255, 255, 255, 0.16);
-}
-
-.nf-tile.has-card-info:not(:hover):not(:focus-within) .nf-hover-card,
-.nf-tile:not(.has-card-info) .nf-hover-card {
-  background: transparent;
-}
-
-.nf-tile:not(.has-card-info):hover .nf-hover-card,
-.nf-tile:not(.has-card-info):focus-within .nf-hover-card {
-  background: #000;
 }
 
 .nf-editorial-footer,
@@ -12396,24 +9780,10 @@ button.ms-tab.active {
     border-bottom-color: #4a4c54;
   }
 }
-
-button:hover,
-button:active,
-.nf-hover-btn:hover,
-.nf-hover-play:hover,
-.hero-text .banner-actions .nf-hero-play:hover,
-.hero-text .banner-actions .nf-hero-info:hover,
-.hero-text .banner-actions button.nf-icon-btn:hover,
-button.cinema-skip-intro-btn:hover,
-button.cinema-error-primary:hover,
-button.cinema-error-secondary:hover,
-button.round:hover {
+button:hover,button:active,.nf-hover-btn:hover,.hero-text .banner-actions .nf-hero-play:hover,.hero-text .banner-actions .nf-hero-info:hover,.hero-text .banner-actions button.nf-icon-btn:hover,button.cinema-skip-intro-btn:hover,button.cinema-error-primary:hover,button.cinema-error-secondary:hover,button.round:hover {
   transform: none;
 }
 
-/* ===================================================================
-   MEDIATHEK: kinds of programme, followed shows, show page
-   =================================================================== */
 .mediathek-quicklinks {
   display: flex;
   align-items: center;
@@ -12534,9 +9904,6 @@ button.mediathek-all-episodes {
   font-size: 13.5px;
 }
 
-/* ===================================================================
-   WATCH PARTY LOBBY (same radii, borders and glass as the rest)
-   =================================================================== */
 .party-hero {
   align-items: center;
   padding-bottom: 28px;
@@ -12626,9 +9993,6 @@ button.party-filter-tab {
   border-radius: 999px;
 }
 
-/* ===================================================================
-   PLAYER: big centred transport controls + calmer speed selector
-   =================================================================== */
 .cinema-center-controls {
   position: absolute;
   top: 50%;
@@ -12717,9 +10081,6 @@ button.cinema-speed-chip.active {
   box-shadow: none;
 }
 
-/* ===================================================================
-   COLLECTION TILE: a whole film series as one tile
-   =================================================================== */
 a.collection-tile {
   position: relative;
   display: block;
@@ -12795,18 +10156,6 @@ a.collection-tile:hover {
   min-width: 0;
 }
 
-.collection-tile-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  width: fit-content;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-}
-
 .collection-tile-name {
   font-size: 16px;
   font-weight: 700;
@@ -12823,7 +10172,6 @@ a.collection-tile:hover {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ===== Surprise me – redesign (cascade-last) ===== */
 .surprise-backdrop { background: rgba(0,0,0,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .surprise-modal { position: relative; max-width: 860px; background: #000; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; box-shadow: 0 40px 120px rgba(0,0,0,.95); isolation: isolate; }
 .surprise-ambient { position: absolute; inset: -40px; z-index: -1; background-size: cover; background-position: center; filter: blur(60px) saturate(1.4); transform: scale(1.2); transition: opacity .8s ease; pointer-events: none; }
@@ -12854,7 +10202,6 @@ button.surprise-spin-btn, button.surprise-details-btn { border-radius: 999px; ba
 button.surprise-spin-btn:hover, button.surprise-details-btn:hover { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); transform: none; }
 .surprise-play-btn { border-radius: 999px; }
 
-/* ===== Mein Bereich – Feinschliff (cascade-last) ===== */
 .ms-panel select, .ms-setting-row select, .myspace-form select {
   appearance: none; -webkit-appearance: none; border-radius: 999px; background-color: #0b0b0d; border: 1px solid rgba(255,255,255,.14); color: #fff; padding: 9px 38px 9px 16px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23aaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
@@ -12864,7 +10211,6 @@ button.surprise-spin-btn:hover, button.surprise-details-btn:hover { background: 
 .ms-panel input[type="text"], .myspace-form input, .myspace-form textarea { border-radius: 12px; }
 .ms-req-layout > div:last-child > h3 { margin: 0 0 14px; }
 
-/* ===== Watch Party Raum – Feinschliff (cascade-last) ===== */
 .room-chat-drawer { background: #000; border-left: 1px solid rgba(255,255,255,.12); }
 .room-chat-head { padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
 .room-chat-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
@@ -12888,7 +10234,6 @@ button.room-chat-send:disabled { opacity: .35; }
 .room-picker-action { border-radius: 999px; }
 .room-floating-reactions .room-float-chip { border-radius: 999px; background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.14); }
 
-/* ===== Ansichts-Auswahl (Gerät) ===== */
 .ms-view-row { flex-direction: column; align-items: stretch !important; gap: 14px; }
 .ms-view-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 button.ms-view-opt { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px; border-radius: 12px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.14); color: var(--text-dim); font-size: 13px; transform: none; }
@@ -12896,17 +10241,19 @@ button.ms-view-opt:hover { border-color: rgba(255,255,255,.35); color: #fff; tra
 button.ms-view-opt.active { background: #fff; color: #000; border-color: #fff; }
 @media (max-width: 520px) { .ms-view-seg { grid-template-columns: repeat(2, 1fr); } }
 
-/* Mobile erzwingen auf grossen Bildschirmen: schmaler Rahmen */
 html[data-view="mobile"] body { max-width: 440px; margin: 0 auto; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
 html[data-view="desktop"] body { min-width: 1024px; }
 
-/* TV: grosse Ziele, deutlicher Fokus */
 html[data-tv-mode="true"] { cursor: none; }
 html[data-tv-mode="true"] .nf-tile:focus-visible, html[data-tv-mode="true"] a:focus-visible { transform: scale(1.06); }
 html[data-tv-mode="true"] button { min-height: 48px; }
 
-/* Mobil: Hero-Punkte unter die Buttons statt darüber */
 @media (max-width: 700px) {
   .banner .hero-dots, .hero-dots { position: absolute; left: 20px; right: auto; bottom: 14px; }
   .banner .hero-content { padding-bottom: 44px; }
 }
+
+.collection-tile-fan { height: 70%; right: 8px; }
+.collection-tile-fan img { margin-left: -32px; }
+.collection-tile-body { right: 52%; }
+.collection-tile-name { font-size: 15px; }

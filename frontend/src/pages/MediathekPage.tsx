@@ -38,7 +38,6 @@ const HERO_INTERVAL_MS = 14000;
 const SAVED_MEDIATHEK_KEY = "movpot_mediathek_saved";
 const FOLLOW_KEY = "movpot_mediathek_follow";
 const SAVED_CATEGORY = "__saved__";
-const FOLLOW_CATEGORY = "__follow__";
 
 const CHANNELS = [
   { label: "Alle Sender", value: "" },

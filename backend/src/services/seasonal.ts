@@ -60,10 +60,6 @@ export function isSeasonActive(id: string, date: Date = new Date()): boolean {
   return !!season && inWindow(date, season.start, season.end);
 }
 
-export function allSeasons(): Season[] {
-  return SEASONS;
-}
-
 export function seasonScore(season: Season, text: string): number {
   const haystack = text.toLowerCase();
   return season.keywords.reduce((score, kw) => (haystack.includes(kw) ? score + 1 : score), 0);

@@ -123,6 +123,7 @@ export const api = {
     libraryId: string,
     file: File,
     onProgress?: (pct: number) => void,
+    subdir?: string,
   ): Promise<{ filename: string; sizeBytes: number }> => {
     // 4 MB chunks stay well under reverse-proxy body limits (e.g. Cloud Run's 32 MB cap).
     const CHUNK_SIZE = 4 * 1024 * 1024;
@@ -143,6 +144,7 @@ export const api = {
         if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
         xhr.setRequestHeader("Content-Type", "application/octet-stream");
         xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
+        if (subdir) xhr.setRequestHeader("X-Subdir", encodeURIComponent(subdir));
         xhr.setRequestHeader("X-Upload-Id", uploadId);
         xhr.setRequestHeader("X-Chunk-Index", String(chunkIndex));
         xhr.setRequestHeader("X-Total-Chunks", String(totalChunks));

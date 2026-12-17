@@ -26,7 +26,7 @@ import { usersRouter } from "./routes/users.js";
 import { watchlistRouter } from "./routes/watchlist.js";
 import { ratingsRouter } from "./routes/ratings.js";
 import { youtubeRouter } from "./routes/youtube.js";
-import { bootstrapFromEnv, isFfmpegAvailable, startAutoScanner } from "./services/bootstrap.js";
+import { bootstrapFromEnv, ensureDefaultLibraries, isFfmpegAvailable, startAutoScanner } from "./services/bootstrap.js";
 import { stopOptimizerOnShutdown } from "./services/optimizer.js";
 import { seedDefaultIptv } from "./services/iptv.js";
 import { seedDefaults } from "./services/seedChannels.js";
@@ -143,10 +143,15 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
 });
 
 const ready = Promise.all([
-  seedDefaults().catch((err) => console.error("Failed to seed defaults:", err)),
+  seedDefaults()
+    .catch((err) => console.error("Failed to seed defaults:", err))
+    .then(() => ensureDefaultLibraries())
+    .catch((err) => console.error("Failed to create default libraries:", err)),
   bootstrapFromEnv().catch((err) => console.error("Failed to run env bootstrap:", err)),
 ]);
 void seedDefaultIptv().catch(() => {});
+// No internet at first start (NAS booting before the router)? Try once more later.
+setTimeout(() => void seedDefaultIptv().catch(() => {}), 10 * 60_000).unref();
 
 // ponytail: a single unhandled rejection (e.g. Prisma FK error in a route
 // without try/catch) must never take the whole server down — log and keep

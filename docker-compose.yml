@@ -38,6 +38,8 @@ services:
       # Datenbank (Profile, Watchlist, Fortschritt, Sender, Einstellungen)
       - ./data:/data
       # Medien-Ordner vom Host/NAS (schreibbar für Komprimierung & Uploads; für reines Lesen `:ro` anhängen)
+      # Beim ersten Start entstehen darin automatisch die Ordner "Filme" und "Serien".
+      # Neue Dateien: im Admin unter Bibliotheken hochladen oder direkt dort ablegen.
       - ${MEDIA_DIR:-./media}:/media
       # Alternativ mehrere Ordner gezielt einhängen:
       # - /mnt/nas/filme:/media/movies

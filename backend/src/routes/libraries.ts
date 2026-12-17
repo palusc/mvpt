@@ -39,6 +39,25 @@ function sanitizeFilename(raw: string, libraryType?: string): string | null {
   return base.slice(0, 200);
 }
 
+/** Optional sub-folder inside a library (e.g. "Breaking Bad/Staffel 01") from the x-subdir header. */
+function resolveTargetDir(libraryPath: string, rawSubdir: string | undefined): string | null {
+  const base = path.resolve(libraryPath);
+  if (!rawSubdir) return base;
+  let decoded = rawSubdir;
+  try {
+    decoded = decodeURIComponent(rawSubdir);
+  } catch {
+    // keep as is
+  }
+  const parts = decoded
+    .split(/[\\/]+/)
+    .map((p) => p.replace(/[\x00-\x1f<>:"|?*]+/g, "_").trim())
+    .filter((p) => p && p !== "." && p !== ".." && !p.startsWith("."));
+  if (parts.length > 4) return null;
+  const dir = path.resolve(base, ...parts.map((p) => p.slice(0, 120)));
+  return dir === base || dir.startsWith(base + path.sep) ? dir : null;
+}
+
 export const librariesRouter = Router();
 librariesRouter.use(requireAuth);
 
@@ -140,7 +159,8 @@ librariesRouter.post("/:id/upload", requireAdmin, asyncHandler(async (req, res) 
     return res.status(400).json({ error: "Unsupported file type. Allowed: mp4, mkv, mov, webm, m4v, avi, ts" });
   }
 
-  const targetDir = path.resolve(library.path);
+  const targetDir = resolveTargetDir(library.path, req.header("x-subdir"));
+  if (!targetDir) return res.status(400).json({ error: "Invalid sub-folder" });
   mkdirSync(targetDir, { recursive: true });
   const destPath = path.resolve(targetDir, safeName);
   if (path.dirname(destPath) !== targetDir) {
@@ -232,7 +252,8 @@ librariesRouter.post("/:id/upload-chunk", requireAdmin, asyncHandler(async (req,
     });
   }
 
-  const targetDir = path.resolve(library.path);
+  const targetDir = resolveTargetDir(library.path, req.header("x-subdir"));
+  if (!targetDir) return res.status(400).json({ error: "Invalid sub-folder" });
   mkdirSync(targetDir, { recursive: true });
   const destPath = path.resolve(targetDir, safeName);
   const partPath = path.resolve(targetDir, `.upload-${uploadId}.part`);

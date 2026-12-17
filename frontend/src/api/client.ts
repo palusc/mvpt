@@ -31,10 +31,6 @@ export function setFamilyToken(token: string | null) {
   memFamilyToken = token;
 }
 
-export function getFamilyToken(): string | null {
-  return memFamilyToken;
-}
-
 export function getToken(): string | null {
   try {
     return localStorage.getItem(TOKEN_KEY) ?? fallbackToken;

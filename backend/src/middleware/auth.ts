@@ -112,23 +112,6 @@ export function asyncHandler(
     Promise.resolve(fn(req, res, next)).catch(next);
 }
 
-/** Loopback, private LAN, link-local, and Tailscale CGNAT helper. */
-export function isHomeIp(ip: string | undefined): boolean {
-  if (!ip) return false;
-  const v = ip.replace(/^::ffff:/, "");
-  if (v === "::1") return true;
-  const m = v.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
-  if (!m) return false;
-  const a = Number(m[1]);
-  const b = Number(m[2]);
-  if (a === 10 || a === 127) return true;
-  if (a === 192 && b === 168) return true;
-  if (a === 172 && b >= 16 && b <= 31) return true;
-  if (a === 100 && b >= 64 && b <= 127) return true;
-  if (a === 169 && b === 254) return true;
-  return false;
-}
-
 function readToken(req: Request): AuthPayload | { error: string; status: number } {
   const header = req.headers.authorization;
   const headerToken = header?.startsWith("Bearer ") ? header.slice(7) : undefined;

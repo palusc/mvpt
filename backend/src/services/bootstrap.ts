@@ -1,5 +1,8 @@
 import { spawnSync } from "node:child_process";
 import bcrypt from "bcryptjs";
+import { existsSync, mkdirSync } from "node:fs";
+import path from "node:path";
+import { MEDIA_ROOT } from "../config.js";
 import { prisma } from "../db.js";
 import { scanLibrary } from "./scanner.js";
 import { ensureSettings } from "./settings.js";
@@ -80,4 +83,33 @@ export function startAutoScanner(intervalMinutes: number): NodeJS.Timeout | null
   timer.unref();
   console.log(`[movpot] Automatic library scanning enabled every ${intervalMinutes} minute(s).`);
   return timer;
+}
+
+/**
+ * Fresh installs get two ready-made folders ("Filme", "Serien") inside the media
+ * root so users can simply drop files in (or use the admin uploader).
+ * Existing libraries are never touched.
+ */
+export async function ensureDefaultLibraries(): Promise<void> {
+  if ((await prisma.library.count()) > 0) return;
+  const root = MEDIA_ROOT ?? (existsSync("/media") ? "/media" : path.resolve(process.cwd(), "media"));
+  const defaults = [
+    { name: "Filme", folder: "Filme", type: "MOVIES" },
+    { name: "Serien", folder: "Serien", type: "SHOWS" },
+  ];
+  for (const d of defaults) {
+    const dir = path.join(root, d.folder);
+    try {
+      mkdirSync(dir, { recursive: true });
+    } catch (err) {
+      console.warn(`[movpot] Could not create ${dir}:`, err instanceof Error ? err.message : err);
+      continue;
+    }
+    await prisma.library.upsert({
+      where: { path: dir },
+      update: {},
+      create: { name: d.name, path: dir, type: d.type },
+    });
+  }
+  console.log(`[movpot] Default libraries ready in ${root} (Filme, Serien).`);
 }

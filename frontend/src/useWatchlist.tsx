@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { api, getCached, getSession, getToken, MediaItem, setCached } from "./api/client";
+import { api, getCached, getToken, MediaItem, setCached } from "./api/client";
 
 export interface WatchlistContextValue {
   items: MediaItem[];

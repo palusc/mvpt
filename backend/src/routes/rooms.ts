@@ -132,7 +132,8 @@ roomsRouter.get("/", asyncHandler( async (_req, res) => {
     };
   });
 
-  res.json(payload);
+  // Empty rooms only stay listed for a few minutes after creation.
+  res.json(payload.filter((r) => r.participantCount > 0 || now - r.createdAt.getTime() < 10 * 60_000));
 }));
 
 roomsRouter.post("/", asyncHandler( async (req, res) => {

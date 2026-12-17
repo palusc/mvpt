@@ -19,6 +19,7 @@ import {
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { api, DirectoryBrowseResult, getToken, Library, LibraryType, MediaItem } from "../api/client";
 import GenreTagPicker from "../components/GenreTagPicker";
+import MediaUploader from "../components/MediaUploader";
 import { formatBytes, formatDuration } from "../format";
 import { useI18n } from "../i18n";
 
@@ -344,7 +345,11 @@ export default function LibrariesPage() {
       />
 
       <div className="content">
-        <div className="section">
+        <MediaUploader libraries={libraries} onDone={() => void refresh()} />
+        <details className="section lib-advanced">
+          <summary>
+            <h2 style={{ display: "inline" }}>Weiteren Ordner einbinden (erweitert)</h2>
+          </summary>
           <div className="section-header">
             <h2>{t("newLibrary")}</h2>
             <div className="tabs" style={{ marginBottom: 0 }}>
@@ -583,12 +588,12 @@ export default function LibrariesPage() {
               </button>
             </div>
           </div>
-        </div>
+        </details>
 
         <div className="section">
           <h2>{t("existingLibraries")}</h2>
           <div className="card">
-            <table>
+            <table className="lib-table">
               <thead>
                 <tr>
                   <th>Name</th>

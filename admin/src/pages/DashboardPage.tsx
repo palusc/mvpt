@@ -1,16 +1,14 @@
 import { CheckCircle2, Circle, FolderPlus, UserPlus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, Settings, StatsOverview } from "../api/client";
+import { api, StatsOverview } from "../api/client";
 import { formatBytes, formatDuration } from "../format";
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<StatsOverview | null>(null);
-  const [settings, setSettings] = useState<Settings | null>(null);
 
   useEffect(() => {
     api.statsOverview().then(setStats).catch(() => {});
-    api.settings().then(setSettings).catch(() => {});
   }, []);
 
   // Quick start only nags about the library now; viewer access is real accounts

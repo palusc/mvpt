@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, Collection, getCached, Library, MediaItem, Playlist, Settings as AppSettings } from "../api/client";
 import EmptyBanner from "../components/EmptyBanner";
 import CollectionTile from "../components/CollectionTile";
-import MediaCard, { coverGradient, displayTitle, itemPosterSrc, tintGradient } from "../components/MediaCard";
+import MediaCard, { displayTitle, itemPosterSrc, tintGradient } from "../components/MediaCard";
 import { usePreviewModal } from "../components/NetflixPreviewModal";
 import RailRow from "../components/RailRow";
 import TopNav, { NavSection } from "../components/TopNav";

@@ -34,10 +34,6 @@ const DEFAULT_SETTINGS: Settings = {
 
 export const SettingsContext = createContext<Settings>(DEFAULT_SETTINGS);
 
-export function useAppSettings(): Settings {
-  return useContext(SettingsContext);
-}
-
 export function useEnabledModules(): EnabledModules {
   const settings = useContext(SettingsContext);
   return { ...DEFAULT_MODULES, ...(settings.enabledModules ?? {}) };
