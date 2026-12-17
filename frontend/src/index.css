@@ -10603,3 +10603,9 @@ button.nf-cast-link{display:flex;flex-direction:column;align-items:center;flex:0
 .hero-text .hero-logo-img { margin: 0; object-position: left bottom; }
 .hero-text .hero-logo-wrap h1 { text-align: left; }
 .profile-menu { left: -6px; top: calc(100% + 8px); }
+
+/* Überarbeitung 7: Logo/Infos optisch an den Rundungen der Buttons ausrichten (Inset = halbe Buttonhöhe) */
+.hero-text .hero-logo-wrap { justify-content: center; padding: 0 23px; }
+.hero-text .hero-logo-img { width: 100%; max-width: 100%; margin: 0 auto; object-position: center bottom; }
+.hero-text .hero-logo-wrap h1 { text-align: center; }
+.hero-text .nf-hero-meta { justify-content: center; text-align: center; padding: 0 23px !important; box-sizing: border-box; }

@@ -316,7 +316,7 @@ export default function LibraryPage({ settings, section }: { settings: AppSettin
       ) : (
         <div>
           {heroItems.length > 0 ? (
-            <Hero items={heroItems} watchlist={watchlist} libTypes={libTypeMap} />
+            <Hero key={section} items={heroItems} watchlist={watchlist} libTypes={libTypeMap} />
           ) : (
             loaded && (
               <EmptyBanner
