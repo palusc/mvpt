@@ -1,5 +1,0 @@
-{
-  "name": "movpot",
-  "description": "Self-hosted media server with viewer web app, live TV channels, playlists, YouTube privacy player, built-in MCP server, and admin management dashboard.",
-  "requestFramePermissions": []
-}

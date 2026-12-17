@@ -5,6 +5,19 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultPrismaDir = path.resolve(__dirname, "../prisma");
 
+/** Version from the root package.json (…/backend/src or …/backend/dist → two levels up). */
+export const APP_VERSION: string = (() => {
+  for (const rel of ["../../package.json", "../package.json"]) {
+    try {
+      const v = JSON.parse(readFileSync(path.resolve(__dirname, rel), "utf8")) as { name?: string; version?: string };
+      if (v.name === "movpot" && v.version) return v.version;
+    } catch {
+      // try next candidate
+    }
+  }
+  return "dev";
+})();
+
 export const PORT = Number(process.env.PORT ?? 3000);
 export const HOST = process.env.HOST?.trim() || "0.0.0.0";
 

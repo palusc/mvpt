@@ -6,6 +6,14 @@ import { formatBytes, formatDuration } from "../format";
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<StatsOverview | null>(null);
+  const [version, setVersion] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((h: { version?: string }) => setVersion(h.version ?? null))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     api.statsOverview().then(setStats).catch(() => {});
@@ -232,6 +240,19 @@ export default function DashboardPage() {
             </div>
           </>
         )}
+
+        <div className="section">
+          <h2>Version & Update</h2>
+          <div className="card" style={{ display: "grid", gap: 8 }}>
+            <div>
+              Installierte Version: <strong>{version ?? "…"}</strong>
+            </div>
+            <p className="hint" style={{ margin: 0 }}>
+              Update per Docker (im Projektordner auf dem NAS/Server): Datenbank wird vorher gesichert, Migrationen laufen automatisch.
+            </p>
+            <code style={{ userSelect: "all" }}>bash scripts/update.sh</code>
+          </div>
+        </div>
       </div>
     </>
   );

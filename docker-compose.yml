@@ -1,6 +1,13 @@
 services:
   movpot:
+    # Variante A (Standard): Image selbst bauen.
     build: .
+    # Variante B: fertiges Image aus der GitHub Container Registry (schneller, ideal fürs NAS).
+    # Dann "build: ." oben entfernen und diese Zeile aktivieren:
+    # image: ghcr.io/palusc/mvpt:latest
+    labels:
+      # Optional: Watchtower aktualisiert Variante B automatisch.
+      - com.centurylinklabs.watchtower.enable=true
     container_name: movpot
     restart: unless-stopped
     ports:
@@ -21,8 +28,8 @@ services:
       AUTO_SCAN_MINUTES: ${AUTO_SCAN_MINUTES:-0}
       # Optional: CPU-Threads für die verlustarme Bibliothek-Komprimierung (0 = automatisch)
       OPTIMIZER_THREADS: ${OPTIMIZER_THREADS:-0}
-      # Optional: Max. Dateigröße pro Upload in GB (Standard 2, für ganze Filme oft 10-40)
-      MAX_UPLOAD_GB: ${MAX_UPLOAD_GB:-2}
+      # Optional: Max. Dateigröße pro Upload in GB (Standard 10)
+      MAX_UPLOAD_GB: ${MAX_UPLOAD_GB:-10}
       # Optional: Reverse Proxy im Heimnetz (Standard: loopback, linklocal, uniquelocal)
       TRUST_PROXY: ${TRUST_PROXY:-loopback, linklocal, uniquelocal}
       # Optional: Erst-Einrichtung per Umgebungsvariablen (sonst bequem im Browser unter /admin)

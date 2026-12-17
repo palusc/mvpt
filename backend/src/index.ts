@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import cors from "cors";
 import express from "express";
-import { AUTO_SCAN_MINUTES, CORS_ORIGINS, HOST, MEDIA_ROOT, PORT, ensureMediaRoot, parseTrustProxy } from "./config.js";
+import { APP_VERSION, AUTO_SCAN_MINUTES, CORS_ORIGINS, HOST, MEDIA_ROOT, PORT, ensureMediaRoot, parseTrustProxy } from "./config.js";
 import { prisma } from "./db.js";
 import { asyncHandler } from "./middleware/auth.js";
 import { authRouter } from "./routes/auth.js";
@@ -77,7 +77,7 @@ app.use(express.json({ limit: "2mb" }));
 app.get("/api/health", asyncHandler( async (_req, res) => {
   try {
     await prisma.channel.count();
-    res.json({ status: "ok", ffmpeg: isFfmpegAvailable(), mediaRoot: MEDIA_ROOT });
+    res.json({ status: "ok", version: APP_VERSION, ffmpeg: isFfmpegAvailable(), mediaRoot: MEDIA_ROOT });
   } catch {
     res.status(503).json({ status: "degraded", ffmpeg: isFfmpegAvailable(), mediaRoot: MEDIA_ROOT });
   }

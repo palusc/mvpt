@@ -5,6 +5,7 @@ import { prisma } from "../db.js";
 import { requireAdmin, requireAuth, asyncHandler } from "../middleware/auth.js";
 import { fetchPlaylist, importPlaylist } from "../services/iptv.js";
 import { isPrivateResolvedHost } from "../services/webhooks.js";
+import { getMediathekImage } from "../services/mediathekImage.js";
 import { browseMediathek, SHOW_QUICKLINKS, searchMediathek } from "../services/mediathek.js";
 
 export const entertainRouter = Router();
@@ -93,6 +94,8 @@ function stdinLooksLikeJpeg(data: unknown): boolean {
 
 const posterSchema = z.object({
   u: z.string().url().max(2000),
+  /** Optional video page; its og:image is preferred over a grabbed frame. */
+  s: z.string().url().max(2000).optional(),
   t: z.coerce.number().min(0).max(3600).optional(),
 });
 
@@ -112,6 +115,15 @@ entertainRouter.get("/poster", asyncHandler( async (req, res) => {
   // Resolves hostnames too — a public name pointing at a private IP must not reach ffmpeg.
   if (await isPrivateResolvedHost(url.hostname)) {
     return res.status(400).json({ error: "Unerlaubte Zieladresse" });
+  }
+
+  if (parsed.data.s) {
+    const img = await getMediathekImage(parsed.data.s);
+    if (img) {
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("Content-Type", img.type);
+      return res.end(img.buf);
+    }
   }
 
   const buf = await grabPosterFrame(url.toString(), parsed.data.t ?? 20);

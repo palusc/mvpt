@@ -52,6 +52,7 @@ const CHANNELS = [
 function posterSrc(item: MediathekResult): string {
   const token = getToken();
   const params = new URLSearchParams({ u: item.videoUrl, t: "20" });
+  if (item.websiteUrl) params.set("s", item.websiteUrl);
   if (token) params.set("token", token);
   return `/api/entertain/poster?${params.toString()}`;
 }

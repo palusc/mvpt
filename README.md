@@ -46,7 +46,17 @@ movpot (Management)  http://<ip-deines-servers>:3000/admin
 
 1. Öffne `http://<ip-deines-servers>:3000/admin`.
 2. Beim allerersten Start erscheint automatisch die **Ersteinrichtung** — dort legst du den Admin-Account fest. Weitere Konten für Familie & Freunde legst du unter **Konten** an.
-3. Unter **Bibliotheken** wählst du per **„Ordner wählen“** deine eingehängten Medienordner (z.B. `/media/movies`, `/media/shows`) aus und startest den Scan.
+3. Beim ersten Start legt movpot im Medienordner automatisch die Ordner **`Filme`** und **`Serien`** an (im Container `/media/Filme`, `/media/Serien`). Unter **Bibliotheken → Medien hochladen** ziehst du Dateien oder ganze Ordner hinein: Filme landen in `Filme`, Episoden (`Show.S01E02.mkv`) automatisch in `Serien/Show/Staffel 01`. Du kannst Dateien auch direkt per Netzwerkfreigabe in diese Ordner legen und dann **Scannen** drücken. Weitere Ordner bindest du unter „Weiteren Ordner einbinden (erweitert)“ ein.
+4. Mediathek (ARD, ZDF, arte …), IPTV (deutsche Senderliste) und Live-TV sind ab Werk aktiv.
+
+### Aktualisieren
+
+```bash
+cd movpot
+bash scripts/update.sh
+```
+
+Das Skript sichert die Datenbank (`data/backups/`), holt die neue Version (`git pull`), baut den Container neu und wartet, bis der Server antwortet. Datenbank-Migrationen laufen beim Start automatisch. Die installierte Version steht im Admin auf dem Dashboard. Wer das fertige Image nutzt (`image: ghcr.io/palusc/mvpt:latest` in `docker-compose.yml`, siehe dort), aktualisiert mit `docker compose pull && docker compose up -d` oder lässt Watchtower das übernehmen. Das Image baut GitHub Actions bei jedem Push auf `main`.
 
 ### Alternativ direkt mit `docker run`
 
