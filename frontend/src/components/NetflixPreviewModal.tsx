@@ -682,7 +682,7 @@ function NetflixPreviewModal({
                     : [];
                   const sMeta = [s.year ? String(s.year) : null, ...sGenres].filter(Boolean).join(" · ");
                   return (
-                    <div key={s.id} className="nf-more-card" onClick={() => onSelectOther(s)}>
+                    <div key={s.id} className="nf-more-card" role="button" tabIndex={0} onClick={() => onSelectOther(s)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelectOther(s); } }}>
                       <div className="nf-more-thumb" style={{ background: coverGradient(sTitle) }}>
                         <img
                           className="nf-more-thumb-img"

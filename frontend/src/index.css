@@ -1891,6 +1891,7 @@ button.cinema-back-btn:hover {
 }
 
 .cinema-title {
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
@@ -8142,13 +8143,7 @@ body{background:var(--bg)}
 
 /* ===================================================================
    HERO SWIPE + FIXED TILE FOOT BAR (cascade-last, single source):
-   1) Hero bg is a true two-layer sideways wipe, slow (900ms): text
-      exits first (500ms), then the OLD layer translates OUT while the
-      NEW layer translates IN from the opposite side (direction sign
-      via --hero-dir). No opacity cross-blend between the two pictures
-      (hence no ghosting). The outgoing layer is unmounted by JS
-      exactly when the wipe ends. The incoming layer carries the live
-      preview only after the wipe settled.
+   1) (Hero wipe removed: the hero slideshow is no longer used.)
    2) Tile height is FIXED: poster + reserved foot-bar slot (44px) +
       card-info slot. Hovering NEVER moves anything: the foot bar
       simply fades its black backing + buttons in inside its own slot.
@@ -8159,37 +8154,6 @@ body{background:var(--bg)}
       use their own dark circles there so they stay readable.
    3) Rails tighter: less vertical padding above/below each row.
    =================================================================== */
-.hero-slide-layer.is-bg {
-  animation: hero-wipe-in 0.9s cubic-bezier(0.45, 0, 0.2, 1) both;
-}
-
-.hero-slide-layer.is-outgoing {
-  animation: hero-wipe-out 0.9s cubic-bezier(0.45, 0, 0.2, 1) both;
-}
-
-@keyframes hero-wipe-in {
-  from { transform: translateX(calc(var(--hero-dir, 1) * 100%)); }
-  to { transform: translateX(0); }
-}
-
-@keyframes hero-wipe-out {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(var(--hero-dir, 1) * -100%)); }
-}
-
-.banner .hero-content.is-exit {
-  animation-duration: 0.5s;
-}
-
-.banner .hero-content.is-enter {
-  animation-duration: 0.6s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide-layer.is-bg,
-  .hero-slide-layer.is-outgoing { animation: none; }
-}
-
 /* --- Fixed tile: poster + fixed-height text box, nothing moves --- */
 .nf-tile {
   display: flex;
@@ -12365,3 +12329,15 @@ button.ms-tab.active {
 
 
 
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

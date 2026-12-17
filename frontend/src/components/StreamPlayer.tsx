@@ -357,7 +357,25 @@ export default function StreamPlayer({
             <div className="cinema-console">
               {!live && duration > 0 && (
                 <div className="cinema-scrub-row">
-                  <div ref={scrubRef} className="cinema-scrubber" onClick={seekClick}>
+                  <div
+                    ref={scrubRef}
+                    className="cinema-scrubber"
+                    role="slider"
+                    tabIndex={0}
+                    aria-label="Seek"
+                    aria-valuemin={0}
+                    aria-valuemax={Math.round(duration || 0)}
+                    aria-valuenow={Math.round(currentTime || 0)}
+                    onClick={seekClick}
+                    onKeyDown={(e) => {
+                      const v = videoRef.current;
+                      if (!v || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+                      e.preventDefault();
+                      e.stopPropagation();
+                      v.currentTime = Math.max(0, Math.min(v.duration || Infinity, v.currentTime + (e.key === "ArrowRight" ? 5 : -5)));
+                      pokeHud();
+                    }}
+                  >
                     <div className="cinema-scrub-track">
                       <div className="cinema-scrub-fill" style={{ width: `${pct}%` }} />
                       <div className="cinema-scrub-thumb" style={{ left: `${pct}%` }} />

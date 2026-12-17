@@ -239,6 +239,8 @@ const DICT = {
     photosEmpty: "No photo library yet. An admin can add one in Management under Libraries (type Photos).",
   },
   fr: {
+    likeTitle: "J'aime",
+    dislikeTitle: "Je n'aime pas",
     navStart: "Accueil",
     navMovies: "Films",
     navSeries: "Séries",
@@ -345,6 +347,8 @@ const DICT = {
     photosEmpty: "No photo library yet. An admin can add one in Management under Libraries (type Photos).",
   },
   es: {
+    likeTitle: "Me gusta",
+    dislikeTitle: "No me gusta",
     navStart: "Inicio",
     navMovies: "Películas",
     navSeries: "Series",
@@ -451,6 +455,8 @@ const DICT = {
     photosEmpty: "No photo library yet. An admin can add one in Management under Libraries (type Photos).",
   },
   ru: {
+    likeTitle: "Нравится",
+    dislikeTitle: "Не нравится",
     navStart: "Главная",
     navMovies: "Фильмы",
     navSeries: "Сериалы",
@@ -557,6 +563,8 @@ const DICT = {
     photosEmpty: "No photo library yet. An admin can add one in Management under Libraries (type Photos).",
   },
   pt: {
+    likeTitle: "Gosto",
+    dislikeTitle: "Não gosto",
     navStart: "Início",
     navMovies: "Filmes",
     navSeries: "Séries",
@@ -663,6 +671,8 @@ const DICT = {
     photosEmpty: "No photo library yet. An admin can add one in Management under Libraries (type Photos).",
   },
   it: {
+    likeTitle: "Mi piace",
+    dislikeTitle: "Non mi piace",
     navStart: "Home",
     navMovies: "Film",
     navSeries: "Serie",

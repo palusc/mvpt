@@ -548,6 +548,8 @@ export default function RoomPage({ settings }: { settings: AppSettings }) {
               </button>
             </div>
 
+            <h1 className="sr-only">{item?.title ?? "Watch Party"}</h1>
+
             {code && (
               <div className="cinema-top-right">
                 <button
@@ -611,6 +613,18 @@ export default function RoomPage({ settings }: { settings: AppSettings }) {
                 <div
                   ref={scrubberRef}
                   className="cinema-scrubber"
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Seek"
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(durationSec || 0)}
+                  aria-valuenow={Math.round(currentSec || 0)}
+                  onKeyDown={(e) => {
+                    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    seekTo(Math.max(0, Math.min(durationSec || Infinity, currentSec + (e.key === "ArrowRight" ? 5 : -5))));
+                  }}
                   onMouseMove={(e) => {
                     if (!scrubberRef.current || !durationSec) return;
                     const rect = scrubberRef.current.getBoundingClientRect();
@@ -918,7 +932,7 @@ export default function RoomPage({ settings }: { settings: AppSettings }) {
 
         {/* In-Room Switch Title Modal */}
         {pickerOpen && (
-          <div className="room-picker-backdrop" onClick={() => setPickerOpen(false)}>
+          <div className="room-picker-backdrop" role="dialog" aria-modal="true" onClick={() => setPickerOpen(false)}>
             <div className="room-picker-modal" onClick={(e) => e.stopPropagation()}>
               <div className="room-picker-head">
                 <div>

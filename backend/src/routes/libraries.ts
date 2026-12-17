@@ -162,6 +162,13 @@ librariesRouter.post("/:id/upload", requireAdmin, asyncHandler(async (req, res) 
     }
   });
 
+  req.on("close", () => {
+    if (req.complete || aborted) return;
+    aborted = true;
+    out.destroy();
+    unlink(destPath).catch(() => {});
+  });
+
   req.on("error", () => {
     aborted = true;
     out.destroy();
@@ -254,6 +261,12 @@ librariesRouter.post("/:id/upload-chunk", requireAdmin, asyncHandler(async (req,
       }
       req.destroy();
     }
+  });
+
+  req.on("close", () => {
+    if (req.complete || aborted) return;
+    aborted = true;
+    out.destroy();
   });
 
   req.on("error", () => {

@@ -307,7 +307,10 @@ mediaRouter.get("/:id/poster", asyncHandler( async (req, res) => {
   if (!framePath) return res.status(404).end();
   res.setHeader("Cache-Control", "public, max-age=86400");
   res.setHeader("Content-Type", "image/jpeg");
-  createReadStream(framePath).pipe(res);
+  const posterStream = createReadStream(framePath);
+  posterStream.on("error", () => res.destroy());
+  res.on("close", () => posterStream.destroy());
+  posterStream.pipe(res);
 }));
 
 // Full-resolution image for photo libraries (lightbox view)
@@ -320,6 +323,17 @@ mediaRouter.get("/:id/image", asyncHandler( async (req, res) => {
   res.setHeader("Cache-Control", "private, max-age=3600");
   res.sendFile(path.resolve(item.filePath), { headers: { "Content-Type": imageMime(item.filePath) } });
 }));
+
+function videoMime(filePath: string): string {
+  switch (path.extname(filePath).toLowerCase()) {
+    case ".webm": return "video/webm";
+    case ".mkv": return "video/x-matroska";
+    case ".mov": return "video/quicktime";
+    case ".avi": return "video/x-msvideo";
+    case ".ts": return "video/mp2t";
+    default: return "video/mp4";
+  }
+}
 
 function imageMime(filePath: string): string {
   switch (path.extname(filePath).toLowerCase()) {
@@ -453,19 +467,47 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
   }
   const range = req.headers.range;
 
+  const pipeFile = (opts?: { start: number; end: number }) => {
+    const stream = createReadStream(item.filePath, opts);
+    stream.on("error", () => {
+      if (!res.headersSent) res.status(500).end();
+      else res.destroy();
+    });
+    res.on("close", () => stream.destroy());
+    stream.pipe(res);
+  };
+
   if (!range) {
     void dispatchWebhook("playback.start", { title: item.title, mediaItemId: item.id, mode: "direct" });
     res.writeHead(200, {
       "Content-Length": fileStat.size,
-      "Content-Type": "video/mp4",
+      "Content-Type": videoMime(item.filePath),
+      "Accept-Ranges": "bytes",
     });
-    createReadStream(item.filePath).pipe(res);
+    pipeFile();
     return;
   }
 
-  const [startStr, endStr] = range.replace(/bytes=/, "").split("-");
-  const start = parseInt(startStr, 10);
-  const end = endStr ? parseInt(endStr, 10) : fileStat.size - 1;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  const size = fileStat.size;
+  let start = NaN;
+  let end = NaN;
+  if (match && (match[1] !== "" || match[2] !== "")) {
+    if (match[1] === "") {
+      // Suffix range: last N bytes.
+      const n = parseInt(match[2], 10);
+      start = Math.max(0, size - n);
+      end = size - 1;
+    } else {
+      start = parseInt(match[1], 10);
+      end = match[2] ? Math.min(parseInt(match[2], 10), size - 1) : size - 1;
+    }
+  }
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start >= size || start > end) {
+    res.writeHead(416, { "Content-Range": `bytes */${size}` });
+    res.end();
+    return;
+  }
   const chunkSize = end - start + 1;
 
   if (start === 0) {
@@ -473,12 +515,12 @@ mediaRouter.get("/:id/stream", asyncHandler( async (req, res) => {
   }
 
   res.writeHead(206, {
-    "Content-Range": `bytes ${start}-${end}/${fileStat.size}`,
+    "Content-Range": `bytes ${start}-${end}/${size}`,
     "Accept-Ranges": "bytes",
     "Content-Length": chunkSize,
-    "Content-Type": "video/mp4",
+    "Content-Type": videoMime(item.filePath),
   });
-  createReadStream(item.filePath, { start, end }).pipe(res);
+  pipeFile({ start, end });
 }));
 
 // Transcoded playback with hardware acceleration, quality presets & multi-audio selection.
