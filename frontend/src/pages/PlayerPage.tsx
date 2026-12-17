@@ -70,6 +70,8 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
 
   const [playing, setPlaying] = useState(false);
   const [buffering, setBuffering] = useState(true);
+  // Beim Springen im Transcoding-Modus: Standbild der Zielstelle, bis der neue Stream läuft.
+  const [seekPosterSec, setSeekPosterSec] = useState<number | null>(null);
   const [videoError, setVideoError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const [ended, setEnded] = useState(false);
@@ -345,6 +347,8 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
       setCurrentTime(clamped);
       if (useTranscode) {
         setTranscodeOffset(clamped);
+        setSeekPosterSec(Math.round(clamped));
+        setBuffering(true);
       } else if (videoRef.current) {
         videoRef.current.currentTime = clamped;
       }
@@ -605,6 +609,7 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
               onPlay={() => {
                 setPlaying(true);
                 setBuffering(false);
+                setSeekPosterSec(null);
                 setVideoError(false);
                 setEnded(false);
                 setShowPauseCard(false);
@@ -614,7 +619,12 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
                 if (currentSecRef.current >= 1) persistProgress(currentSecRef.current);
               }}
               onWaiting={() => setBuffering(true)}
-              onCanPlay={() => setBuffering(false)}
+              onCanPlay={() => {
+                setBuffering(false);
+                setSeekPosterSec(null);
+              }}
+              onSeeking={() => setBuffering(true)}
+              onSeeked={() => setBuffering(false)}
               onTimeUpdate={() => {
                 const v = videoRef.current;
                 if (!v) return;
@@ -660,6 +670,17 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
             </video>
           )}
 
+          {seekPosterSec !== null && id && (
+            <img
+              className="cinema-seek-poster"
+              src={`/api/media/${id}/frame?t=${seekPosterSec}&token=${encodeURIComponent(token)}`}
+              alt=""
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.display = "none";
+              }}
+            />
+          )}
+
           {/* Top Bar: Pure single Back arrow button, zero clutter */}
           <div className="cinema-hud-top" onClick={(e) => e.stopPropagation()}>
             <div className="cinema-top-left">
@@ -676,7 +697,7 @@ export default function PlayerPage({ settings }: { settings: AppSettings }) {
                 <div className="cinema-top-title">
                   <span className="cinema-top-name">{item.title}</span>
                   <span className="cinema-top-meta">
-                    {[epBadge, item.year, effectiveDuration > 0 ? formatDuration(effectiveDuration) : null, item.height && item.height >= 1080 ? "HD" : null, useTranscode ? (adminQuality !== "original" ? `Umgewandelt ${adminQuality}` : "Ton umgewandelt") : "Original"]
+                    {[epBadge, item.year, effectiveDuration > 0 ? formatDuration(effectiveDuration) : null, item.height && item.height >= 1080 ? "HD" : null, adminQuality !== "original" ? `Qualität ${adminQuality}` : null]
                       .filter(Boolean)
                       .join("  ·  ")}
                   </span>

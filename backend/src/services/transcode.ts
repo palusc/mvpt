@@ -126,6 +126,13 @@ export function streamTranscoded(
     "-map",
     `0:a:${audioIdx}?`,
     ...videoCodecArgs,
+    // Kurze Keyframe-Abstände: der Browser bekommt schon nach ~2 s Bild statt erst nach ~10 s.
+    "-g",
+    "48",
+    "-keyint_min",
+    "48",
+    "-flush_packets",
+    "1",
     "-af",
     "aresample=async=1:first_pts=0",
     "-c:a",
