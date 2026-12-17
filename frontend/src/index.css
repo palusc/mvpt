@@ -12853,3 +12853,13 @@ a.collection-tile:hover {
 button.surprise-spin-btn, button.surprise-details-btn { border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); }
 button.surprise-spin-btn:hover, button.surprise-details-btn:hover { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); transform: none; }
 .surprise-play-btn { border-radius: 999px; }
+
+/* ===== Mein Bereich – Feinschliff (cascade-last) ===== */
+.ms-panel select, .ms-setting-row select, .myspace-form select {
+  appearance: none; -webkit-appearance: none; border-radius: 999px; background-color: #0b0b0d; border: 1px solid rgba(255,255,255,.14); color: #fff; padding: 9px 38px 9px 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23aaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.myspace-form select { border-radius: 12px; width: 100%; }
+.ms-panel input[type="text"], .myspace-form input, .myspace-form textarea { border-radius: 12px; }
+.ms-req-layout > div:last-child > h3 { margin: 0 0 14px; }
