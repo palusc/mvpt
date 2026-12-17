@@ -1,35 +1,88 @@
 import { useCallback, useEffect, useState } from "react";
 
 const TV_MODE_KEY = "movpot.tvMode";
+const VIEW_MODE_KEY = "movpot.viewMode";
+
+export type ViewMode = "auto" | "desktop" | "mobile" | "tv";
+
+function readViewMode(): ViewMode {
+  try {
+    const v = localStorage.getItem(VIEW_MODE_KEY);
+    if (v === "auto" || v === "desktop" || v === "mobile" || v === "tv") return v;
+    if (localStorage.getItem(TV_MODE_KEY) === "1") return "tv";
+  } catch {
+    // ignore
+  }
+  return "auto";
+}
+
+/** Applies the per-device view mode: viewport width + data attribute for CSS. */
+export function applyViewMode(mode: ViewMode) {
+  const root = document.documentElement;
+  root.dataset.view = mode;
+  root.dataset.tvMode = mode === "tv" ? "true" : "false";
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+  if (meta) {
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    meta.content =
+      mode === "desktop" && touch
+        ? "width=1280, initial-scale=1"
+        : "width=device-width, initial-scale=1, viewport-fit=cover";
+  }
+}
+
+export function useViewMode() {
+  const [mode, setModeState] = useState<ViewMode>(readViewMode);
+  const setMode = useCallback((next: ViewMode) => {
+    setModeState(next);
+    try {
+      localStorage.setItem(VIEW_MODE_KEY, next);
+      localStorage.setItem(TV_MODE_KEY, next === "tv" ? "1" : "0");
+    } catch {
+      // ignore
+    }
+    applyViewMode(next);
+    window.dispatchEvent(new CustomEvent("movpot:view-mode", { detail: next }));
+  }, []);
+  useEffect(() => {
+    applyViewMode(mode);
+    const on = (e: Event) => setModeState((e as CustomEvent<ViewMode>).detail);
+    window.addEventListener("movpot:view-mode", on);
+    return () => window.removeEventListener("movpot:view-mode", on);
+  }, [mode]);
+  return { mode, setMode };
+}
 
 export function useTvMode() {
-  const [tvMode, setTvModeState] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(TV_MODE_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
+  const { mode, setMode } = useViewMode();
+  const tvMode = mode === "tv";
+  const setTvMode = useCallback((next: boolean) => setMode(next ? "tv" : "auto"), [setMode]);
 
-  const setTvMode = useCallback((next: boolean) => {
-    setTvModeState(next);
-    try {
-      localStorage.setItem(TV_MODE_KEY, next ? "1" : "0");
-    } catch {
-      // ignore storage errors
-    }
-    document.documentElement.dataset.tvMode = next ? "true" : "false";
-    window.dispatchEvent(new CustomEvent("movpot:tv-mode", { detail: next }));
-  }, []);
-
+  // Remote control: Back / media keys of Android TV, Tizen and webOS
   useEffect(() => {
-    document.documentElement.dataset.tvMode = tvMode ? "true" : "false";
-    const onExternal = (e: Event) => {
-      const detail = (e as CustomEvent<boolean>).detail;
-      if (typeof detail === "boolean") setTvModeState(detail);
+    if (!tvMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      const back = e.key === "GoBack" || e.key === "BrowserBack" || e.keyCode === 10009 || e.keyCode === 461;
+      if (back) {
+        e.preventDefault();
+        window.history.back();
+        return;
+      }
+      const video = document.querySelector<HTMLVideoElement>("video");
+      if (!video) return;
+      if (e.key === "MediaPlayPause" || e.keyCode === 415 || e.keyCode === 19 || e.keyCode === 179) {
+        e.preventDefault();
+        void (video.paused ? video.play() : video.pause());
+      } else if (e.key === "MediaTrackNext" || e.keyCode === 417 || e.key === "MediaFastForward") {
+        video.currentTime += 30;
+      } else if (e.key === "MediaTrackPrevious" || e.keyCode === 412 || e.key === "MediaRewind") {
+        video.currentTime -= 30;
+      }
     };
-    window.addEventListener("movpot:tv-mode", onExternal);
-    return () => window.removeEventListener("movpot:tv-mode", onExternal);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [tvMode]);
 
   // Spatial D-Pad navigation for Smart TV remotes / arrow keys when TV mode is active

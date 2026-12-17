@@ -47,8 +47,6 @@ function lazyWithRetry<T extends ComponentType<any>>(
 const ChannelPlayerPage = lazyWithRetry(() => import("./pages/ChannelPlayerPage"));
 const CollectionPage = lazyWithRetry(() => import("./pages/CollectionPage"));
 const GuidePage = lazyWithRetry(() => import("./pages/GuidePage"));
-const IptvPage = lazyWithRetry(() => import("./pages/IptvPage"));
-const LiveTvPage = lazyWithRetry(() => import("./pages/LiveTvPage"));
 const LoginPage = lazyWithRetry(() => import("./pages/LoginPage"));
 const MySpacePage = lazyWithRetry(() => import("./pages/MySpacePage"));
 const PlayerPage = lazyWithRetry(() => import("./pages/PlayerPage"));
@@ -157,14 +155,7 @@ export default function App() {
                     </RequireModule>
                   }
                 />
-                <Route
-                  path="/live"
-                  element={
-                    <RequireModule enabled={mods.liveTv}>
-                      <LiveTvPage settings={settings} />
-                    </RequireModule>
-                  }
-                />
+                <Route path="/live" element={<Navigate to="/tv" replace />} />
                 <Route
                   path="/live/:slug"
                   element={
@@ -221,14 +212,7 @@ export default function App() {
                     </RequireModule>
                   }
                 />
-                <Route
-                  path="/iptv"
-                  element={
-                    <RequireModule enabled={mods.iptv}>
-                      <IptvPage settings={settings} />
-                    </RequireModule>
-                  }
-                />
+                <Route path="/iptv" element={<Navigate to="/tv" replace />} />
                 <Route
                   path="/tv"
                   element={

@@ -5,6 +5,9 @@ import {
   CheckCircle2,
   Clock,
   History,
+  Laptop,
+  Monitor,
+  Smartphone,
   MessageSquarePlus,
   Send,
   SlidersHorizontal,
@@ -34,7 +37,7 @@ import MediaCard from "../components/MediaCard";
 import { AvatarPicker, getProfileAvatarStyle, ProfileAvatarContent } from "../components/ProfileAvatar";
 import PWAInstallButton from "../components/PWAInstallButton";
 import TopNav from "../components/TopNav";
-import { useTvMode } from "../hooks/useTvMode";
+import { useViewMode } from "../hooks/useTvMode";
 import { LangCode, LANGUAGES, useI18n } from "../i18n";
 import { useEnabledModules } from "../useSettings";
 import { useWatchlist } from "../useWatchlist";
@@ -77,7 +80,7 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
   const { lang, setLang, t } = useI18n();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { tvMode, setTvMode } = useTvMode();
+  const { mode: viewMode, setMode: setViewMode } = useViewMode();
   const mods = useEnabledModules();
   const watchlist = useWatchlist();
   const session = getSession();
@@ -533,21 +536,34 @@ export default function MySpacePage({ settings }: { settings: AppSettings }) {
                 />
               </label>
 
-              <label className="ms-setting-row clickable">
+              <div className="ms-setting-row ms-view-row">
                 <div>
-                  <strong style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                    <Tv size={15} style={{ color: "var(--accent)" }} />
-                    <span>TV-Modus</span>
-                  </strong>
-                  <span>Größere Schrift und einfache Steuerung per Fernbedienung</span>
+                  <strong>Ansicht auf diesem Gerät</strong>
+                  <span>Gilt nur für dieses Gerät. „TV“ aktiviert große Oberfläche und Steuerung per Fernbedienung (Pfeiltasten, OK, Zurück).</span>
                 </div>
-                <input
-                  type="checkbox"
-                  className="ms-switch"
-                  checked={tvMode}
-                  onChange={(e) => setTvMode(e.target.checked)}
-                />
-              </label>
+                <div className="ms-view-seg" role="radiogroup" aria-label="Ansicht">
+                  {(
+                    [
+                      ["auto", "Automatisch", Monitor],
+                      ["desktop", "Laptop", Laptop],
+                      ["mobile", "Handy", Smartphone],
+                      ["tv", "Fernseher", Tv],
+                    ] as const
+                  ).map(([id, label, Icon]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={viewMode === id}
+                      className={viewMode === id ? "ms-view-opt active" : "ms-view-opt"}
+                      onClick={() => setViewMode(id)}
+                    >
+                      <Icon size={18} />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               <div className="ms-setting-row">
                 <div>

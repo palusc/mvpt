@@ -12863,3 +12863,44 @@ button.surprise-spin-btn:hover, button.surprise-details-btn:hover { background: 
 .myspace-form select { border-radius: 12px; width: 100%; }
 .ms-panel input[type="text"], .myspace-form input, .myspace-form textarea { border-radius: 12px; }
 .ms-req-layout > div:last-child > h3 { margin: 0 0 14px; }
+
+/* ===== Watch Party Raum – Feinschliff (cascade-last) ===== */
+.room-chat-drawer { background: #000; border-left: 1px solid rgba(255,255,255,.12); }
+.room-chat-head { padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.room-chat-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.room-chat-sub { font-size: 12.5px; color: var(--text-dim); }
+.room-participants-bar { padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.room-participants-label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); font-weight: 600; }
+.room-participant-item { padding: 5px 12px 5px 5px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); }
+.room-chat-messages { padding: 14px 18px; }
+.room-chat-system { font-size: 12px; color: rgba(255,255,255,.45); }
+.room-chat-msg-body { padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.08); }
+.room-reaction-bar { padding: 10px 14px; border-top: 1px solid rgba(255,255,255,.1); gap: 8px; justify-content: center; }
+button.room-reaction-btn { width: 42px; height: 42px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); transform: none; }
+button.room-reaction-btn:hover { background: rgba(255,255,255,.18); transform: none; }
+.room-chat-form { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 12px 14px 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.room-chat-form input { flex: 1; min-width: 0; border-radius: 999px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.14); padding: 11px 16px; }
+button.room-chat-send { width: 42px; height: 42px; padding: 0; flex: none; border-radius: 50%; background: #fff; color: #000; border: 0; display: grid; place-items: center; transform: none; }
+button.room-chat-send:hover { background: #d9d9d9; transform: none; }
+button.room-chat-send:disabled { opacity: .35; }
+.room-picker-modal { background: #000; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; }
+.room-picker-search input { border-radius: 999px; }
+.room-picker-action { border-radius: 999px; }
+.room-floating-reactions .room-float-chip { border-radius: 999px; background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.14); }
+
+/* ===== Ansichts-Auswahl (Gerät) ===== */
+.ms-view-row { flex-direction: column; align-items: stretch !important; gap: 14px; }
+.ms-view-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+button.ms-view-opt { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px; border-radius: 12px; background: #0b0b0d; border: 1px solid rgba(255,255,255,.14); color: var(--text-dim); font-size: 13px; transform: none; }
+button.ms-view-opt:hover { border-color: rgba(255,255,255,.35); color: #fff; transform: none; }
+button.ms-view-opt.active { background: #fff; color: #000; border-color: #fff; }
+@media (max-width: 520px) { .ms-view-seg { grid-template-columns: repeat(2, 1fr); } }
+
+/* Mobile erzwingen auf grossen Bildschirmen: schmaler Rahmen */
+html[data-view="mobile"] body { max-width: 440px; margin: 0 auto; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+html[data-view="desktop"] body { min-width: 1024px; }
+
+/* TV: grosse Ziele, deutlicher Fokus */
+html[data-tv-mode="true"] { cursor: none; }
+html[data-tv-mode="true"] .nf-tile:focus-visible, html[data-tv-mode="true"] a:focus-visible { transform: scale(1.06); }
+html[data-tv-mode="true"] button { min-height: 48px; }

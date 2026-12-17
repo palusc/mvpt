@@ -130,7 +130,7 @@ export default function ChannelPlayerPage({ settings }: { settings: AppSettings 
         <TopNav siteName={settings.siteName} active="tv" />
         <div className="container" style={{ paddingTop: 24 }}>
           <p style={{ marginTop: 0 }}>
-            <Link to="/live" style={{ display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none", color: "var(--text-dim)", fontSize: 13.5 }}>
+            <Link to="/tv" style={{ display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none", color: "var(--text-dim)", fontSize: 13.5 }}>
               <ArrowLeft size={15} />
               <span>{t("backToLive")}</span>
             </Link>
@@ -223,7 +223,7 @@ export default function ChannelPlayerPage({ settings }: { settings: AppSettings 
               className="cinema-back-btn"
               title="Zurück"
               aria-label="Zurück"
-              onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/live"))}
+              onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/tv"))}
             >
               <ArrowLeft size={22} strokeWidth={2.2} />
             </button>

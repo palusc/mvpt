@@ -26,7 +26,7 @@ export default function GuidePage({ settings }: { settings: AppSettings }) {
       <div className="container" style={{ paddingTop: 20 }}>
         <p style={{ marginTop: 0 }}>
           <Link
-            to="/live"
+            to="/tv"
             style={{ display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none", color: "var(--text-dim)", fontSize: 13.5 }}
           >
             <ArrowLeft size={15} />
