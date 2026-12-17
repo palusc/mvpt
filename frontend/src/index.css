@@ -1891,6 +1891,7 @@ button.cinema-back-btn:hover {
 }
 
 .cinema-title {
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
@@ -12365,3 +12366,15 @@ button.ms-tab.active {
 
 
 
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

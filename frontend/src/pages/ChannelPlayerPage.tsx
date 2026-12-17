@@ -231,9 +231,9 @@ export default function ChannelPlayerPage({ settings }: { settings: AppSettings 
               <div className="cinema-title-stack">
                 <div className="cinema-title-line">
                   <Radio size={17} style={{ color: channel.color, flexShrink: 0 }} />
-                  <span className="cinema-title" style={{ color: channel.color }}>
+                  <h1 className="cinema-title" style={{ color: channel.color }}>
                     {channel.name}
-                  </span>
+                  </h1>
                   <span className="live-tag" style={{ position: "static" }}>
                     <span className="live-pulse-ring" />
                     <span>{t("liveBadge")}</span>

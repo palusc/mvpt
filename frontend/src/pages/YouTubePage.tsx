@@ -544,6 +544,18 @@ export default function YouTubePage({ settings }: { settings: Settings }) {
                         <div
                           ref={scrubberRef}
                           className="cinema-scrubber"
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Seek"
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(duration || 0)}
+                  aria-valuenow={Math.round(currentTime || 0)}
+                  onKeyDown={(e) => {
+                    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    seekTo(Math.max(0, Math.min(duration || Infinity, currentTime + (e.key === "ArrowRight" ? 5 : -5))));
+                  }}
                           onClick={(e) => {
                             if (!scrubberRef.current || !duration) return;
                             const rect = scrubberRef.current.getBoundingClientRect();
