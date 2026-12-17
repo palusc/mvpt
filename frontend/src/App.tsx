@@ -6,8 +6,6 @@ import OfflineIndicator from "./components/OfflineIndicator";
 import { useTvMode } from "./hooks/useTvMode";
 import { LanguageProvider } from "./i18n";
 import LibraryPage from "./pages/LibraryPage";
-import MediathekPage from "./pages/MediathekPage";
-import TvPage from "./pages/TvPage";
 import { DEFAULT_MODULES, SettingsContext, useSettings } from "./useSettings";
 import { WatchlistProvider } from "./useWatchlist";
 
@@ -47,6 +45,8 @@ function lazyWithRetry<T extends ComponentType<any>>(
 const ChannelPlayerPage = lazyWithRetry(() => import("./pages/ChannelPlayerPage"));
 const CollectionPage = lazyWithRetry(() => import("./pages/CollectionPage"));
 const GuidePage = lazyWithRetry(() => import("./pages/GuidePage"));
+const MediathekPage = lazyWithRetry(() => import("./pages/MediathekPage"));
+const TvPage = lazyWithRetry(() => import("./pages/TvPage"));
 const LoginPage = lazyWithRetry(() => import("./pages/LoginPage"));
 const MySpacePage = lazyWithRetry(() => import("./pages/MySpacePage"));
 const PlayerPage = lazyWithRetry(() => import("./pages/PlayerPage"));
